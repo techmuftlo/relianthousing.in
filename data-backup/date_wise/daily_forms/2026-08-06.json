@@ -1,0 +1,86 @@
+[
+  {
+    "_id": "6a74bbb808e2fcdbcf902f82",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Akib Khan",
+      "phone": "8000487990",
+      "whatsapp": "8000487990"
+    },
+    "createdAt": "2026-08-06T16:52:08.135Z",
+    "updatedAt": "2026-08-06T16:52:08.135Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a74bba908e2fcdbcf902f81",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Abdul akib",
+      "phone": "8000487990",
+      "whatsapp": "8000487990"
+    },
+    "createdAt": "2026-08-06T16:51:53.527Z",
+    "updatedAt": "2026-08-06T16:51:53.527Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a748446b6d49ea796f6e76e",
+    "formName": "jobApplication",
+    "data": {
+      "firstName": "Rohit",
+      "lastName": "Meena",
+      "email": "rrrohitmeena16@gmail.com",
+      "phone": "9636331363",
+      "jobRole": "Architect, project manager ",
+      "message": "As an architect I do project handling, coordination between architects firm and site, drawing readings, drafting and planning residential drawings, GFC, BOQ, MEP, etc.",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1786020933096-RESUM%20ROHIT%20MEENA%20%28Architect%29%20%282%29.pdf"
+    },
+    "createdAt": "2026-08-06T12:55:34.284Z",
+    "updatedAt": "2026-08-06T12:55:34.284Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7476fb06af5d8f6791721f",
+    "formName": "jobApplication",
+    "data": {
+      "firstName": "PRITESH",
+      "lastName": "KUDAWLA",
+      "email": "pritesh.naveen@gmail.com",
+      "phone": "9833202081",
+      "message": "",
+      "jobRole": "Marketing Manager – Real Estate",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1786017530448-Resume-_1782112711780_Pritesh%20Naveen%20Kudawla.pdf"
+    },
+    "createdAt": "2026-08-06T11:58:52.000Z",
+    "updatedAt": "2026-08-06T11:58:52.000Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a74202392cafd3a156ed82c",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Amit ",
+      "lastName": "Pal",
+      "email": "akriticonstruction25@gmail.com",
+      "phone": "8433194922",
+      "company": "Akriti construction & Engineers",
+      "service": "Complete RCC structure,Masanory work(Brick/Block), Plaster,Tiles",
+      "description": "Dear Sir/Madam,\n\nGreetings from AKRITI Construction & Engineers.\n\nI am Amit Pal, Proprietor of AKRITI Construction & Engineers, with over 12 years of experience in Civil Engineering and Construction.\n\nWe have extensive experience in executing High-Rise Residential & Commercial Buildings, Hospital Projects, Institutional Buildings, Industrial Buildings, and Railway Building Projects.\n\nWe specialize in Labour Rate Contracting for RCC Works, MIVAN & Conventional Shuttering, Reinforcement (Steel), Masonry, Plastering, Finishing, and other Civil Works. Our experienced workforce is committed to delivering quality workmanship, timely execution, safe working practices and efficient manpower management.\n\nWe are interested in partnering with your esteemed organization as a Labour Rate Civil Contractor for your ongoing and upcoming projects. We would be grateful for an opportunity to discuss how our expertise and dedicated team can contribute to the successful execution of your projects.\n\nThank you for your time and consideration. We look forward to your positive response and the opportunity to work with your esteemed organization.\n\nRegards,\n\nAmit Pal\nProprietor\nAKRITI Construction & Engineers\n📞 +91 8433194922\n✉️ akriticonstruction25@gmail.com"
+    },
+    "createdAt": "2026-08-06T05:48:19.504Z",
+    "updatedAt": "2026-08-06T05:48:19.504Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a73fee12e44ca7b4c51461b",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Mukesh",
+      "phone": "9180007175",
+      "whatsapp": "8000717551"
+    },
+    "createdAt": "2026-08-06T03:26:25.484Z",
+    "updatedAt": "2026-08-06T03:26:25.484Z",
+    "__v": 0
+  }
+]

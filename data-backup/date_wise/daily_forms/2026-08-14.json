@@ -1,0 +1,167 @@
+[
+  {
+    "_id": "6a7f1232dfb2e0b0c46fbf4a",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Dhanraj  Test ",
+      "phone": "8502074246",
+      "whatsapp": "8502074246"
+    },
+    "createdAt": "2026-08-14T13:03:46.240Z",
+    "updatedAt": "2026-08-14T13:03:46.240Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7f016deddc5601addcb324",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Naresh chandra sharma ",
+      "email": "nareshbnd61@gmail.com",
+      "phone": "9928082006",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-08-14T11:52:13.374Z",
+    "updatedAt": "2026-08-14T11:52:13.374Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7ee922410aedf1c1042f00",
+    "formName": "jobApplication",
+    "data": {
+      "firstName": "Pawan",
+      "lastName": "Kumawat",
+      "email": "pawan.vta@gmail.com",
+      "phone": "7877984701",
+      "message": "",
+      "jobRole": "CRM & Operations Executive",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1786702113847-Pawan_Kumawat_CV_Final_2_Page.pdf"
+    },
+    "createdAt": "2026-08-14T10:08:34.454Z",
+    "updatedAt": "2026-08-14T10:08:34.454Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7ee55de348440d1b0bc153",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Munnawar Ahmed",
+      "lastName": "Khan",
+      "email": "munnawar13@gmail.com",
+      "phone": "8878222013",
+      "company": "Ultratech Building Products Division ",
+      "service": "To introduce BPD product of Ultratech ",
+      "description": "Building Solution partnership in your prestigious construction with our range of products like Block adhesive, Tile adhesive range, waterproofing solutions, readimix mortar range, Grouts and Screeds."
+    },
+    "createdAt": "2026-08-14T09:52:29.388Z",
+    "updatedAt": "2026-08-14T09:52:29.388Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7eb142d66e9266a96db63f",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Abhishek ",
+      "email": "siravensi@gmail.com",
+      "phone": "9309524338",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-14T06:10:10.316Z",
+    "updatedAt": "2026-08-14T06:10:10.316Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7eaa385febffe175d6a4d9",
+    "formName": "customer-inquiry",
+    "data": {
+      "firstName": "rakesh",
+      "lastName": "mahala",
+      "phone": "9950000320",
+      "inquiry": "4 BHK Requirement",
+      "budget": "1-1.5",
+      "project": "floresta",
+      "requirement": "4bhk"
+    },
+    "createdAt": "2026-08-14T05:40:08.697Z",
+    "updatedAt": "2026-08-14T05:40:08.697Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7eaa0b5febffe175d6a4d8",
+    "formName": "contactSiteVisit",
+    "data": {
+      "name": "Rakesh",
+      "email": "rks@gmail.com",
+      "phone": "9950000320",
+      "location": "Sikar",
+      "message": "2 BHK Flat Required"
+    },
+    "createdAt": "2026-08-14T05:39:23.580Z",
+    "updatedAt": "2026-08-14T05:39:23.580Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7e949f810934498de5245c",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Shashikant Pandey",
+      "email": "shashikantpandey80777@gmail.com",
+      "phone": "7033548664",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-14T04:07:59.030Z",
+    "updatedAt": "2026-08-14T04:07:59.030Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7e7a4a2aadb27985da1adb",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Mahendra Bhajat",
+      "email": "mahendrabhajat056@gmail.com",
+      "phone": "8107773993",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-14T02:15:38.778Z",
+    "updatedAt": "2026-08-14T02:15:38.778Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7e7a0f2aadb27985da1aa7",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Mahendra Bhajat",
+      "email": "mahendrabhajat056@gmail.com",
+      "phone": "8107773993",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-14T02:14:39.576Z",
+    "updatedAt": "2026-08-14T02:14:39.576Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7e79f72aadb27985da1aa6",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Mahendra Bhajat",
+      "email": "mahendrabhajat056@gmail.com",
+      "phone": "8107773993",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-14T02:14:15.455Z",
+    "updatedAt": "2026-08-14T02:14:15.455Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7e5d1bc41ac2365ccd28a2",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Vikram",
+      "email": "vikarmkalbeliya5@gmail.com",
+      "phone": "8734072831",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-14T00:11:07.352Z",
+    "updatedAt": "2026-08-14T00:11:07.352Z",
+    "__v": 0
+  }
+]

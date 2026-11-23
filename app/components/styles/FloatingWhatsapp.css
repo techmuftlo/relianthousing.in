@@ -1,0 +1,10 @@
+.floating-whatsapp {
+    right: 30px;
+    bottom: 30px;
+    width: 60px;
+    height: 60px;
+    z-index: 9999;
+    position: fixed;
+    border-radius: 50%;
+    object-fit: contain;
+}

@@ -1,0 +1,198 @@
+[
+  {
+    "_id": "69fafdd90b4b0e979746f243",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Pranav",
+      "lastName": "Khandelwal",
+      "email": "info@srkmodular.com",
+      "phone": "8619579285",
+      "company": "SRK Modular Furniture Co. ",
+      "service": "Comprehensive design, manufacturing, and installation of award-winning modular furniture solutions. With a 55-year legacy of excellence, our scope covers the full curation of luxury residential interiors and high-performance office environments. We provide end-to-end fit-outs for apartment units, clubhouses, and administrative zones, ensuring a seamless transition from concept to final assembly.",
+      "description": "Award-Winning Manufacturing: Utilization of precision-engineering processes that earned the National Award for Excellence in Productivity, Quality, and Manufacturing from the Government of India.\n• Luxury Home Curation: Bespoke kitchens, living rooms, bedrooms, and high-end residential furniture designed for premium lifestyle upgrades.\n• Office Space Solutions: Professional curation of ergonomic and modern workplace environments, including workstations, conference rooms, and executive suites.\n• Turnkey Project Management: Integrated services including site measurement, 3D visualization, factory-grade production, and expert on-site installation.\n• Legacy Quality Assurance: Leveraging over five decades of industry expertise to deliver durable, scalable furniture systems that meet the highest standards of safety and aesthetics."
+    },
+    "createdAt": "2026-05-06T08:37:45.154Z",
+    "updatedAt": "2026-05-06T08:37:45.154Z",
+    "__v": 0
+  },
+  {
+    "_id": "69fafd380b4b0e979746f242",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Jaffer ",
+      "lastName": "Tramboo",
+      "email": "jaffer@zopyros.in",
+      "phone": "9953397003",
+      "company": "ZOPYROS",
+      "service": "Lighting & Carpets ",
+      "description": "We are european concept lighting Brand working Pan india for turnkey lighting with projects for interior & outdoor as well.\nWe are eagerly seeking an appointment with you to showcase the best possibilities in Lighting and Carpets which will definetly add value to your project.\n\nRegards \nJaffer \nStrategy Head \nZOPYROS \n9953397003"
+    },
+    "createdAt": "2026-05-06T08:35:04.449Z",
+    "updatedAt": "2026-05-06T08:35:04.449Z",
+    "__v": 0
+  },
+  {
+    "_id": "69fafd370b4b0e979746f241",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Jaffer ",
+      "lastName": "Tramboo",
+      "email": "jaffer@zopyros.in",
+      "phone": "9953397003",
+      "company": "ZOPYROS",
+      "service": "Lighting & Carpets ",
+      "description": "We are european concept lighting Brand working Pan india for turnkey lighting with projects for interior & outdoor as well.\nWe are eagerly seeking an appointment with you to showcase the best possibilities in Lighting and Carpets which will definetly add value to your project.\n\nRegards \nJaffer \nStrategy Head \nZOPYROS \n9953397003"
+    },
+    "createdAt": "2026-05-06T08:35:03.846Z",
+    "updatedAt": "2026-05-06T08:35:03.846Z",
+    "__v": 0
+  },
+  {
+    "_id": "69fadb9a294eccd0f8805309",
+    "formName": "jobApplication",
+    "data": {
+      "firstName": "Arun",
+      "lastName": "Maheshwari",
+      "email": "Shubham7665595599@gmail.com",
+      "phone": "8302676028",
+      "message": "",
+      "jobRole": "Sales Head (Real Estate)",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1778047896799-Arun%20maheshwari.pdf"
+    },
+    "createdAt": "2026-05-06T06:11:38.100Z",
+    "updatedAt": "2026-07-11T11:50:09.760Z",
+    "__v": 0
+  },
+  {
+    "_id": "69fada6b294eccd0f88052f8",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Divyanshu ",
+      "email": "divyanshudua7@gmail.com",
+      "phone": "9672166034",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-05-06T06:06:35.616Z",
+    "updatedAt": "2026-05-06T06:06:35.616Z",
+    "__v": 0
+  },
+  {
+    "_id": "69fad761845612bcf14b84a0",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Kapil",
+      "email": "drkapil6152@gmail.com",
+      "phone": "9887615245",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-05-06T05:53:37.921Z",
+    "updatedAt": "2026-05-06T05:53:37.921Z",
+    "__v": 0
+  },
+  {
+    "_id": "69fad67a845612bcf14b849f",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Kapil",
+      "email": "drkapil6152@gmail.com",
+      "phone": "9887615245",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-05-06T05:49:46.036Z",
+    "updatedAt": "2026-05-06T05:49:46.036Z",
+    "__v": 0
+  },
+  {
+    "_id": "69fad60a845612bcf14b849e",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Rajendr soni",
+      "email": "rajendrasoni997@gmail.com",
+      "phone": "7014303450",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-05-06T05:47:54.570Z",
+    "updatedAt": "2026-05-06T05:47:54.570Z",
+    "__v": 0
+  },
+  {
+    "_id": "69fad0dc6ff7c063ac8b5886",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Kapil",
+      "email": "drkapil6152@gmail.com",
+      "phone": "9887615245",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-05-06T05:25:48.237Z",
+    "updatedAt": "2026-05-06T05:25:48.237Z",
+    "__v": 0
+  },
+  {
+    "_id": "69fabc4a6ff7c063ac8b5885",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Dilip Joshi ",
+      "phone": "7874331155",
+      "whatsapp": "7874331155"
+    },
+    "createdAt": "2026-05-06T03:58:02.089Z",
+    "updatedAt": "2026-05-06T03:58:02.089Z",
+    "__v": 0
+  },
+  {
+    "_id": "69faab4159ab9b72cd15cc93",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Ayush",
+      "email": "vimalshah5@gmail.com",
+      "phone": "8541254758",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-05-06T02:45:21.228Z",
+    "updatedAt": "2026-05-06T02:45:21.228Z",
+    "__v": 0
+  },
+  {
+    "_id": "69faa16d234f173bcb72adcf",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Sumit Yadav",
+      "email": "sumittnirban@gmail.com",
+      "phone": "9119321351",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-05-06T02:03:25.568Z",
+    "updatedAt": "2026-05-06T02:03:25.568Z",
+    "__v": 0
+  },
+  {
+    "_id": "69fa99a8b8b4523a3297e679",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "shreya gupta",
+      "email": "dragonflame.la20@gmail.com",
+      "phone": "9460459406",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-05-06T01:30:16.118Z",
+    "updatedAt": "2026-05-06T01:30:16.118Z",
+    "__v": 0
+  },
+  {
+    "_id": "69fa995cb8b4523a3297e678",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Shreya Gupta",
+      "email": "dragonflame.la20@gmail.com",
+      "phone": "9460459406",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-05-06T01:29:00.072Z",
+    "updatedAt": "2026-05-06T01:29:00.072Z",
+    "__v": 0
+  }
+]

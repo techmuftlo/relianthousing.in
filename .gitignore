@@ -1,0 +1,49 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/node_modules/
+
+# Production Build & Cache
+/.react-router/
+/build/
+/dist/
+/.cache/
+
+# Temporary Database Dumps & SQL Files
+*.sql
+*.dump
+
+# External Root Backup Directory
+/backup/
+
+# Uploads & User Media (preserve directory via .gitkeep)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Data Backup directory (keep tracked)
+!/data-backup/
+!/data-backup/**
+
+# Scripts directory (keep tracked)
+!/scripts/
+!/scripts/**
+
+# Logs & Debugging
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.sw?
+*.suo

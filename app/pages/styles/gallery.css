@@ -1,0 +1,88 @@
+.gallery-hero-section {
+    width: 100%;
+    height: 80vh;
+    position: relative;
+}
+
+.gallery-hero-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.9) 0%,
+            rgba(0, 0, 0, 0.7) 40%,
+            rgba(0, 0, 0, 0.4) 60%,
+            rgba(0, 0, 0, 0.1) 70%,
+            transparent 100%);
+    pointer-events: none;
+}
+
+.gallery-hero-img {
+    width: 100%;
+    height: 100%;
+}
+
+.gallery-hero-item {
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    position: absolute;
+    padding-top: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-hero-content {
+    color: #fff;
+    display: grid;
+    margin-bottom: 120px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.gallery-pill {
+    gap: 5px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.gallery-pill .dot {
+    width: 5px;
+    height: 5px;
+    display: inline-block;
+    border-radius: 50%;
+    background-color: #fff;
+}
+
+.gallery-hero-content h1 {
+    font-weight: 400;
+    font-size: 60px;
+    line-height: 1;
+    text-align: center;
+}
+
+@media screen and (max-width:1450px) {
+    .gallery-hero-section {
+        height: 95vh;
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery-hero-section {
+        height: 60vh;
+    }
+
+    .gallery-hero-img {
+        object-fit: cover;
+    }
+    .gallery-hero-content h1 {
+        font-size: 40px;
+    }
+}

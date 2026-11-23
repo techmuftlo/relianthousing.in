@@ -1,0 +1,14 @@
+.pill-container {
+    border: 1px solid #dfdfdf;
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: inline-block;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+@media screen and (max-width:768px) {
+    .pill-container {
+        font-size: 14px;
+    }
+}

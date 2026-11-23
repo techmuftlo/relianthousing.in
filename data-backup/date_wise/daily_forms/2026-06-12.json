@@ -1,0 +1,26 @@
+[
+  {
+    "_id": "6a2c52d7e0fd503a5216af88",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Harsh Juneja",
+      "phone": "8123674142",
+      "whatsapp": "8123674142"
+    },
+    "createdAt": "2026-06-12T18:41:27.637Z",
+    "updatedAt": "2026-06-12T18:41:27.637Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2be25bc847c720e0f30080",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Ranveer singh",
+      "phone": "8279264256",
+      "whatsapp": "8279264256"
+    },
+    "createdAt": "2026-06-12T10:41:31.630Z",
+    "updatedAt": "2026-06-12T10:41:31.630Z",
+    "__v": 0
+  }
+]

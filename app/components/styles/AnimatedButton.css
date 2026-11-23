@@ -1,0 +1,15 @@
+.animated-button-cta {
+    padding: 0.7rem 1.4rem;
+    border-radius: 30px;
+    background: #e10600;
+    color: #fff;
+    font-size: 1rem;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.animated-button-cta:hover {
+    color: #fff;
+    background-color: #000;
+}

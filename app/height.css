@@ -1,0 +1,164 @@
+@media (min-width: 768px) and (max-width: 912px) and (min-height: 800px) {
+
+    .main-banner {
+        max-height: 60vh;
+    }
+
+    .contact-hero-section,
+    .career-hero-section,
+    .about-hero-section,
+    .gallery-hero-section {
+        max-height: 50vh;
+    }
+
+    .home-banner-content {
+        display: none;
+    }
+
+    .main-carousel-content-container {
+        top: unset;
+        height: auto;
+        padding: 0 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .home-carsouel-swiper {
+        height: 100%;
+    }
+
+    .about-container {
+        grid-template-columns: 0.6fr, 1.4fr !important;
+        width: 95% !important;
+        padding: 30px 0px !important;
+    }
+
+
+    .articles-section {
+        padding-top: 30px;
+    }
+
+
+
+    .leadershipWrapper {
+        padding: 40px 20px;
+    }
+
+    .leadershipCardGrid {
+        gap: 20px !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .leadershipCard {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .leadershipImage {
+        height: 260px;
+    }
+
+    .leadershipQuote {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+
+    /* Contact Page */
+    .contactWrapper {
+        padding: 80px 40px !important;
+    }
+
+    /* ABout Page */
+    .img-left img {
+        margin-top: 0px !important;
+        height: fit-content !important;
+    }
+
+    .story-images img {
+        height: 100%;
+    }
+
+    .aboutStatsItem {
+        min-width: 0px !important;
+        padding: 0px !important;
+    }
+
+    .fundamentalsLeft {
+        min-width: 0px;
+    }
+
+    .fundamentalsImage {
+        height: 470px;
+    }
+
+    .fundamentalsRight {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* Footer */
+    .hero-footer {
+        height: fit-content !important;
+    }
+
+    .footer-card {
+        gap: 20px !important;
+    }
+
+    .footer-bottom {
+        padding-top: 0px;
+        margin-top: 0px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    .stats-section {
+        margin-top: 0;
+        padding: 2.5rem 1.5rem;
+    }
+
+    .stats-container {
+        grid-template-columns: 45% 55%;
+        gap: 2rem;
+        align-items: flex-start;
+    }
+
+    .stats-image-left {
+        opacity: 1 !important;
+        transform: translateX(0px) !important;
+    }
+
+    .stats-image-left img {
+        width: 95vw !important;
+        height: 500px !important;
+        object-fit: cover;
+        object-position: top center;
+        border-radius: 24px;
+        margin-left: 0px !important;
+    }
+
+    /* RIGHT IMAGE */
+    .stats-image-right img {
+        width: 95vw !important;
+        height: 500px !important;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 24px;
+        object-position: 0px !important;
+    }
+
+    /* STATS */
+    .stats-numbers {
+        justify-content: space-between;
+    }
+
+    .stat span:first-child {
+        /* font-size: clamp(2rem, 3vw, 3.5rem); */
+        font-size: 28px;
+    }
+
+}

@@ -1,0 +1,85 @@
+[
+  {
+    "_id": "6a53d56d7cecfc2597189b0f",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Ved",
+      "email": "vedant@gmail.com",
+      "phone": "8619525633",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-07-12T17:57:01.563Z",
+    "updatedAt": "2026-07-12T17:57:01.563Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a539aeb52967f14f7e16fba",
+    "formName": "jobApplication",
+    "data": {
+      "firstName": "santosh kumar",
+      "lastName": "matha",
+      "email": "mathasantosh1987@gmail.com",
+      "phone": "8802405778",
+      "jobRole": "Mis",
+      "message": "Ok",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1783864041327-CV-Santosh%20Kumar%20Matha%20Updated.pdf"
+    },
+    "createdAt": "2026-07-12T13:47:23.072Z",
+    "updatedAt": "2026-07-12T13:47:23.072Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a538e6be502fd4688dfe500",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "GARIMA SHARMA",
+      "email": "garima.sharma8498@gmail.com",
+      "phone": "6375029012",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-07-12T12:54:03.399Z",
+    "updatedAt": "2026-07-12T12:54:03.399Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a536e4ce5a9ea83ae140e9c",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Jatin",
+      "lastName": "Agarwal",
+      "email": "nexusstaffingofficial@gmail.com",
+      "phone": "9672625299",
+      "company": "Nexus Staffing ",
+      "service": "Recruitment, Hiring",
+      "description": "Nexus Staffing is a recruitment and talent acquisition partner specializing in end-to-end hiring solutions across multiple industries, including Real Estate, Hospitality, FMCG, BPO, IT, E-commerce, Retail, Manufacturing, and Corporate Functions. We support organizations with sourcing, screening, interview coordination, and successful onboarding of qualified candidates for entry-level, mid-level, and leadership positions. Our focus is on delivering quality talent within defined timelines while ensuring a seamless hiring experience for our clients."
+    },
+    "createdAt": "2026-07-12T10:37:00.775Z",
+    "updatedAt": "2026-07-12T10:37:00.775Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a5304afef4959abc28cb848",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rahul punjabi",
+      "phone": "9988810313",
+      "whatsapp": "9988810313"
+    },
+    "createdAt": "2026-07-12T03:06:23.859Z",
+    "updatedAt": "2026-07-12T03:06:23.859Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a530494ef4959abc28cb847",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Rahul punjabi",
+      "email": "rahul10313@gmail.com",
+      "phone": "9988810313",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-07-12T03:05:56.171Z",
+    "updatedAt": "2026-07-12T03:05:56.171Z",
+    "__v": 0
+  }
+]

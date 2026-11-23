@@ -1,0 +1,33 @@
+.scroll-stack {
+  position: relative;
+  /* padding-top: 100px; */
+}
+
+.scroll-stack-sticky {
+  position: sticky;
+  top: 100px;
+}
+
+.scroll-stack-item {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 90%;
+  margin: auto;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.scroll-stack-sticky {
+  position: sticky;
+  margin-bottom: 150px;
+}
+
+.scroll-stack-sticky:last-child {
+  margin-bottom: 0px;
+}
+
+@media screen and (max-width:768px) {
+  .scroll-stack-sticky {
+    margin-bottom: 100px;
+  }
+}

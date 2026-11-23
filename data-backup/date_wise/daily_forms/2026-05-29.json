@@ -1,0 +1,34 @@
+[
+  {
+    "_id": "6a19352bf4c3fb08b79d3fd3",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "ROUNAK",
+      "lastName": "MISHRA",
+      "email": "rounak@par-ken.com",
+      "phone": "9214566566",
+      "company": "Parken Solution",
+      "service": "Custom Real Estate IT Solutions, Bulk SMS, Meta Verified Whatsapp, ",
+      "description": "At Parken Solution, we specialize in helping Real Estate businesses grow with a powerful digital presence. We offer a wide range of expert services, including:\n\n1. Web & Mobile Development: Responsive websites, landing pages, custom software, and mobile applications.\n2. Digital Marketing: SEO, graphic design, social media management, and targeted marketing strategies.\n3. Communication Services: Bulk SMS, Meta WhatsApp marketing, voice calling, and IVR solutions.\n\nTo provide you with the most relevant information or a tailored strategy, could you please connect with me?\n\nRegards, Rounak Mishra - Sales Head @Parken Solution"
+    },
+    "createdAt": "2026-05-29T06:41:47.335Z",
+    "updatedAt": "2026-05-29T06:41:47.335Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a191c38e5c66e17db449da5",
+    "formName": "jobApplication",
+    "data": {
+      "firstName": "Ghanshyam",
+      "lastName": "Bhati",
+      "email": "ghanshyam.5614@gmail.com",
+      "phone": "7355500579",
+      "jobRole": "CRM",
+      "message": "",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1780030518708-1Updated-CV%20%281%29.pdf"
+    },
+    "createdAt": "2026-05-29T04:55:20.786Z",
+    "updatedAt": "2026-07-11T11:50:11.181Z",
+    "__v": 0
+  }
+]

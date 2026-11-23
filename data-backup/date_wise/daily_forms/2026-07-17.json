@@ -1,0 +1,18 @@
+[
+  {
+    "_id": "6a59de128807bdfe28d8582e",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Rahul",
+      "lastName": "sharma",
+      "email": "info.movictel@gmail.com",
+      "phone": "9001955232",
+      "company": "Movictel",
+      "service": "Real Estate Digital Marketing, Branding, Lead Generation, Social Media Management, Meta & Google Ads, Creative Content Production, Project Promotions and CRM Support.",
+      "description": "Movictel is a Jaipur-based Real Estate Growth Partner, established 8 months ago with a vision to help builders and developers achieve faster and sustainable growth through modern marketing solutions.**\n\nWe specialize in creating complete real estate marketing ecosystems—from branding and social media management to lead generation campaigns, professional shoots, and CRM support. Our focus is not just on running advertisements but on building strong brands and delivering quality leads that help projects grow.\n\nAs a startup ourselves, we understand the challenges of emerging real estate businesses. That's why we provide **cost-effective, high-quality, and result-driven marketing solutions** tailored to every project's needs.\n\nWhy Partner with Movictel?\n\n✔ Real Estate Industry Focused\n✔ Quality Creative & Professional Content\n✔ Performance-Based Lead Generation Strategies\n✔ Dedicated Growth Partner Approach\n✔ Transparent Communication & Reporting\n✔ Startup-Friendly & Affordable Solutions\n✔ Long-Term Brand Building & Sustainable Growth\n\nAt Movictel, we don't work as an agency—we work as your Real Estate Growth Partner, committed to turning your project into a successful and trusted brand.**\n"
+    },
+    "createdAt": "2026-07-17T07:47:30.188Z",
+    "updatedAt": "2026-07-17T07:47:30.188Z",
+    "__v": 0
+  }
+]

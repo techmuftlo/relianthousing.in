@@ -1,0 +1,185 @@
+.job-section {
+    padding: 80px 20px;
+}
+
+.job-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.left-side {
+    margin-bottom: 70px;
+    text-align: center;
+}
+
+.left-side h2 {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 18px;
+    text-align: center;
+    color: var(--tomato);
+}
+
+.subtitle {
+    color: #6f6f6f;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* Job Grid */
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+/* Card */
+.job-card {
+    padding: 35px;
+    border-radius: 22px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Top Meta */
+.job-top {
+    display: flex;
+    gap: 18px;
+    font-size: 14px;
+    color: #6f6f6f;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.location {
+    margin-left: auto;
+}
+
+/* Divider */
+.job-divider {
+    height: 1px;
+    background: #dddddd;
+    margin: 18px 0;
+}
+
+/* Experience Pill */
+.experience-badge {
+    display: inline-block;
+    background: #ececec;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.job-card h3 {
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: #1a1a1a;
+}
+
+.job-card p {
+    font-size: 15px;
+    color: #6f6f6f;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.apply-btn {
+    background: #e53935;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.apply-btn:hover {
+    background: #000;
+}
+
+@media (max-width: 768px) {
+    .left-side{
+        margin-bottom: 40px;
+    }
+    .job-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .job-card {
+        padding: 28px;
+        border-radius: 18px;
+    }
+
+    .job-card h3 {
+        font-size: 22px;
+    }
+
+    .job-card p {
+        font-size: 14px;
+    }
+
+    .job-top {
+        font-size: 13px;
+        gap: 12px;
+    }
+
+    .experience-badge {
+        font-size: 12px;
+        padding: 6px 14px;
+    }
+
+    .apply-btn {
+        padding: 9px 16px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .left-side h2 {
+        font-size: 28px;
+    }
+
+    .job-section {
+        padding: 50px 15px;
+    }
+
+    .job-card {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .job-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .location {
+        margin-left: 0;
+    }
+
+    .job-card h3 {
+        font-size: 20px;
+    }
+
+    .job-card p {
+        font-size: 13px;
+    }
+
+    .apply-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

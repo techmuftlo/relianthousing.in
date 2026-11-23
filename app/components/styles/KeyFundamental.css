@@ -1,0 +1,97 @@
+.fundamentalsWrapper {
+  width: 100%;
+  padding: 80px 20px;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+}
+
+.fundamentalsContainer {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.fundamentalsHeader {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.fundamentalsTitle {
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--tomato);
+}
+
+.fundamentalsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.fundamentalsCard {
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid #e6e6e6;
+  transition: 0.3s ease;
+  background: #fff;
+  text-align: center;
+}
+
+.fundamentalsCard:hover {
+  background-color: #F6F6F6;
+}
+
+.fundamentalsIcon {
+  margin-bottom: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fundamentalsIcon img {
+  width: 40px;
+}
+
+.fundamentalsCardTitle {
+  font-size: 16px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.fundamentalsCardText {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .fundamentalsWrapper {
+    padding: 40px 20px;
+  }
+
+  .fundamentalsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fundamentalsHeader {
+    margin-bottom: 20px;
+  }
+
+  .fundamentalsTitle {
+    font-size: 36px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .fundamentalsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .fundamentalsTitle {
+    font-size: 28px;
+  }
+
+}

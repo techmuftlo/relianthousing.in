@@ -1,0 +1,32 @@
+.marquee-wrapper {
+    overflow: hidden;
+    border: 1px solid #D9D9D9;
+    border-radius: 999px;
+    padding: 5px 0;
+    display: inline-block;
+    max-width: 150px;
+    margin-bottom: 20px;
+}
+
+.marquee-wrapper-item {
+    width: 90%;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+}
+
+.marquee-set {
+    display: flex;
+    gap: 40px;
+    white-space: nowrap;
+}
+
+.marquee-set span {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}

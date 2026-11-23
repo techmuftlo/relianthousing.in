@@ -1,0 +1,48 @@
+[
+  {
+    "_id": "6a189c1f5aa1e1f6878b60a3",
+    "formName": "customer-inquiry",
+    "data": {
+      "firstName": "Jiya ",
+      "lastName": "Kiran ",
+      "phone": "9521926288",
+      "inquiry": "Hello I am Kiran jiya thakur so please contact me for inquiry 3bhk apartment.\n",
+      "budget": "1.5",
+      "project": "felecia",
+      "requirement": "3bhk"
+    },
+    "createdAt": "2026-05-28T19:48:47.722Z",
+    "updatedAt": "2026-05-28T19:48:47.722Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a189c1c5aa1e1f6878b60a1",
+    "formName": "customer-inquiry",
+    "data": {
+      "firstName": "Jiya ",
+      "lastName": "Kiran ",
+      "phone": "9521926288",
+      "inquiry": "Hello I am Kiran jiya thakur so please contact me for inquiry 3bhk apartment.\n",
+      "budget": "1.5",
+      "project": "felecia",
+      "requirement": "3bhk"
+    },
+    "createdAt": "2026-05-28T19:48:44.702Z",
+    "updatedAt": "2026-05-28T19:48:44.702Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a17db8d2e773807b88bac3b",
+    "formName": "contactSiteVisit",
+    "data": {
+      "name": "Ritu Gupta",
+      "email": "ritugoyal147@gmail.com",
+      "phone": "7014685450",
+      "location": "Nri proxima",
+      "message": "Looking to site visit floresta at around 5PM"
+    },
+    "createdAt": "2026-05-28T06:07:09.242Z",
+    "updatedAt": "2026-05-28T06:07:09.242Z",
+    "__v": 0
+  }
+]

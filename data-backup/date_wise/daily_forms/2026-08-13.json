@@ -1,0 +1,359 @@
+[
+  {
+    "_id": "6a7dc6fb82694d473a5ce4d9",
+    "formName": "jobApplication",
+    "data": {
+      "firstName": "Ashish",
+      "lastName": "Sharma",
+      "email": "emitravivan2018@gmail.com",
+      "phone": "7734963913",
+      "message": "6yrs. Experience in Real Estate Residential Projects Mansarovar Location & Jagatpura Location.....",
+      "jobRole": "Sales Manager – Residential Projects",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1786627833967-Ashish%20Resume%20%282%29%20%281%29.pdf"
+    },
+    "createdAt": "2026-08-13T13:30:35.954Z",
+    "updatedAt": "2026-08-13T13:30:35.954Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7dc0a6f4beaa63354cf0e1",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Mahendra ",
+      "phone": "9509092130",
+      "whatsapp": "9509092130"
+    },
+    "createdAt": "2026-08-13T13:03:34.382Z",
+    "updatedAt": "2026-08-13T13:03:34.382Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7db551455f25b07e65a3c7",
+    "formName": "contactSiteVisit",
+    "data": {
+      "name": "Naresh Kumar",
+      "email": "info@relianthousing.in",
+      "phone": "9057833000",
+      "location": "Jaipur",
+      "message": "Looking for 2 BHK"
+    },
+    "createdAt": "2026-08-13T12:15:13.811Z",
+    "updatedAt": "2026-08-13T12:15:13.811Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d7b3a6fe82713f20ad687",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "TARUN",
+      "lastName": "MATHUR",
+      "email": "tarunakm01@gmail.com",
+      "phone": "7597144449",
+      "company": "UNISTAR : UNIVERSAL CABLES LIMITED (MP BIRLA GROUP)",
+      "service": "ELECTRICAL WIRES AND FLEXIBLE CABLES, MULTICORE FLEXIBLE CABLES, 11 KV HT CTL, 33 KV CTL, AND UPTO 500KV EHV CABLES",
+      "description": "•\tUniversal Cables Limited (MP Birla Group) was established in 1962 and is one of the Oldest India’s most trusted names in the Wires & Cables. As a flagship company of the MP Birla Group, Universal Cables Limited has consistently led the way in technological advancements and quality manufacturing since last 65 years. The company specializes in the design and manufacture of a wide range of FR/FRLSH/HRFR/HFFR/ZHLS wires, Single core/Multicore Flexible cables, Flat cables, Electron Beam Solar cables, Low Tension (LT) cables, High Tension (HT),  and power cables including Extra High Voltage (EHV)upto 500 KV, Rubber cables, Elastomeric cables, Fire Survival cables, Instrumentation cables & Special cables. \n•\tUNIVERSAL CABLES LIMITED (MP Birla Group) is having National Accreditation Board for Testing & Calibration Laboratories (NABL) lab, Govt. of India to ISO/IEC 17025. In year 1977, Universal Cables Limited (MP Birla Group) was the 1st company in INDIA to introduce XLPE cable insulation technology. \n•\tUniversal Cables Limited (MP Birla Group) had a Representation in technical committee of Bureau of Indian Standards (BIS) for making specifications IS-694, IS-7098 Part (I) & Part (II), IS-1554, IS-7098 Part-3: EHV Cables, IS-17048: HFFR wires, IEC-60840, IS-14494: Rubber cables, IS-17293: Solar cables, and many more. UNIVERSAL CABLES LIMITED has Research & Development (R&D) Laboratory aaccredited by Department of Scientific and Industrial Research, Govt. of India. UNISTAR wires are manufactured in compliance with relevant IS standards and are known for their superior quality, durability, and safety. These wires undergo stringent quality checks and meet all technical specifications required for electrical installations in residential and commercial projects.\n•\tWe assure you of our commitment to providing high-quality products and reliable service.\n\nMajor Customer Central and State Government, Industries, Institutional Project, and Builders "
+    },
+    "createdAt": "2026-08-13T08:07:22.466Z",
+    "updatedAt": "2026-08-13T08:07:22.466Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d7aa86fe82713f20ad686",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Tarun",
+      "lastName": "Mathur",
+      "email": "tarun.mathur@unistar.co.in",
+      "phone": "7597144449",
+      "company": "UNISTAR : UNIVERSAL CABLES LIMITED (MP BIRLA GROUP)",
+      "service": "ELECTRICAL WIRES AND FLEXIBLE CABLES, MULTICORE FLEXIBLE CABLES, 11 KV HT CTL, 33 KV CTL, AND UPTO 500KV EHV CABLES",
+      "description": "•\tUniversal Cables Limited (MP Birla Group) was established in 1962 and is one of the Oldest and India’s most trusted names in the Wires & Cables. As a flagship company of the MP Birla Group, Universal Cables Limited has consistently led the way in technological advancements and quality manufacturing since last 65 years. The company specializes in the design and manufacture of a wide range of FR/FRLSH/HRFR/HFFR/ZHLS wires, Single core/Multicore Flexible cables, Flat cables, Electron Beam Solar cables, Low Tension (LT) cables, High Tension (HT),  and power cables including Extra High Voltage (EHV)upto 500 KV, Rubber cables, Elastomeric cables, Fire Survival cables, Instrumentation cables & Special cables. \n•\tUNIVERSAL CABLES LIMITED (MP Birla Group) is having National Accreditation Board for Testing & Calibration Laboratories (NABL) lab, Govt. of India to ISO/IEC 17025. In year 1977, Universal Cables Limited (MP Birla Group) was the 1st company in INDIA to introduce XLPE cable insulation technology. \n•\tUniversal Cables Limited (MP Birla Group) had a Representation in technical committee of Bureau of Indian Standards (BIS) for making specifications IS-694, IS-7098 Part (I) & Part (II), IS-1554, IS-7098 Part-3: EHV Cables, IS-17048: HFFR wires, IEC-60840, IS-14494: Rubber cables, IS-17293: Solar cables, and many more. UNIVERSAL CABLES LIMITED has Research & Development (R&D) Laboratory aaccredited by Department of Scientific and Industrial Research, Govt. of India. UNISTAR wires are manufactured in compliance with relevant IS standards and are known for their superior quality, durability, and safety. These wires undergo stringent quality checks and meet all technical specifications required for electrical installations in residential and commercial projects.\n•\tWe assure you of our commitment to providing high-quality products and reliable service.\n\nMajor supplying in Central and State Government, Industries, Institutional Projects, and Builder Segment"
+    },
+    "createdAt": "2026-08-13T08:04:56.943Z",
+    "updatedAt": "2026-08-13T08:04:56.943Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d78886fe82713f20ad652",
+    "formName": "contactSiteVisit",
+    "data": {
+      "name": "Naresh Kumar",
+      "email": "info@relianthousing.in",
+      "phone": "9057833000",
+      "location": "Jaipur",
+      "message": ""
+    },
+    "createdAt": "2026-08-13T07:55:52.034Z",
+    "updatedAt": "2026-08-13T07:55:52.034Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d77746fe82713f20ad651",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Pinky ",
+      "phone": "7976162293",
+      "whatsapp": "7976162293"
+    },
+    "createdAt": "2026-08-13T07:51:16.443Z",
+    "updatedAt": "2026-08-13T07:51:16.443Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d77666fe82713f20ad650",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Pinky ",
+      "phone": "7976162293",
+      "whatsapp": "7976162293"
+    },
+    "createdAt": "2026-08-13T07:51:02.351Z",
+    "updatedAt": "2026-08-13T07:51:02.351Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d771d6fe82713f20ad64f",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Pinky ",
+      "phone": "7976162293",
+      "whatsapp": "7976162293"
+    },
+    "createdAt": "2026-08-13T07:49:49.854Z",
+    "updatedAt": "2026-08-13T07:49:49.854Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d75726fe82713f20ad64e",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Bhanu kumai",
+      "phone": "8797945080",
+      "whatsapp": "8797945080"
+    },
+    "createdAt": "2026-08-13T07:42:42.559Z",
+    "updatedAt": "2026-08-13T07:42:42.559Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d5f941b82cb5b31de861e",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Fardeen",
+      "phone": "8875218286",
+      "whatsapp": "8875218286"
+    },
+    "createdAt": "2026-08-13T06:09:24.245Z",
+    "updatedAt": "2026-08-13T06:09:24.245Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d5f941b82cb5b31de861d",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Fardeen",
+      "phone": "8875218286",
+      "whatsapp": "8875218286"
+    },
+    "createdAt": "2026-08-13T06:09:24.118Z",
+    "updatedAt": "2026-08-13T06:09:24.118Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d530447e4472305e68c49",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Rajveer singh bhati Rajveer singh bhati",
+      "email": "rrajveersinghbhati9@gmail.com",
+      "phone": "8209528991",
+      "updates": "on",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-13T05:15:48.740Z",
+    "updatedAt": "2026-08-13T05:15:48.740Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d530347e4472305e68c48",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Rajveer singh bhati Rajveer singh bhati",
+      "email": "rrajveersinghbhati9@gmail.com",
+      "phone": "8209528991",
+      "updates": "on",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-13T05:15:47.875Z",
+    "updatedAt": "2026-08-13T05:15:47.875Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d530319ad7df82d098053",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Rajveer singh bhati Rajveer singh bhati",
+      "email": "rrajveersinghbhati9@gmail.com",
+      "phone": "8209528991",
+      "updates": "on",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-13T05:15:47.856Z",
+    "updatedAt": "2026-08-13T05:15:47.856Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d527719ad7df82d098052",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Arman Khan",
+      "email": "armankhan58770@gmail.com",
+      "phone": "7014601397",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-13T05:13:27.836Z",
+    "updatedAt": "2026-08-13T05:13:27.836Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d506247e4472305e68c47",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Sanjay Damor",
+      "phone": "6355726781",
+      "whatsapp": "6355726781"
+    },
+    "createdAt": "2026-08-13T05:04:34.757Z",
+    "updatedAt": "2026-08-13T05:04:34.757Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d4f1047e4472305e68c46",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Shivani Prajapati ",
+      "phone": "8529658743",
+      "whatsapp": "8529658743"
+    },
+    "createdAt": "2026-08-13T04:58:56.406Z",
+    "updatedAt": "2026-08-13T04:58:56.406Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d4e3b47e4472305e68c45",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Sanjay Damor",
+      "phone": "6355726781",
+      "whatsapp": "6355726781"
+    },
+    "createdAt": "2026-08-13T04:55:23.200Z",
+    "updatedAt": "2026-08-13T04:55:23.200Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d3721020a19cdc82c35e4",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Sokhi khatun ",
+      "phone": "9382790360",
+      "whatsapp": "8755855346"
+    },
+    "createdAt": "2026-08-13T03:16:49.217Z",
+    "updatedAt": "2026-08-13T03:16:49.217Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d36b3020a19cdc82c35e3",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Sokhi khatun ",
+      "phone": "9382790360",
+      "whatsapp": "9382790360"
+    },
+    "createdAt": "2026-08-13T03:14:59.001Z",
+    "updatedAt": "2026-08-13T03:14:59.001Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d3419020a19cdc82c35e2",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Sumit Gupta",
+      "email": "khushigems2004@yahoo.com",
+      "phone": "9829799749",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-13T03:03:53.840Z",
+    "updatedAt": "2026-08-13T03:03:53.840Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d33ac020a19cdc82c35e1",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Sumit Gupta",
+      "email": "khushigems2004@yahoo.com",
+      "phone": "9829799749",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-13T03:02:04.239Z",
+    "updatedAt": "2026-08-13T03:02:04.239Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d3137020a19cdc82c35e0",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Piyu bamniya",
+      "email": "piyubamniya6@gmail.com",
+      "phone": "9653792284",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-08-13T02:51:35.499Z",
+    "updatedAt": "2026-08-13T02:51:35.499Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d3136020a19cdc82c35df",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Piyu bamniya",
+      "email": "piyubamniya6@gmail.com",
+      "phone": "9653792284",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-08-13T02:51:34.890Z",
+    "updatedAt": "2026-08-13T02:51:34.890Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d3136020a19cdc82c35de",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Piyu bamniya",
+      "email": "piyubamniya6@gmail.com",
+      "phone": "9653792284",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-08-13T02:51:34.448Z",
+    "updatedAt": "2026-08-13T02:51:34.448Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7d3136020a19cdc82c35dd",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Piyu bamniya",
+      "email": "piyubamniya6@gmail.com",
+      "phone": "9653792284",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-08-13T02:51:34.402Z",
+    "updatedAt": "2026-08-13T02:51:34.402Z",
+    "__v": 0
+  }
+]

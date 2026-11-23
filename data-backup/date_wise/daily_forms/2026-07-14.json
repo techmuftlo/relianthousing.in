@@ -1,0 +1,40 @@
+[
+  {
+    "_id": "6a55de726e4dc9ad7abd1660",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "testing crm ",
+      "phone": "9856452385",
+      "whatsapp": "8789556138"
+    },
+    "createdAt": "2026-07-14T07:00:02.207Z",
+    "updatedAt": "2026-07-14T07:00:02.207Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a55de70675b5915b26cd570",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "testing crm ",
+      "phone": "9856452385",
+      "whatsapp": "8789556138"
+    },
+    "createdAt": "2026-07-14T07:00:00.520Z",
+    "updatedAt": "2026-07-14T07:00:00.520Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a55cd4ae9cd59117c393225",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Aditya Gupta ",
+      "email": "greenboiling4@gmail.com",
+      "phone": "7023678171",
+      "updates": "on",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-07-14T05:46:50.288Z",
+    "updatedAt": "2026-07-14T05:46:50.288Z",
+    "__v": 0
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "_id": "6a154c3b611eae36b4fc0366",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Akarsh tyagi ",
+      "lastName": "Tyagi ",
+      "email": "tyagiakarsh951@gmail.com",
+      "phone": "8171061141",
+      "company": "Stepupcity.com ",
+      "service": "SEO Services / Digital Marketing / Website Ranking / Lead Generation",
+      "description": "We help businesses improve Google rankings, website traffic, online visibility, and lead generation through SEO and digital marketing strategies."
+    },
+    "createdAt": "2026-05-26T07:31:07.519Z",
+    "updatedAt": "2026-05-26T07:31:07.519Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a154a355e4c9566eed426f9",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "sanjali",
+      "email": "caghiyasanj@gmail.com",
+      "phone": "9001164420",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-05-26T07:22:29.360Z",
+    "updatedAt": "2026-05-26T07:22:29.360Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a1543f65e4c9566eed426f8",
+    "formName": "jobApplication",
+    "data": {
+      "firstName": "Abhinav",
+      "lastName": "Samdani",
+      "email": "abhinavsamdani@gmail.com",
+      "phone": "9390904506",
+      "jobRole": "MIS",
+      "message": "My name is Abhinav Samdani, and I have over 12 years of experience across operations, MIS reporting, process management, team handling, and cross-functional coordination, I believe my background aligns well with the requirements of the role. I have experience managing operational support activities, handling escalations, improving processes, and driving reporting and automation initiatives across multiple industries.\nI would appreciate the opportunity to discuss how my experience and skill set can contribute to your organization.\n\nPlease feel free to contact me for any further information.",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1779778548922-Abhinav%20Samdani_Resume.pdf"
+    },
+    "createdAt": "2026-05-26T06:55:50.315Z",
+    "updatedAt": "2026-07-11T11:50:10.605Z",
+    "__v": 0
+  }
+]

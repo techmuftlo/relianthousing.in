@@ -1,0 +1,83 @@
+.apply-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0px 20px;
+}
+
+.apply-container {
+  width: 100%;
+  max-width: 1100px;
+  background: #fff;
+  padding-bottom: 60px;
+  border-radius: 20px;
+}
+
+.apply-title {
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--tomato);
+}
+
+.apply-form {
+  width: 100%;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.form-group {
+  width: 100%;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #ccc;
+  padding: 12px 0;
+  font-size: 14px;
+  background: transparent;
+  outline: none;
+}
+
+.form-group textarea {
+  min-height: 120px;
+  resize: none;
+}
+
+.full {
+  grid-column: span 2;
+}
+
+.form-checkbox {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #666;
+}
+
+.submit-btn {
+  margin-top: 30px;
+  width: 100%;
+  padding: 16px;
+  background: #d92b2b;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: #b81f1f;
+}

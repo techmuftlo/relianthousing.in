@@ -1,0 +1,117 @@
+[
+  {
+    "_id": "6a47e194255802807c5b2730",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Abc Xyz",
+      "email": "someone@something.com",
+      "phone": "9988776654",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-07-03T16:21:40.612Z",
+    "updatedAt": "2026-07-03T16:21:40.612Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a47a234e077c40ddd5a25aa",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Anil ",
+      "lastName": "Motiyani",
+      "email": "anil@cobizzer.com",
+      "phone": "7568155796",
+      "company": "Cobizzer Digital Services",
+      "service": "Digital Marketing",
+      "description": "Website Management\nSEO Keyword\nSocial Media Management\nVideo Shoots and Editing\nPodcast"
+    },
+    "createdAt": "2026-07-03T11:51:16.450Z",
+    "updatedAt": "2026-07-03T11:51:16.450Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a47a233e077c40ddd5a25a9",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Anil ",
+      "lastName": "Motiyani",
+      "email": "anil@cobizzer.com",
+      "phone": "7568155796",
+      "company": "Cobizzer Digital Services",
+      "service": "Digital Marketing",
+      "description": "Website Management\nSEO Keyword\nSocial Media Management\nVideo Shoots and Editing\nPodcast"
+    },
+    "createdAt": "2026-07-03T11:51:15.422Z",
+    "updatedAt": "2026-07-03T11:51:15.422Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a47a232e077c40ddd5a25a7",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Anil ",
+      "lastName": "Motiyani",
+      "email": "anil@cobizzer.com",
+      "phone": "7568155796",
+      "company": "Cobizzer Digital Services",
+      "service": "Digital Marketing",
+      "description": "Website Management\nSEO Keyword\nSocial Media Management\nVideo Shoots and Editing\nPodcast"
+    },
+    "createdAt": "2026-07-03T11:51:14.074Z",
+    "updatedAt": "2026-07-03T11:51:14.074Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a47a231e077c40ddd5a25a5",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Anil ",
+      "lastName": "Motiyani",
+      "email": "anil@cobizzer.com",
+      "phone": "7568155796",
+      "company": "Cobizzer Digital Services",
+      "service": "Digital Marketing",
+      "description": "Website Management\nSEO Keyword\nSocial Media Management\nVideo Shoots and Editing\nPodcast"
+    },
+    "createdAt": "2026-07-03T11:51:13.924Z",
+    "updatedAt": "2026-07-03T11:51:13.924Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a476fbe7c297845fedbfd62",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Priya",
+      "email": "mkd8b33@gmail.com",
+      "phone": "7014971508",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-07-03T08:15:58.206Z",
+    "updatedAt": "2026-07-03T08:15:58.206Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a47642968a6877b432f1373",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Gitika Sharma",
+      "phone": "8209199568",
+      "whatsapp": "8209199568"
+    },
+    "createdAt": "2026-07-03T07:26:33.857Z",
+    "updatedAt": "2026-07-03T07:26:33.857Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a47641e68a6877b432f1372",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Gitika Sharma",
+      "email": "gitikas287@gmail.com",
+      "phone": "8209199568",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-07-03T07:26:22.078Z",
+    "updatedAt": "2026-07-03T07:26:22.078Z",
+    "__v": 0
+  }
+]

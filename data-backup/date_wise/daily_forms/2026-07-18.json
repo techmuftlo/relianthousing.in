@@ -1,0 +1,43 @@
+[
+  {
+    "_id": "6a5bbf73514a6aa722a0d1a6",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Juug ",
+      "email": "guuj5@gmail.com",
+      "phone": "6350876655",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-07-18T18:01:23.073Z",
+    "updatedAt": "2026-07-18T18:01:23.073Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a5b222efb604cd43b43dde1",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Chaya",
+      "email": "rakesmahal@mail.com",
+      "phone": "9950000320",
+      "updates": "on",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-07-18T06:50:22.754Z",
+    "updatedAt": "2026-07-18T06:50:22.754Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a5b0f73541636d01b9901bb",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Shweta agarwal",
+      "email": "shwetaagarwal1321@gmail.com",
+      "phone": "9511524695",
+      "updates": "on",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-07-18T05:30:27.038Z",
+    "updatedAt": "2026-07-18T05:30:27.038Z",
+    "__v": 0
+  }
+]

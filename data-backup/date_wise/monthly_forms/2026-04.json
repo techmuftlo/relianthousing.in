@@ -1,0 +1,1156 @@
+[
+  {
+    "_id": "69f2eeffa1ee4f26ca0cd5f3",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Manish ",
+      "lastName": "Sharma ",
+      "email": "sharmamanish22feb@gmail.com",
+      "phone": "9024532958",
+      "company": "Ashalr buildchem ",
+      "service": "Tile adsive ",
+      "description": ""
+    },
+    "createdAt": "2026-04-30T05:56:15.452Z",
+    "updatedAt": "2026-04-30T05:56:15.452Z",
+    "__v": 0
+  },
+  {
+    "_id": "69f1af5e39d9921e56dd1f00",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Abhinav",
+      "lastName": "Bohra",
+      "email": "Abhinavbohra544@gmail.com",
+      "phone": "9509826215",
+      "company": "Shree Natani Marble",
+      "service": "Marble&Granite",
+      "description": "We deal in Imported&Indian Marble, Granites, Kota Stone, Sandstone, Cobbles,Pebbles, Various Finishes on stone and other Natural Stones. Please contact for best rates and Superior quality products."
+    },
+    "createdAt": "2026-04-29T07:12:30.449Z",
+    "updatedAt": "2026-04-29T07:12:30.449Z",
+    "__v": 0
+  },
+  {
+    "_id": "69f0c8a3748e9f15d54305b6",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Aatastsst",
+      "email": "aafaafa@gmail.com",
+      "phone": "8888888888",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-28T14:48:03.715Z",
+    "updatedAt": "2026-04-28T14:48:03.715Z",
+    "__v": 0
+  },
+  {
+    "_id": "69f0c87a748e9f15d54305b5",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Tasbwbw",
+      "email": "w@gmail.com",
+      "phone": "8888888888",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-28T14:47:22.967Z",
+    "updatedAt": "2026-04-28T14:47:22.967Z",
+    "__v": 0
+  },
+  {
+    "_id": "69eda599d40beb62713f1fd5",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Naman Jindal",
+      "email": "namanmittal8058@gmail.com",
+      "phone": "7404863340",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-26T05:41:45.471Z",
+    "updatedAt": "2026-04-26T05:41:45.471Z",
+    "__v": 0
+  },
+  {
+    "_id": "69ec7eb4a8083994c8cfd101",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Jatin agarwal",
+      "phone": "9587738333",
+      "whatsapp": "9587738333"
+    },
+    "createdAt": "2026-04-25T08:43:32.819Z",
+    "updatedAt": "2026-04-25T08:43:32.819Z",
+    "__v": 0
+  },
+  {
+    "_id": "69ec7d8ca8083994c8cfd0ff",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Jatin",
+      "lastName": "Agarwal",
+      "email": "grvreadymix@gmail.com",
+      "phone": "8209195155",
+      "company": "Grv readymix",
+      "service": "All type of readymix",
+      "description": "Readymix supplier's "
+    },
+    "createdAt": "2026-04-25T08:38:36.721Z",
+    "updatedAt": "2026-04-25T08:38:36.721Z",
+    "__v": 0
+  },
+  {
+    "_id": "69eb562fac25da4237d50c9c",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Dinesh",
+      "lastName": "Nagar",
+      "email": "kumardineshnagar123@gmail.com",
+      "phone": "8209195155",
+      "company": "GRV INFRASTRUCTURE PVT. LTD.",
+      "service": "RMC SUPPLIER'S ",
+      "description": "Rmc Plant- goner ring road jaipur "
+    },
+    "createdAt": "2026-04-24T11:38:23.767Z",
+    "updatedAt": "2026-04-24T11:38:23.767Z",
+    "__v": 0
+  },
+  {
+    "_id": "69eb553bac25da4237d50c9b",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Dinesh nagar",
+      "phone": "8209195155",
+      "whatsapp": "8209195155"
+    },
+    "createdAt": "2026-04-24T11:34:19.433Z",
+    "updatedAt": "2026-04-24T11:34:19.433Z",
+    "__v": 0
+  },
+  {
+    "_id": "69eb5508ac25da4237d50c99",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Dinesh",
+      "lastName": "Nagar",
+      "email": "kumardineshnagar123@gmail.com",
+      "phone": "8209195155",
+      "company": "Grv infrastructure pvt ltd",
+      "service": "Readymix suppliers",
+      "description": "Plant- goner ring road "
+    },
+    "createdAt": "2026-04-24T11:33:28.569Z",
+    "updatedAt": "2026-04-24T11:33:28.569Z",
+    "__v": 0
+  },
+  {
+    "_id": "69eb53a5a2f376d718277182",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Dinesh",
+      "lastName": "Nagar",
+      "email": "kumardineshnagar123@gmail.com",
+      "phone": "8209195155",
+      "company": "GRV READYMIX",
+      "service": "Grv",
+      "description": "Readymix "
+    },
+    "createdAt": "2026-04-24T11:27:33.355Z",
+    "updatedAt": "2026-04-24T11:27:33.355Z",
+    "__v": 0
+  },
+  {
+    "_id": "69eb5322a2f376d718277181",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Dinesh",
+      "lastName": "Nagar",
+      "email": "kumardineshnagar123@gmail.com",
+      "phone": "8209195155",
+      "company": "GRV readymix",
+      "service": "",
+      "description": ""
+    },
+    "createdAt": "2026-04-24T11:25:22.168Z",
+    "updatedAt": "2026-04-24T11:25:22.168Z",
+    "__v": 0
+  },
+  {
+    "_id": "69eb52e2a2f376d718277180",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Dinesh nagar",
+      "phone": "8209195155",
+      "whatsapp": "8209195155"
+    },
+    "createdAt": "2026-04-24T11:24:18.517Z",
+    "updatedAt": "2026-04-24T11:24:18.517Z",
+    "__v": 0
+  },
+  {
+    "_id": "69eb52c2a2f376d71827717f",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Dinesh",
+      "lastName": "Nagar",
+      "email": "kumardineshnagar123@gmail.com",
+      "phone": "8209195155",
+      "company": "GRV",
+      "service": "Ready mix",
+      "description": "Readymix"
+    },
+    "createdAt": "2026-04-24T11:23:46.788Z",
+    "updatedAt": "2026-04-24T11:23:46.788Z",
+    "__v": 0
+  },
+  {
+    "_id": "69eb5258a2f376d71827717e",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Dinesh",
+      "lastName": "Nagar",
+      "email": "kumardineshnagar123@gmail.com",
+      "phone": "8209195155",
+      "company": "GRV READYMIX",
+      "service": "",
+      "description": "RMC"
+    },
+    "createdAt": "2026-04-24T11:22:00.476Z",
+    "updatedAt": "2026-04-24T11:22:00.476Z",
+    "__v": 0
+  },
+  {
+    "_id": "69eb16819302e7225dc438b9",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Yogesh",
+      "lastName": "Khandalwal",
+      "email": "yogeshkhandalwal7@gmail.com",
+      "phone": "7877526945",
+      "company": "MAPEI construction product india pvt.ltd.",
+      "service": "Company parsan ",
+      "description": "Jaipur "
+    },
+    "createdAt": "2026-04-24T07:06:41.465Z",
+    "updatedAt": "2026-04-24T07:06:41.465Z",
+    "__v": 0
+  },
+  {
+    "_id": "69eb161e9302e7225dc438b8",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Yogesh",
+      "lastName": "Khandalwal",
+      "email": "yogeshkhandalwal7@gmail.com",
+      "phone": "7877526945",
+      "company": "MAPEI construction product india pvt.ltd.",
+      "service": "Company parsan ",
+      "description": "Jaipur "
+    },
+    "createdAt": "2026-04-24T07:05:02.120Z",
+    "updatedAt": "2026-04-24T07:05:02.120Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e9c9082563329179959b5e",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Jitendra",
+      "email": "jkdabla6@gmail.com",
+      "phone": "8810399134",
+      "updates": "on",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-23T07:23:52.929Z",
+    "updatedAt": "2026-04-23T07:23:52.929Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e9c9072563329179959b5d",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Jitendra",
+      "email": "jkdabla6@gmail.com",
+      "phone": "8810399134",
+      "updates": "on",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-23T07:23:51.255Z",
+    "updatedAt": "2026-04-23T07:23:51.255Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e8bad9580b4dd1e3945872",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Deependra",
+      "email": "deependra.saini@sudevwoodtech.com",
+      "phone": "8949814747",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-22T12:11:05.111Z",
+    "updatedAt": "2026-04-22T12:11:05.111Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e8aef4175253487c1a0861",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Deependra",
+      "lastName": "Saini",
+      "email": "deependra.saini@sudevwoodtech.com",
+      "phone": "8949814747",
+      "company": "Sudev Wood Tech",
+      "service": "Complete Furniture & Interior",
+      "description": "Dear Sir, We do all type of Furniture & interior work, We have own Manufacturing Unit located in Jaitpura, Chomu, We have all the modern machinery & highily skilled Team, Kindly give us an opportunity to work on your project, We will deliver you timely & quality work. Looking forward to hear from you"
+    },
+    "createdAt": "2026-04-22T11:20:21.005Z",
+    "updatedAt": "2026-04-22T11:20:21.005Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e737b6f74f4ff5b8d18f1d",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Naman Jindal",
+      "email": "namanmittal8058@gmail.com",
+      "phone": "7404863349",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-21T08:39:18.852Z",
+    "updatedAt": "2026-04-21T08:39:18.852Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e726be69f2d1824f687e69",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Ashutosh ",
+      "lastName": "Saraswat ",
+      "email": "ashutosh.saraswat@in.panasonic.com",
+      "phone": "9414039360",
+      "company": "Panasonic life  solutions india  pvt  ltd ",
+      "service": "Electricals product ",
+      "description": "Anchor  by panasonic  Electricals  projects  product supply work  \nwe are Currently Jaipur  Ashiyana group,  Platinum Builders, Okay plus,  Kedia group,  Ganga Kotecha, north  customer  DLF, Hero reality,  Godrej, Etc."
+    },
+    "createdAt": "2026-04-21T07:26:54.292Z",
+    "updatedAt": "2026-04-21T07:26:54.292Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e65ff537f9c69bfa230c7e",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "raj",
+      "email": "shailendraraj2000@yahoo.co.in",
+      "phone": "9811898987",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-20T17:18:45.462Z",
+    "updatedAt": "2026-04-20T17:18:45.462Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e61a56049c8f0d169ad341",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Naresh ",
+      "lastName": "Kumar ",
+      "email": "hariomenterprises667@gmail.com",
+      "phone": "9928438995",
+      "company": "Hari Om enterprises ",
+      "service": "Steel pipe & glass railing working ( 2) Gst Bill sales & purchase treders ",
+      "description": "Treders "
+    },
+    "createdAt": "2026-04-20T12:21:42.183Z",
+    "updatedAt": "2026-04-20T12:21:42.183Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e61596dcf1289b25217a03",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Shubham",
+      "lastName": "Shukla",
+      "email": "shubham.shukla@accudura.in",
+      "phone": "8690346222",
+      "company": "ACCUMIX PVT LTD",
+      "service": "Rmc",
+      "description": "Hello sir/maam\nWe Are RMC and aac blocks manufacture in jaipur based company we want work with you. We delivered quantity with quality. Given chance one time."
+    },
+    "createdAt": "2026-04-20T12:01:26.769Z",
+    "updatedAt": "2026-04-20T12:01:26.769Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e61596dcf1289b25217a01",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Shubham",
+      "lastName": "Shukla",
+      "email": "shubham.shukla@accudura.in",
+      "phone": "8690346222",
+      "company": "ACCUMIX PVT LTD",
+      "service": "Rmc",
+      "description": "Hello sir/maam\nWe Are RMC and aac blocks manufacture in jaipur based company we want work with you. We delivered quantity with quality. Given chance one time."
+    },
+    "createdAt": "2026-04-20T12:01:26.078Z",
+    "updatedAt": "2026-04-20T12:01:26.078Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e61595dcf1289b252179ff",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Shubham",
+      "lastName": "Shukla",
+      "email": "shubham.shukla@accudura.in",
+      "phone": "8690346222",
+      "company": "ACCUMIX PVT LTD",
+      "service": "Rmc",
+      "description": "Hello sir/maam\nWe Are RMC and aac blocks manufacture in jaipur based company we want work with you. We delivered quantity with quality. Given chance one time."
+    },
+    "createdAt": "2026-04-20T12:01:25.319Z",
+    "updatedAt": "2026-04-20T12:01:25.319Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e603c368c1672912a2f501",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Deepak ",
+      "lastName": "Lohiya",
+      "email": "deepak95lohiya@gmail.com",
+      "phone": "8502081802",
+      "company": "Godrej locks ",
+      "service": "Digital & mortise locks",
+      "description": "Hello, Deepak Lohiya from Godrej Locks. I see all Rajasthan in projects. I would like to meet you regarding locks."
+    },
+    "createdAt": "2026-04-20T10:45:23.939Z",
+    "updatedAt": "2026-04-20T10:45:23.939Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e5ffa79b3c84e7cb4445db",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Praveen",
+      "lastName": "Saraswat",
+      "email": "praveen.saraswat011@gmail.com",
+      "phone": "8619511809",
+      "company": "Franke & Faber India Pvt Ltd",
+      "service": "Kitchen sink and chimney and all appliances ",
+      "description": "Kitchen sink and chimney RO geyser microwave oven "
+    },
+    "createdAt": "2026-04-20T10:27:51.572Z",
+    "updatedAt": "2026-04-20T10:27:51.572Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e5f85ceddcb4b86f4a379e",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Shubham",
+      "lastName": "Shukla",
+      "email": "shubham.shukla@accudura.in",
+      "phone": "8690346222",
+      "company": "Accumix Pvt Ltd",
+      "service": "RMC Manufacture ",
+      "description": "Hello Sir/Ma'am \nWe are Jaipur Based company & we are manufacture of RMC and AAC block Product in Mahindra sez Dta 2. we are delivered quality and quantity u can check each and every lot of RMC and are given fake commitments to any one. Kindly given once chance work with you,\n\nthanks and regards\nShubham Shukla"
+    },
+    "createdAt": "2026-04-20T09:56:44.467Z",
+    "updatedAt": "2026-04-20T09:56:44.467Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e5f85aeddcb4b86f4a3797",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Shubham",
+      "lastName": "Shukla",
+      "email": "shubham.shukla@accudura.in",
+      "phone": "8690346222",
+      "company": "Accumix Pvt Ltd",
+      "service": "RMC Manufacture ",
+      "description": "Hello Sir/Ma'am \nWe are Jaipur Based company & we are manufacture of RMC and AAC block Product in Mahindra sez Dta 2. we are delivered quality and quantity u can check each and every lot of RMC and are given fake commitments to any one. Kindly given once chance work with you,\n\nthanks and regards\nShubham Shukla"
+    },
+    "createdAt": "2026-04-20T09:56:42.823Z",
+    "updatedAt": "2026-04-20T09:56:42.823Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e5f859eddcb4b86f4a3795",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Shubham",
+      "lastName": "Shukla",
+      "email": "shubham.shukla@accudura.in",
+      "phone": "8690346222",
+      "company": "Accumix Pvt Ltd",
+      "service": "RMC Manufacture ",
+      "description": "Hello Sir/Ma'am \nWe are Jaipur Based company & we are manufacture of RMC and AAC block Product in Mahindra sez Dta 2. we are delivered quality and quantity u can check each and every lot of RMC and are given fake commitments to any one. Kindly given once chance work with you,\n\nthanks and regards\nShubham Shukla"
+    },
+    "createdAt": "2026-04-20T09:56:41.915Z",
+    "updatedAt": "2026-04-20T09:56:41.915Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e5d58f3c657d778f1284cc",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Sushant",
+      "lastName": "Kumar",
+      "email": "Sushant98174@gmail.com",
+      "phone": "9257485972",
+      "company": "Contechub pvt ltd",
+      "service": "Couplers ",
+      "description": "The ConTech Parallel Coupler System is a mechanical splicing solution designed to\nconnect two TMT bars through precision-cut parallel threads.\nUnlike traditional lap joints, our couplers ensure 100% bar strength, zero wastage,"
+    },
+    "createdAt": "2026-04-20T07:28:15.841Z",
+    "updatedAt": "2026-04-20T07:28:15.841Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e58e6bb50bf14659dc4211",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "CHETAN SONI SONI",
+      "email": "chetansoni.soni@gmail.com",
+      "phone": "9871195055",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-20T02:24:43.017Z",
+    "updatedAt": "2026-04-20T02:24:43.017Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e335856ca688e902393b36",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "pk",
+      "email": "oaskas@gmaill.com",
+      "phone": "8656284257",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-18T07:40:53.502Z",
+    "updatedAt": "2026-04-18T07:40:53.502Z",
+    "__v": 0
+  },
+  {
+    "_id": "69e335666ca688e902393b2f",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "pk",
+      "email": "oaskas@gmaill.com",
+      "phone": "8656284257",
+      "updates": "on",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-18T07:40:22.470Z",
+    "updatedAt": "2026-04-18T07:40:22.470Z",
+    "__v": 0
+  },
+  {
+    "_id": "69df48b2b92b6afc189af329",
+    "formName": "jobApplication",
+    "data": {
+      "firstName": "Aryavardhan Singh ",
+      "lastName": "Chouhan",
+      "email": "sajara1600@gmail.com",
+      "phone": "7878505512",
+      "jobRole": "Sales Intern ",
+      "message": "",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1776240817531-Aryavardhan%20Singh%20Chouhan-3.pdf"
+    },
+    "createdAt": "2026-04-15T08:13:38.679Z",
+    "updatedAt": "2026-07-11T11:50:09.510Z",
+    "__v": 0
+  },
+  {
+    "_id": "69ddd9350e5c4afcea776744",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Vineet Vijay",
+      "email": "vinivjy25@gmail.com",
+      "phone": "9571785777",
+      "updates": "on",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-14T06:05:41.140Z",
+    "updatedAt": "2026-04-14T06:05:41.140Z",
+    "__v": 0
+  },
+  {
+    "_id": "69dceafd21472cd100ab5d06",
+    "formName": "contactSiteVisit",
+    "data": {
+      "name": "Girish mallaya ",
+      "email": "girish.malayya@ikshealth.com",
+      "phone": "9985170260",
+      "location": "Mumbai ",
+      "message": "But house\n"
+    },
+    "createdAt": "2026-04-13T13:09:17.918Z",
+    "updatedAt": "2026-04-13T13:09:17.918Z",
+    "__v": 0
+  },
+  {
+    "_id": "69dba608eb39cb5a0bdf9cb9",
+    "formName": "contactSiteVisit",
+    "data": {
+      "name": "Rajes Subu",
+      "email": "ksjdkfjdskfj@dsdf.net",
+      "phone": "8828017914",
+      "location": "Jaipur",
+      "message": "Interested"
+    },
+    "createdAt": "2026-04-12T14:02:48.495Z",
+    "updatedAt": "2026-04-12T14:02:48.495Z",
+    "__v": 0
+  },
+  {
+    "_id": "69db0f5bc18e7ddfbdf5a8ed",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Ridhi",
+      "email": "kumari.ridhi@gmail.com",
+      "phone": "9035002887",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-12T03:19:55.558Z",
+    "updatedAt": "2026-04-12T03:19:55.558Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d7e0d5fe2282362e05aec2",
+    "formName": "jobApplication",
+    "data": {
+      "firstName": "Shivani",
+      "lastName": "Shivani",
+      "email": "shivanikatiyar50665@gmail.com",
+      "phone": "8630521812",
+      "message": "Applying for job ",
+      "jobRole": "CRM Executive",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1775755474077-SHIVANI%20KATIYAR.pdf"
+    },
+    "createdAt": "2026-04-09T17:24:37.229Z",
+    "updatedAt": "2026-07-11T11:50:09.284Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d7de87b9ad9e55dc5d7b77",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Rahul Jain",
+      "email": "rahulnrsjain@gmail.com",
+      "phone": "7568087718",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-09T17:14:47.407Z",
+    "updatedAt": "2026-04-09T17:14:47.407Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d7de63b9ad9e55dc5d7b75",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Rahul Jain",
+      "email": "rahulnrsjain@gmail.com",
+      "phone": "7568087718",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-09T17:14:11.651Z",
+    "updatedAt": "2026-04-09T17:14:11.651Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d78f68002677adf9990dfa",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Sakshi Saini",
+      "email": "sakshihere.14@gmail.com",
+      "phone": "9829304438",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-09T11:37:12.299Z",
+    "updatedAt": "2026-04-09T11:37:12.299Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d71950c2bef27526cbff72",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Sharma Sunita",
+      "phone": "9193134970",
+      "whatsapp": "9313497014"
+    },
+    "createdAt": "2026-04-09T03:13:20.786Z",
+    "updatedAt": "2026-04-09T03:13:20.786Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d71353edc28fcb4680d58e",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Mohit Agrawal",
+      "email": "mohitagrawal7737@gmail.com",
+      "phone": "7737699068",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-09T02:47:47.670Z",
+    "updatedAt": "2026-04-09T02:47:47.670Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d7132dedc28fcb4680d58b",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Mohit Agrawal",
+      "email": "mohitagrawal7737@gmail.com",
+      "phone": "7737699068",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-09T02:47:09.890Z",
+    "updatedAt": "2026-04-09T02:47:09.890Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d712e7edc28fcb4680d587",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Mohit Agrawal",
+      "email": "mohitagrawal7737@gmail.com",
+      "phone": "7737699068",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-09T02:45:59.641Z",
+    "updatedAt": "2026-04-09T02:45:59.641Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d68ddb8be46c5b67aaa826",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Punit Poonia ",
+      "email": "punitpoonia88@gmail.com",
+      "phone": "9587763988",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-08T17:18:19.102Z",
+    "updatedAt": "2026-04-08T17:18:19.102Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d68dd98be46c5b67aaa81f",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Punit Poonia ",
+      "email": "punitpoonia88@gmail.com",
+      "phone": "9587763988",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-08T17:18:17.091Z",
+    "updatedAt": "2026-04-08T17:18:17.091Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d68dd88be46c5b67aaa81d",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Punit Poonia ",
+      "email": "punitpoonia88@gmail.com",
+      "phone": "9587763988",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-08T17:18:16.178Z",
+    "updatedAt": "2026-04-08T17:18:16.178Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d5e0432283c836caddf841",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rohit More",
+      "phone": "9329552837",
+      "whatsapp": "9329552837"
+    },
+    "createdAt": "2026-04-08T04:57:39.532Z",
+    "updatedAt": "2026-04-08T04:57:39.532Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d5e043bf9db6ae6f2b0167",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rohit More",
+      "phone": "9329552837",
+      "whatsapp": "9329552837"
+    },
+    "createdAt": "2026-04-08T04:57:39.530Z",
+    "updatedAt": "2026-04-08T04:57:39.530Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d5e042bf9db6ae6f2b0163",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rohit More",
+      "phone": "9329552837",
+      "whatsapp": "9329552837"
+    },
+    "createdAt": "2026-04-08T04:57:38.769Z",
+    "updatedAt": "2026-04-08T04:57:38.769Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d5e03ebf9db6ae6f2b015c",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rohit More",
+      "phone": "9329552837",
+      "whatsapp": "9329552837"
+    },
+    "createdAt": "2026-04-08T04:57:34.251Z",
+    "updatedAt": "2026-04-08T04:57:34.251Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d5e03eee9f3c0797c675ac",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rohit More",
+      "phone": "9329552837",
+      "whatsapp": "9329552837"
+    },
+    "createdAt": "2026-04-08T04:57:34.242Z",
+    "updatedAt": "2026-04-08T04:57:34.242Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d5e03e2283c836caddf83a",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rohit More",
+      "phone": "9329552837",
+      "whatsapp": "9329552837"
+    },
+    "createdAt": "2026-04-08T04:57:34.241Z",
+    "updatedAt": "2026-04-08T04:57:34.241Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d5e03eb276b0eb60a2f707",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rohit More",
+      "phone": "9329552837",
+      "whatsapp": "9329552837"
+    },
+    "createdAt": "2026-04-08T04:57:34.193Z",
+    "updatedAt": "2026-04-08T04:57:34.193Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d5e03e497086fcfc9efb55",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rohit More",
+      "phone": "9329552837",
+      "whatsapp": "9329552837"
+    },
+    "createdAt": "2026-04-08T04:57:34.041Z",
+    "updatedAt": "2026-04-08T04:57:34.041Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d5e03ec37af110018eae16",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rohit More",
+      "phone": "9329552837",
+      "whatsapp": "9329552837"
+    },
+    "createdAt": "2026-04-08T04:57:34.030Z",
+    "updatedAt": "2026-04-08T04:57:34.030Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d5e03e8b9f7eca3ccb8ea6",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rohit More",
+      "phone": "9329552837",
+      "whatsapp": "9329552837"
+    },
+    "createdAt": "2026-04-08T04:57:34.022Z",
+    "updatedAt": "2026-04-08T04:57:34.022Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d5e03c0e5f9a446d44b6d9",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rohit More",
+      "phone": "9329552837",
+      "whatsapp": "9329552837"
+    },
+    "createdAt": "2026-04-08T04:57:32.913Z",
+    "updatedAt": "2026-04-08T04:57:32.913Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d5e03c0e5f9a446d44b6d7",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rohit More",
+      "phone": "9329552837",
+      "whatsapp": "9329552837"
+    },
+    "createdAt": "2026-04-08T04:57:32.900Z",
+    "updatedAt": "2026-04-08T04:57:32.900Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d5e03c0e5f9a446d44b6d5",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Rohit More",
+      "phone": "9329552837",
+      "whatsapp": "9329552837"
+    },
+    "createdAt": "2026-04-08T04:57:32.598Z",
+    "updatedAt": "2026-04-08T04:57:32.598Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d4c5d938b35e106e4cbbe3",
+    "formName": "jobApplication",
+    "data": {
+      "firstName": "Satish",
+      "lastName": "Nanda",
+      "email": "Satishnanda90@gmail.com",
+      "phone": "9530196831",
+      "message": "",
+      "jobRole": "Office Administrator",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1775551960123-Satish%20nanda%201.pdf"
+    },
+    "createdAt": "2026-04-07T08:52:41.659Z",
+    "updatedAt": "2026-07-11T11:50:08.867Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d4c5a338b35e106e4cbbcf",
+    "formName": "jobApplication",
+    "data": {
+      "firstName": "Satish",
+      "lastName": "Nanda",
+      "email": "Satishnanda90@gmail.com",
+      "phone": "9530196831",
+      "message": "",
+      "jobRole": "Office Administrator",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1775551904786-Satish%20nanda%201.pdf"
+    },
+    "createdAt": "2026-04-07T08:51:47.214Z",
+    "updatedAt": "2026-07-11T11:50:08.525Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d4af93dcc86a6828627b9d",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "rajaram",
+      "email": "you.bn@gmail.com",
+      "phone": "9468000000",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-07T07:17:39.465Z",
+    "updatedAt": "2026-04-07T07:17:39.465Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d4af8adcc86a6828627b96",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "rajaram",
+      "email": "you.bn@gmail.com",
+      "phone": "9468000000",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-07T07:17:30.320Z",
+    "updatedAt": "2026-04-07T07:17:30.320Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d282623863fa9ccf06b928",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Sohil raja",
+      "email": "rajasohil297@gmail.com",
+      "phone": "7727017109",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-05T15:40:18.405Z",
+    "updatedAt": "2026-04-05T15:40:18.405Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d21b24af2e6ce0d799874f",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "CHINMAY PALIWAL",
+      "email": "chinmaypaliwal21@gmail.com",
+      "phone": "9509903118",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-05T08:19:48.662Z",
+    "updatedAt": "2026-04-05T08:19:48.662Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d1ec65f977d1daffea17fa",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "saurabh agrawal",
+      "email": "computers.aarvi@gmail.com",
+      "phone": "9199830077",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-05T05:00:21.162Z",
+    "updatedAt": "2026-04-05T05:00:21.162Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d14e59d6691c628b264a83",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Manju",
+      "phone": "8958485508",
+      "whatsapp": "8958485508"
+    },
+    "createdAt": "2026-04-04T17:46:01.717Z",
+    "updatedAt": "2026-04-04T17:46:01.717Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d0f36b41c3295c1eb0cbac",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Samudra",
+      "lastName": "Munian",
+      "email": "samudramunian17@gmail.com",
+      "phone": "7449869110",
+      "company": "Siance Software",
+      "service": "IT Services Provider ",
+      "description": "We are a software development and digital solutions company based in Kolkata, specializing in building custom software platforms, websites, and digital marketing solutions for businesses across various industries.\n\nWe understand that the real estate industry is rapidly evolving and requires modern digital tools to manage property listings, customer inquiries, sales tracking, and marketing automation. Our team would be delighted to collaborate with your organization to develop a comprehensive technology solution tailored to your business needs.\n\nOur key services for real estate companies include:\n\n* Real Estate Website Development (Property listing portals)\n* Property Management Software\n* CRM System for Lead and Client Management\n* Mobile App Development for Property Buyers and Agents\n* Integration with payment gateways and booking systems\n* SEO and Digital Marketing to generate qualified property leads\n* Social media marketing and lead generation campaigns\n\nWith our expertise in software development and digital marketing, we can help your company streamline operations, improve customer engagement, and increase property sales through innovative technology solutions.\n\nWe would be happy to schedule a meeting or discussion to understand your requirements and present a customized solution for your business.\n\nThank you for your time and consideration. We look forward to the opportunity to work together."
+    },
+    "createdAt": "2026-04-04T11:18:03.876Z",
+    "updatedAt": "2026-04-04T11:18:03.876Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d0e64e3ff918cf5ad84b1b",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "anil",
+      "email": "santd805847@gmail.com",
+      "phone": "9950377088",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-04T10:22:06.313Z",
+    "updatedAt": "2026-04-04T10:22:06.313Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d0e5373ff918cf5ad84b14",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "anil",
+      "email": "santd8048847@gmail.com",
+      "phone": "9950377089",
+      "updates": "on",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-04T10:17:27.069Z",
+    "updatedAt": "2026-04-04T10:17:27.069Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d0e4f53ff918cf5ad84b10",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "anil",
+      "email": "santd80756747@gmail.com",
+      "phone": "9950377085",
+      "updates": "on",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-04-04T10:16:21.849Z",
+    "updatedAt": "2026-04-04T10:16:21.849Z",
+    "__v": 0
+  },
+  {
+    "_id": "69cf8a5cd71a38bbbe335740",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Chena Ram",
+      "lastName": "Bijarniya ",
+      "email": "ccrb1995@gmail.com",
+      "phone": "9610326536",
+      "company": "Rock Dot tile adhesive ",
+      "service": "",
+      "description": "All type primium graut, appoxy and tiles & stone adhesive "
+    },
+    "createdAt": "2026-04-03T09:37:32.730Z",
+    "updatedAt": "2026-04-03T09:37:32.730Z",
+    "__v": 0
+  },
+  {
+    "_id": "69cf8a1bd71a38bbbe33573c",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Chena Ram",
+      "lastName": "Bijarniya",
+      "email": "ccrb1995@gmail.com",
+      "phone": "9610326536",
+      "company": "Rock Dot tile adhesive ",
+      "service": "",
+      "description": "All type primium graut , appoxy and tiles & stone adhesive "
+    },
+    "createdAt": "2026-04-03T09:36:27.797Z",
+    "updatedAt": "2026-04-03T09:36:27.797Z",
+    "__v": 0
+  },
+  {
+    "_id": "69cd0f1ee1478ea7a8d80739",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "ashish Sharma ",
+      "email": "saidawat73@gmail.com",
+      "phone": "9975203762",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-01T12:27:10.053Z",
+    "updatedAt": "2026-04-01T12:27:10.053Z",
+    "__v": 0
+  },
+  {
+    "_id": "69cd0c49d87e316fb5a016dc",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Ashish Sharma",
+      "email": "saidawat73@gmail.com",
+      "phone": "9975203762",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-04-01T12:15:05.253Z",
+    "updatedAt": "2026-04-01T12:15:05.253Z",
+    "__v": 0
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "_id": "6a90625c3519d351923a4e1b",
+    "formName": "brochureDownload",
+    "data": {
+      "landingPage": "https://relianthousing.in/projects/floresta",
+      "landingURL": "https://relianthousing.in/projects/floresta",
+      "landing_url": "https://relianthousing.in/projects/floresta",
+      "timestamp": "2026-08-27T16:13:48.631Z",
+      "name": "Rakesh Mahala",
+      "email": "rakesmahala@gmail.com",
+      "phone": "9950000320",
+      "updates": "on",
+      "projectTitle": "FELECIA",
+      "submittedAt": "2026-08-27T16:14:19.351Z",
+      "submissionDate": "27/8/2026",
+      "submissionTime": "9:44:19 PM"
+    },
+    "createdAt": "2026-08-27T16:14:20.089Z",
+    "updatedAt": "2026-08-27T16:14:20.089Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a9035a2d4233da5d0d56ada",
+    "formName": "jobApplication",
+    "data": {
+      "landingPage": "https://relianthousing.in/career",
+      "landingURL": "https://relianthousing.in/career",
+      "landing_url": "https://relianthousing.in/career",
+      "timestamp": "2026-08-27T13:01:58.219Z",
+      "firstName": "HEMRAJ ",
+      "lastName": "NAYAK ",
+      "email": "hemrajnayak69@yahoo.com",
+      "phone": "8952012780",
+      "jobRole": "Office Admin ",
+      "message": "Please find attached.",
+      "submittedAt": "2026-08-27T13:03:24.042Z",
+      "submissionDate": "27/8/2026",
+      "submissionTime": "6:33:24 pm",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1787835808602-Resume.pdf"
+    },
+    "createdAt": "2026-08-27T13:03:30.690Z",
+    "updatedAt": "2026-08-27T13:03:30.690Z",
+    "__v": 0
+  }
+]

@@ -1,0 +1,54 @@
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* IMAGE */
+.blog-image img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 28px;
+}
+
+/* META ROW */
+.blog-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.blog-author {
+  background: #f3f3f3;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #777;
+  white-space: nowrap;
+}
+
+.meta-line {
+  flex: 1;
+  height: 1px;
+  background: #e5e5e5;
+}
+
+.blog-date {
+  font-size: 13px;
+  color: #999;
+  white-space: nowrap;
+}
+
+/* TITLE */
+.blog-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  font-weight: 500;
+  color: #111;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

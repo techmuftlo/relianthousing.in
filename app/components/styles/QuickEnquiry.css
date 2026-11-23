@@ -1,0 +1,220 @@
+.enquiry-wrapper {
+    padding: 70px 2%;
+}
+
+.enquiry-bg {
+    height: 100vh;
+    background-image: url("/images/form-bg.png");
+    background-size: cover;
+    background-position: center;
+    border-radius: 30px;
+    padding: 5% 0px;
+    position: relative;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.enquiry-bg-overlay {
+    width: 100%;
+    height: 100%;
+    top: 0;
+    position: absolute;
+    z-index: 1;
+    border-radius: 30px;
+    background-color: #00000080;
+
+}
+
+/* INNER CARD */
+.enquiry-card {
+    width: 94%;
+    min-height: 90%;
+    color: #000;
+    border-radius: 24px;
+    padding: 100px 20px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: #fff;
+}
+
+.enquiry-card-item {
+    width: fit-content;
+    text-align: center;
+}
+
+.enquiry-card-item .marquee-wrapper {
+    margin-bottom: 40px;
+}
+
+/* PILL */
+.enquiry-pill {
+    display: inline-block;
+    padding: 6px 18px;
+    border-radius: 20px;
+    border: 1px solid #bbb;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+
+}
+
+/* TITLE */
+.enquiry-title {
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.enquiry-title span {
+    font-style: italic;
+}
+
+/* FORM */
+.enquiry-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 40px;
+}
+
+.enquiry-form input,
+.enquiry-form select {
+    background: #dcdcdc;
+    border: none;
+    padding: 18px 22px;
+    border-radius: 30px;
+    font-size: 15px;
+    outline: none;
+}
+
+.enquiry-form select {
+    cursor: pointer;
+}
+
+/* FOOTER */
+.enquiry-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.enquiry-footer p {
+    font-size: 16px;
+    color: #4B4B4B;
+    line-height: 1.5;
+    text-align: left;
+}
+
+#EDEDED
+
+/* BUTTON */
+.enquiry-btn {
+    background: #c80000;
+    color: #fff;
+    border: none;
+    border-radius: 40px;
+    padding: 16px 26px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+}
+
+.enquiry-btn span {
+    width: 36px;
+    height: 36px;
+    background: #fff;
+    color: #c80000;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+}
+
+@media screen and (max-width:1450px) {
+    .enquiry-bg {
+        height: 115vh;
+    }
+
+    .enquiry-card {
+        padding: 70px 20px;
+        min-height: 80%;
+    }
+}
+
+@media (max-width: 900px) {
+    .enquiry-wrapper {
+        padding: 0px;
+    }
+
+    .enquiry-card {
+        padding: 50px 20px;
+    }
+
+    .enquiry-bg-overlay,
+    .enquiry-bg {
+        border-radius: 0px;
+    }
+
+    .enquiry-title {
+        font-size: 20px;
+    }
+
+    .enquiry-form {
+        grid-template-columns: 1fr;
+    }
+
+    .enquiry-footer {
+        flex-direction: column;
+    }
+    .enquiry-footer p{
+        text-align: center;
+    }
+}
+
+.react-select-container {
+    grid-column: span 1;
+}
+
+.react-select__control {
+    background: #dcdcdc !important;
+    border: none !important;
+    padding: 8px 12px !important;
+    border-radius: 30px !important;
+    font-size: 15px !important;
+    min-height: 56px !important;
+    box-shadow: none !important;
+}
+
+.react-select__control--is-focused {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.react-select__placeholder {
+    color: #666 !important;
+}
+
+.react-select__indicator-separator {
+    display: none;
+}
+
+.react-select__menu {
+    border-radius: 20px !important;
+    overflow: hidden;
+}
+
+.react-select__value-container {
+    justify-content: flex-start !important;
+    padding-left: 22px !important;
+}

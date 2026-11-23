@@ -1,0 +1,245 @@
+[
+  {
+    "_id": "6a79fb0642a7000f5094b00d",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Bharat Singh ",
+      "phone": "8949158239",
+      "whatsapp": "8949158239"
+    },
+    "createdAt": "2026-08-10T16:23:34.899Z",
+    "updatedAt": "2026-08-10T16:23:34.899Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a79fb05d56aa7133307508d",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Bharat Singh ",
+      "phone": "8949158239",
+      "whatsapp": "8949158239"
+    },
+    "createdAt": "2026-08-10T16:23:33.119Z",
+    "updatedAt": "2026-08-10T16:23:33.119Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a79fb050cdc4604bdbbb485",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Bharat Singh ",
+      "phone": "8949158239",
+      "whatsapp": "8949158239"
+    },
+    "createdAt": "2026-08-10T16:23:33.117Z",
+    "updatedAt": "2026-08-10T16:23:33.117Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a79e1a68d5fe1139248090b",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Vishesh Murarka",
+      "email": "visheshmurarka01@gmail.com",
+      "phone": "7792019002",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-10T14:35:18.164Z",
+    "updatedAt": "2026-08-10T14:35:18.164Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a79cfce4dbcac04b0ee6c70",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Kuldeep koli ",
+      "phone": "9799073910",
+      "whatsapp": "9799073910"
+    },
+    "createdAt": "2026-08-10T13:19:10.200Z",
+    "updatedAt": "2026-08-10T13:19:10.200Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a79cf864dbcac04b0ee6c6f",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Kuldeep koli ",
+      "phone": "9799073910",
+      "whatsapp": "9799073910"
+    },
+    "createdAt": "2026-08-10T13:17:58.486Z",
+    "updatedAt": "2026-08-10T13:17:58.486Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a79ceee4dbcac04b0ee6c6e",
+    "formName": "brochureDownload",
+    "data": {
+      "name": "Kuldeep koli ",
+      "email": "kuldeepshakya5755@gmail.com",
+      "phone": "9799073910",
+      "updates": "on",
+      "projectTitle": "FLORESTA"
+    },
+    "createdAt": "2026-08-10T13:15:26.291Z",
+    "updatedAt": "2026-08-10T13:15:26.291Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a79c0286285aa60c257aa1a",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "aman",
+      "lastName": "khandelwal",
+      "email": "amankhandelwal44766@gamil.com",
+      "phone": "8209187480",
+      "company": "test zone media",
+      "service": "digital marketing ",
+      "description": "We provide an integrated Real Estate Growth & Sales solution combining Digital Marketing, Meta Ads, Qualified Lead Generation, Property Reels & Creative Content, WhatsApp Automation, AI Chatbot, AI Calling, Lead Qualification, Follow-Up and Sales Automation — helping real estate businesses generate better leads and convert them into sales opportunities."
+    },
+    "createdAt": "2026-08-10T12:12:24.265Z",
+    "updatedAt": "2026-08-10T12:12:24.265Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a79c0056285aa60c257aa18",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "aman",
+      "lastName": "khandelwal",
+      "email": "amankhandelwal44766@gamil.com",
+      "phone": "8209187480",
+      "company": "test zone media",
+      "service": "digital marketing ",
+      "description": "We provide an integrated Real Estate Growth & Sales solution combining Digital Marketing, Meta Ads, Qualified Lead Generation, Property Reels & Creative Content, WhatsApp Automation, AI Chatbot, AI Calling, Lead Qualification, Follow-Up and Sales Automation — helping real estate businesses generate better leads and convert them into sales opportunities.\n"
+    },
+    "createdAt": "2026-08-10T12:11:49.480Z",
+    "updatedAt": "2026-08-10T12:11:49.480Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a79c0046285aa60c257aa16",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "aman",
+      "lastName": "khandelwal",
+      "email": "amankhandelwal44766@gamil.com",
+      "phone": "8209187480",
+      "company": "test zone media",
+      "service": "digital marketing ",
+      "description": "We provide an integrated Real Estate Growth & Sales solution combining Digital Marketing, Meta Ads, Qualified Lead Generation, Property Reels & Creative Content, WhatsApp Automation, AI Chatbot, AI Calling, Lead Qualification, Follow-Up and Sales Automation — helping real estate businesses generate better leads and convert them into sales opportunities.\n"
+    },
+    "createdAt": "2026-08-10T12:11:48.588Z",
+    "updatedAt": "2026-08-10T12:11:48.588Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a79a8beba8b705e6f3bde2f",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Bhavesh",
+      "lastName": "Sharma",
+      "email": "RJ@cretre.com",
+      "phone": "8696750118",
+      "company": "Cretre Placment",
+      "service": "Manpower agency",
+      "description": "Our Key Services\nBlue Collar Recruitment – Warehouse Associates, Pickers & Packers, Loaders/Unloaders, Delivery & Operational Staff, Helpers, Field Staff and Supervisors.\nHousekeeping & Facility Management Staffing – Housekeeping staff, Facility Associates, Cleaning Staff, Facility Supervisors and support manpower.\nSecurity Guard Staffing – Security Guards, Security Supervisors and security support staff for commercial, residential, industrial and other facilities.\nWhite Collar Recruitment – Sales, Business Development, Customer Support, HR, Finance, Administration, IT & Non-IT professionals.\nBulk Hiring – Fast and scalable manpower sourcing for high-volume requirements.\nPermanent Recruitment – End-to-end sourcing, screening, interview coordination and joining support.\nContract Staffing & Payroll – Flexible workforce deployment, payroll management and compliance support.\nCampus & Fresher Hiring – Recruitment of fresh talent for entry-level and junior positions.\nSpecialized Hiring – Targeted recruitment for experienced and specialized roles."
+    },
+    "createdAt": "2026-08-10T10:32:30.056Z",
+    "updatedAt": "2026-08-10T10:32:30.056Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a79a443e02f2d196e152944",
+    "formName": "jobApplication",
+    "data": {
+      "firstName": "Saurabh",
+      "lastName": "Nag",
+      "email": "nagsaurabh46@gmail.com",
+      "phone": "9887803239",
+      "jobRole": "Operations and maintain manager",
+      "message": "",
+      "resume": "https://relianthousing.s3.ap-south-1.amazonaws.com/forms/pdf/1786356802640-NEW%20RESUME%20UPDATE.pdf"
+    },
+    "createdAt": "2026-08-10T10:13:23.923Z",
+    "updatedAt": "2026-08-10T10:13:23.923Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a7994d0d2373e0f63c82223",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Ramakant",
+      "lastName": "Indoriya",
+      "email": "ramakantindoriya@gmail.com",
+      "phone": "9610949894",
+      "company": "Park+",
+      "service": "Boom Barrier Solution ",
+      "description": "Automated Gate Solution through a smart RFID Boom Barrier System that helps vehicles move in and out of the building quickly & in a secure manner. "
+    },
+    "createdAt": "2026-08-10T09:07:28.482Z",
+    "updatedAt": "2026-08-10T09:07:28.482Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a799497d2373e0f63c82221",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Ramakant",
+      "lastName": "Indoriya",
+      "email": "ramakantindoriya@gmail.com",
+      "phone": "9610949894",
+      "company": "Park+",
+      "service": "Boom Barrier Solution ",
+      "description": "Automated Gate Solution through a smart RFID Boom Barrier System that helps vehicles move in and out of the building quickly & in a secure manner. "
+    },
+    "createdAt": "2026-08-10T09:06:31.416Z",
+    "updatedAt": "2026-08-10T09:06:31.416Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a79945b4005b6ed91076fcc",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Ramakant",
+      "lastName": "Indoriya",
+      "email": "ramakantindoriya@gmail.com",
+      "phone": "9610949894",
+      "company": "Park+",
+      "service": "Boom Barrier Solution ",
+      "description": "Automated Gate Solution through a smart RFID Boom Barrier System that helps vehicles move in and out of the building quickly & in a secure manner. "
+    },
+    "createdAt": "2026-08-10T09:05:31.578Z",
+    "updatedAt": "2026-08-10T09:05:31.578Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a79945a4005b6ed91076fca",
+    "formName": "vendor-registration",
+    "data": {
+      "firstName": "Ramakant",
+      "lastName": "Indoriya",
+      "email": "ramakantindoriya@gmail.com",
+      "phone": "9610949894",
+      "company": "Park+",
+      "service": "Boom Barrier Solution ",
+      "description": "Automated Gate Solution through a smart RFID Boom Barrier System that helps vehicles move in and out of the building quickly & in a secure manner. "
+    },
+    "createdAt": "2026-08-10T09:05:30.895Z",
+    "updatedAt": "2026-08-10T09:05:30.895Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a793922fa529722f4a478ea",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Tejmal suman",
+      "phone": "9784381940",
+      "whatsapp": "9784381940"
+    },
+    "createdAt": "2026-08-10T02:36:18.538Z",
+    "updatedAt": "2026-08-10T02:36:18.538Z",
+    "__v": 0
+  }
+]

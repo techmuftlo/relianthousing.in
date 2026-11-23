@@ -1,0 +1,188 @@
+.career-hero-section {
+    width: 100%;
+    height: 80vh;
+    position: relative;
+}
+
+.career-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.career-hero-section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.9) 0%,
+            rgba(0, 0, 0, 0.7) 40%,
+            rgba(0, 0, 0, 0.4) 60%,
+            rgba(0, 0, 0, 0.1) 70%,
+            transparent 100%);
+    pointer-events: none;
+}
+
+.career-hero-item {
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    position: absolute;
+    padding-top: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.career-hero-content {
+    color: #fff;
+    display: grid;
+    margin-bottom: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.career-pill {
+    gap: 5px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.career-pill .dot {
+    width: 5px;
+    height: 5px;
+    display: inline-block;
+    border-radius: 50%;
+    background-color: #fff;
+}
+
+.career-hero-content h1 {
+    font-weight: 400;
+    font-size: 60px;
+    line-height: 1;
+    text-align: center;
+}
+
+.rh-culture-section {
+    display: flex;
+    z-index: 2;
+    position: relative;
+    justify-content: center;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    transform: translateY(-40px);
+    background: #fff;
+}
+
+.why-relient {
+    padding: 60px 20px;
+    padding-bottom: 0px;
+}
+
+.why-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.why-card {
+    text-align: center;
+    padding: 20px 10px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.why-card:hover {
+    transform: translateY(-4px);
+}
+.why-card-image-container{
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #ddd;
+}
+.why-card-img {
+    color: #777;
+}
+
+.why-first-image {
+}
+
+.why-card h3 {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    color: #222;
+    padding-top: 10px;
+}
+
+.why-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+}
+
+@media (max-width: 992px) {
+    .why-container {
+        gap: 20px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-relient {
+        padding-top: 0px;
+    }
+
+    .why-card {
+        border: 1px solid #ddd;
+        border-radius: 20px;
+        padding: 20px;
+        text-align: left !important;
+    }
+
+    .why-card h3 {
+        text-align: left;
+        border-top: none;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .why-container {
+        grid-template-columns: 1fr;
+    }
+
+    .why-card {
+        text-align: center;
+    }
+}
+
+
+@media screen and (max-width:1450px) {
+    .career-hero-section {
+        height: 95vh;
+    }
+}
+
+@media (max-width: 768px) {
+    .career-hero-section {
+        height: 60vh;
+    }
+
+    .career-hero-content h1 {
+        font-size: 40px;
+    }
+}

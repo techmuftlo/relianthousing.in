@@ -1,0 +1,39 @@
+[
+  {
+    "_id": "6a4e75d6ea3e1a655beec5fc",
+    "formName": "floorPlanUnlock",
+    "data": {
+      "name": "Kapil Parihar",
+      "email": "Kp.Jodhpur@yahoo.com",
+      "phone": "9785852800",
+      "projectTitle": "FELECIA"
+    },
+    "createdAt": "2026-07-08T16:07:50.361Z",
+    "updatedAt": "2026-07-08T16:07:50.361Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e0310e60464cd4ce0f843",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Prem Goyal",
+      "phone": "8890666314",
+      "whatsapp": "8890666314"
+    },
+    "createdAt": "2026-07-08T07:58:08.263Z",
+    "updatedAt": "2026-07-08T07:58:08.263Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a4e0301e60464cd4ce0f842",
+    "formName": "footerEnquiry",
+    "data": {
+      "name": "Prem Goyal",
+      "phone": "8890666314",
+      "whatsapp": "8890666314"
+    },
+    "createdAt": "2026-07-08T07:57:53.090Z",
+    "updatedAt": "2026-07-08T07:57:53.090Z",
+    "__v": 0
+  }
+]
