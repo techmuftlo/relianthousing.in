@@ -18,7 +18,7 @@ export const useRecaptcha = () => {
 
     const script = document.createElement("script");
     script.id = "recaptcha-key-script";
-    script.src = `https://www.google.com/recaptcha/enterprise.js?render=${siteKey}`;
+    script.src = `https://www.google.com/recaptcha/api.js?render=${siteKey}`;
     script.async = true;
     script.defer = true;
     script.onload = () => {
@@ -43,11 +43,8 @@ export const useRecaptcha = () => {
         return;
       }
 
-      // Support reCAPTCHA Enterprise (grecaptcha.enterprise) with fallback to standard grecaptcha
-      const client = grecaptchaObj.enterprise || grecaptchaObj;
-
-      client.ready(() => {
-        client
+      grecaptchaObj.ready(() => {
+        grecaptchaObj
           .execute(siteKey, { action })
           .then((token: string) => {
             resolve(token);

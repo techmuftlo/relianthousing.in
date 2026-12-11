@@ -2,12 +2,10 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import "./styles/Navigation.css";
-import IntrestModal from "./IntrestModal";
 import { ChevronDown } from "lucide-react";
 
 export default function Navigation() {
   const [open, setOpen] = useState(false);
-  const [modal, setModal] = useState(false);
   const [mediaOpen, setMediaOpen] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const location = useLocation();
@@ -15,8 +13,6 @@ export default function Navigation() {
 
   return (
     <>
-      <IntrestModal isVisible={modal}
-        onClose={() => setModal(false)} />
       <nav className="nav">
         <div className="nav-left">
           <Link to="/" className="nav-logo" onClick={() => {
@@ -69,11 +65,7 @@ export default function Navigation() {
         </div>
 
         <div className="nav-right">
-          <Link to="/contact">
-            <div className="nav-cta" >
-              Contact Us
-            </div>
-          </Link>
+          <Link to="/contact" className="nav-cta">Contact Us</Link>
         </div>
 
         <button

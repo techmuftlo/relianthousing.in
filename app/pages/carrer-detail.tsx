@@ -1,5 +1,5 @@
 import "./styles/career-details.css";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams } from "react-router";
 import { submitForm, getCareerBySlug } from "../api/api";
 import ThankYou from "../components/ThankYou";
@@ -30,6 +30,7 @@ export default function CareerDetails() {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<any>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const submittingRef = useRef(false);
   const nameRegex = /^[A-Za-z\s]{2,50}$/;
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const phoneRegex = /^[0-9]{10,12}$/;
@@ -92,7 +93,8 @@ export default function CareerDetails() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (loading) return;
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setLoading(true);
 
     const form = e.currentTarget;
@@ -113,6 +115,7 @@ export default function CareerDetails() {
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      submittingRef.current = false;
       setLoading(false);
       return;
     }
@@ -134,6 +137,7 @@ export default function CareerDetails() {
     } catch (err) {
       console.error("Submission failed", err);
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };

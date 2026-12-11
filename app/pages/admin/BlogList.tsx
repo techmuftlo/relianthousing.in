@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { getBlogs, deleteBlog } from "../../api/api";
+import { getAllBlogs, deleteBlog } from "../../api/api";
 import { Link } from "react-router";
 import type { Blog } from "../../api/api";
 import {
@@ -192,9 +192,9 @@ const BlogList: React.FC = () => {
   const fetchBlogs = async () => {
     try {
       setLoading(true);
-      const res = await getBlogs({ limit: 100 });
-      setBlogs(res.data.data);
-      setFiltered(res.data.data);
+      const allBlogs = await getAllBlogs();
+      setBlogs(allBlogs);
+      setFiltered(allBlogs);
     } catch (err) {
       console.error("Error fetching blogs:", err);
     } finally {

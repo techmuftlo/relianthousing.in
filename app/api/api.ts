@@ -197,6 +197,11 @@ export interface FormSubmission {
 export interface FormSubmissionResponse {
   success: boolean;
   message: string;
+  notifications?: {
+    websiteCRM: boolean;
+    googleCRM: boolean;
+    email: boolean;
+  };
 }
 
 /* =====================================
@@ -247,6 +252,30 @@ API.interceptors.response.use(
 
 export const getBlogs = (params?: BlogQueryParams) => {
   return API.get<BlogsListResponse>("/blogs", { params });
+};
+
+export const getAllBlogs = async (params?: Omit<BlogQueryParams, "page" | "limit">) => {
+  const pageSize = 50;
+  const firstPage = await getBlogs({ ...params, page: 1, limit: pageSize });
+  const pageCount = Math.max(
+    firstPage.data.totalPages || 1,
+    Math.ceil((firstPage.data.totalBlogs || firstPage.data.data.length) / pageSize),
+    1
+  );
+
+  const blogs = [...firstPage.data.data];
+  for (let firstPageInBatch = 2; firstPageInBatch <= pageCount; firstPageInBatch += 5) {
+    const pages = Array.from(
+      { length: Math.min(5, pageCount - firstPageInBatch + 1) },
+      (_, index) => firstPageInBatch + index
+    );
+    const results = await Promise.all(
+      pages.map((page) => getBlogs({ ...params, page, limit: pageSize }))
+    );
+    results.forEach((result) => blogs.push(...result.data.data));
+  }
+
+  return blogs;
 };
 
 export const getBlogBySlug = (slug: string) => {
@@ -544,38 +573,6 @@ export const exportFormResponsesAPI = (formName?: string) => {
     params: { formName },
     responseType: "blob",
   });
-};
-
-export const sendToCRM = async (data: {
-  name: string;
-  mobile: string;
-  email: string;
-  project: string;
-  budget?: string;
-  requirement?: string;
-}) => {
-  const response = await fetch(
-    "https://crm.relianthousing.in/enquirytool/api/websiteform/leads/create",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        NAME: data.name,
-        MOBILE: data.mobile,
-        EMAIL: data.email,
-        PROJECT: data.project,
-        BUDGET: data.budget || "",
-      }),
-    },
-  );
-
-  if (!response.ok) {
-    throw new Error("CRM API failed");
-  }
-
-  return response.json();
 };
 
 export default API;

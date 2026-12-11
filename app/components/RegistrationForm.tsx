@@ -3,8 +3,8 @@ import "./styles/RegistrationForm.css";
 import type { FORMDATAPROPS } from "../pages/form";
 import { useParams } from "react-router";
 import Select from "react-select";
-import { useState, useEffect } from "react";
-import { submitForm, sendToCRM } from "../api/api";
+import { useState, useEffect, useRef } from "react";
+import { submitForm } from "../api/api";
 import { gtag } from "../lib/gtag";
 import ThankYou from "./ThankYou";
 import { useRecaptcha } from "../hooks/useRecaptcha";
@@ -41,6 +41,7 @@ export default function RegistrationForm({
     const [project, setProject] = useState<any>(null);
     const [requirement, setRequirement] = useState<any>(null);
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const submittingRef = useRef(false);
 
     const nameRegex = /^[A-Za-z\s]{2,50}$/;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -58,7 +59,8 @@ export default function RegistrationForm({
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (loading) return;
+        if (submittingRef.current) return;
+        submittingRef.current = true;
         setLoading(true);
 
         const form = e.currentTarget;
@@ -93,6 +95,7 @@ export default function RegistrationForm({
 
         if (Object.keys(newErrors).length > 0) {
             setErrors(newErrors);
+            submittingRef.current = false;
             setLoading(false);
             return;
         }
@@ -104,16 +107,6 @@ export default function RegistrationForm({
                 formName: formID || "registrationForm",
                 data,
             }, undefined, recaptchaToken);
-
-            if (formID === "customer-inquiry") {
-                await sendToCRM({
-                    name: `${data.firstName} ${data.lastName}`,
-                    mobile: data.phone,
-                    email: data.email || "",
-                    project: project?.label || "",
-                    budget: budget?.label || "",
-                });
-            }
 
             await delay(1400);
 
@@ -127,6 +120,7 @@ export default function RegistrationForm({
         } catch (err) {
             console.error("Form submission failed", err);
         } finally {
+            submittingRef.current = false;
             setLoading(false);
         }
     };

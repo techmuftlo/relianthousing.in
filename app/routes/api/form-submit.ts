@@ -4,6 +4,7 @@ import { sendFormMail } from "../../lib/sendFormMail.server";
 import {
   sendWebsiteLeadToCRM,
   sendGoogleLeadIfApplicable,
+  isGoogleLead,
 } from "../../lib/googleLeads.server";
 import { corsResponse, corsError, handleCorsPreflight } from "../../lib/cors.server";
 import { checkRateLimit, getClientIp } from "../../lib/rateLimit.server";
@@ -19,6 +20,35 @@ const ALLOWED_RESUME_MIMES = new Set([
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   "application/octet-stream",
 ]);
+
+async function verifyRecaptcha(request: Request): Promise<boolean> {
+  const secret = process.env.RECAPTCHA_SECRET_KEY;
+  const token = request.headers.get("x-recaptcha-token");
+  if (!secret || !token) return false;
+
+  try {
+    const body = new URLSearchParams({ secret, response: token });
+    const response = await fetch("https://www.google.com/recaptcha/api/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body,
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) return false;
+
+    const result = await response.json() as {
+      success?: boolean;
+      score?: number;
+      action?: string;
+    };
+    return result.success === true &&
+      (typeof result.score !== "number" || result.score >= 0.5) &&
+      (!result.action || /^[a-z][a-z0-9_]{0,49}$/i.test(result.action));
+  } catch (error) {
+    console.error("reCAPTCHA verification failed:", error);
+    return false;
+  }
+}
 
 function validateResumeMagicBytes(buffer: Buffer, ext: string): boolean {
   if (buffer.length < 4) return false;
@@ -82,6 +112,15 @@ export async function action({ request }: ActionFunctionArgs) {
       429,
       request
     );
+  }
+
+  if (!process.env.RECAPTCHA_SECRET_KEY) {
+    console.error("RECAPTCHA_SECRET_KEY is not configured");
+    return corsError("Form protection is temporarily unavailable", 503, request);
+  }
+
+  if (!(await verifyRecaptcha(request))) {
+    return corsError("reCAPTCHA verification failed. Please refresh and try again.", 403, request);
   }
 
   try {
@@ -187,18 +226,40 @@ export async function action({ request }: ActionFunctionArgs) {
     // Save into PostgreSQL
     const response = await createFormResponse(formName, data);
 
-    // Asynchronous CRM, Google Leads, and Email forwarding (non-blocking)
-    Promise.allSettled([
+    // Finish dispatching before returning so serverless hosts do not stop the
+    // request while CRM or SMTP work is still running.
+    const notificationResults = await Promise.allSettled([
       sendWebsiteLeadToCRM(formName, data),
       sendGoogleLeadIfApplicable(formName, data),
       sendFormMail(formName, data),
-    ]).catch((e) => console.error("Notification dispatch error:", e));
+    ]);
+    const [websiteCrmResult, googleLeadResult, emailResult] = notificationResults;
+    const websiteCrmSent = websiteCrmResult.status === "fulfilled" && websiteCrmResult.value?.sent === true;
+    const googleLeadApplicable = isGoogleLead(formName, data);
+    const googleLeadSent = !googleLeadApplicable ||
+      (googleLeadResult.status === "fulfilled" && googleLeadResult.value?.sent === true);
+    const emailSent = emailResult.status === "fulfilled";
+
+    if (!websiteCrmSent) {
+      console.error("Website CRM dispatch failed", websiteCrmResult.status === "rejected" ? websiteCrmResult.reason : websiteCrmResult.value);
+    }
+    if (googleLeadApplicable && !googleLeadSent) {
+      console.error("Google Leads dispatch failed", googleLeadResult.status === "rejected" ? googleLeadResult.reason : googleLeadResult.value);
+    }
+    if (!emailSent) {
+      console.error("Email dispatch failed", emailResult.status === "rejected" ? emailResult.reason : "Unknown email dispatch failure");
+    }
 
     return corsResponse(
       {
         success: true,
         message: "Form submitted successfully",
         response,
+        notifications: {
+          websiteCRM: websiteCrmSent,
+          googleCRM: googleLeadSent,
+          email: emailSent,
+        },
       },
       { status: 201 },
       request

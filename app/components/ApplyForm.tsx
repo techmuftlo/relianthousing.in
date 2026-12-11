@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./styles/ApplyForm.css";
 import { submitForm } from "../api/api";
 import ThankYou from "./ThankYou";
@@ -18,6 +18,7 @@ export default function ApplyForm() {
     const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState<Errors>({});
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const submittingRef = useRef(false);
 
     const nameRegex = /^[A-Za-z\s]{2,50}$/;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -63,7 +64,8 @@ export default function ApplyForm() {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (loading) return;
+        if (submittingRef.current) return;
+        submittingRef.current = true;
         setLoading(true);
 
         const form = e.currentTarget;
@@ -84,6 +86,7 @@ export default function ApplyForm() {
 
         if (Object.keys(validationErrors).length > 0) {
             setErrors(validationErrors);
+            submittingRef.current = false;
             setLoading(false);
             return;
         }
@@ -105,6 +108,7 @@ export default function ApplyForm() {
         } catch (err) {
             console.error("Submission failed", err);
         } finally {
+            submittingRef.current = false;
             setLoading(false);
         }
     };

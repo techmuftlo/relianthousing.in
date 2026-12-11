@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getBlogs, getEvents, getProjects, getFormResponses } from "../../api/api";
+import { getAllBlogs, getEvents, getProjects, getFormResponses } from "../../api/api";
 import type { FormResponse } from "../../api/api";
 import { Link } from "react-router";
 import {
@@ -104,12 +104,12 @@ const Dashboard = () => {
     (async () => {
       try {
         const [blogRes, eventRes, projectRes, formRes] = await Promise.all([
-          getBlogs({ limit: 100 }),
+          getAllBlogs(),
           getEvents(),
           getProjects(),
           getFormResponses(),
         ]);
-        const blogs = blogRes.data.data;
+        const blogs = blogRes;
         const projectsData = projectRes.data.data;
         const formResponses: FormResponse[] = formRes.data.data || [];
 

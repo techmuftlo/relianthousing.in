@@ -3,8 +3,8 @@ import CTAButton from "../components/CTAButton";
 import { Link } from "react-router";
 import { motion, type Variants } from "motion/react";
 // import PillContainer from "../components/PillContainer";
-import { useState } from "react";
-import { submitForm, sendToCRM } from "../api/api";
+import { useRef, useState } from "react";
+import { submitForm } from "../api/api";
 import { Helmet } from "react-helmet-async";
 import { gtag } from "../lib/gtag";
 import ThankYou from "../components/ThankYou";
@@ -109,6 +109,7 @@ export default function ContactPage() {
     const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState<any>({});
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const submittingRef = useRef(false);
 
     const [budget, setBudget] = useState<any>(null);
     const [project, setProject] = useState<any>(null);
@@ -121,7 +122,8 @@ export default function ContactPage() {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (loading) return;
+        if (submittingRef.current) return;
+        submittingRef.current = true;
         setLoading(true);
 
         const form = e.currentTarget;
@@ -147,6 +149,7 @@ export default function ContactPage() {
 
         if (Object.keys(newErrors).length > 0) {
             setErrors(newErrors);
+            submittingRef.current = false;
             setLoading(false);
             return;
         }
@@ -157,19 +160,6 @@ export default function ContactPage() {
                 formName: "contactSiteVisit",
                 data,
             }, undefined, recaptchaToken);
-
-            try {
-                await sendToCRM({
-                    name: `${data.firstName} ${data.lastName}`,
-                    mobile: data.phone as string,
-                    email: "",
-                    project: project?.label || "Site Visit",
-                    budget: budget?.label || "",
-                    requirement: requirement?.label || "",
-                });
-            } catch (crmErr) {
-                console.error("CRM submission failed:", crmErr);
-            }
 
             gtag('event', 'schedule_site_visit');
             gtag('event', 'generate_lead');
@@ -185,6 +175,7 @@ export default function ContactPage() {
         } catch (err) {
             console.error("Contact form submission failed", err);
         } finally {
+            submittingRef.current = false;
             setLoading(false);
         }
     };

@@ -36,13 +36,37 @@ Modern full-stack React Server-Side Rendered (SSR) web application built with **
 Create or update `.env` in the project root:
 
 ```env
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/relianthousing
-JWT_SECRET=reliant-secret-key-super-secure-2026
+DATABASE_URL=postgresql://user:password@localhost:5432/relianthousing
+JWT_SECRET=<generate-a-long-random-secret>
 PORT=3000
 VITE_API_BASE_URL=/api
-VITE_RECAPTCHA_SITE_KEY=6Lfkt4UtAAAAANoQjTWAS4hae4N5zU9j_a_dK3Kl
-RECAPTCHA_SECRET_KEY=
+VITE_RECAPTCHA_SITE_KEY=<Google-reCAPTCHA-v3-site-key>
+RECAPTCHA_SECRET_KEY=<Google-reCAPTCHA-v3-secret-key>
 ```
+
+Both reCAPTCHA keys are required: the site key is embedded in the frontend at
+build time, and the secret key must be available to the server at runtime. Form
+submissions are rejected when the secret is missing, the token cannot be
+verified, or the v3 score is below `0.5`. Never expose the secret key in a
+`VITE_*` variable.
+
+For Docker deployments, pass the public key as a build argument and provide the
+remaining server variables through the container runtime environment:
+
+```sh
+docker build --build-arg VITE_RECAPTCHA_SITE_KEY="$VITE_RECAPTCHA_SITE_KEY" -t reliant-housing .
+```
+
+At minimum, production needs `DATABASE_URL`, a strong `JWT_SECRET`, and
+`RECAPTCHA_SECRET_KEY` at runtime. Configure `SMTP_USER` and `SMTP_PASS` if
+email notifications are required. The deployment platform must set these
+variables in its build/runtime settings; the local `.env` file is excluded from
+Docker build context.
+
+Form notification email goes to `NOTIFICATION_EMAIL`, then `SMTP_TO`, then
+`info@relianthousing.in`. Vendor registration email goes only to
+`VENDOR_NOTIFICATION_EMAIL`; configure it in the server environment to enable
+vendor notification delivery.
 
 ### 2. Database Migration & Seeding
 

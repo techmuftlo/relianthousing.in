@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./styles/IntrestModal.css";
 import CTAButton from "./CTAButton";
-import { submitForm, sendToCRM } from "../api/api";
+import { submitForm } from "../api/api";
 import { gtag } from "../lib/gtag";
 import { useRecaptcha } from "../hooks/useRecaptcha";
 
@@ -27,6 +27,7 @@ export default function FloorPlanModal({
   const { executeRecaptcha } = useRecaptcha();
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
+  const submittingRef = useRef(false);
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
@@ -64,7 +65,8 @@ export default function FloorPlanModal({
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (loading) return;
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setLoading(true);
 
     const form = e.currentTarget;
@@ -75,6 +77,7 @@ export default function FloorPlanModal({
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      submittingRef.current = false;
       setLoading(false);
       return;
     }
@@ -89,17 +92,6 @@ export default function FloorPlanModal({
         },
       }, undefined, recaptchaToken);
 
-      try {
-        await sendToCRM({
-          name: String(data.name),
-          mobile: String(data.phone),
-          email: String(data.email),
-          project: projectTitle,
-        });
-      } catch (crmErr) {
-        console.error("CRM submission failed:", crmErr);
-      }
-
       onUnlock();
 
       gtag('event', 'floor_plan_download');
@@ -113,6 +105,7 @@ export default function FloorPlanModal({
     } catch (err) {
       console.error("Form submission failed", err);
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };

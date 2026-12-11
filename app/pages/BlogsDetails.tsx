@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useParams, Link } from "react-router";
 import Lenis from "@studio-freight/lenis";
@@ -269,6 +269,7 @@ const BlogDetailPage: React.FC = () => {
 
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
+    const submittingCommentRef = useRef(false);
 
     /* ================= FETCH SINGLE BLOG ================= */
     useEffect(() => {
@@ -332,7 +333,8 @@ const BlogDetailPage: React.FC = () => {
     /* ================= FORM SUBMIT ================= */
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (loading) return;
+        if (submittingCommentRef.current) return;
+        submittingCommentRef.current = true;
         setLoading(true);
         setSuccess(false);
 
@@ -353,6 +355,7 @@ const BlogDetailPage: React.FC = () => {
             console.error("Form submission error:", error);
         }
 
+        submittingCommentRef.current = false;
         setLoading(false);
     };
 

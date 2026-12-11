@@ -369,6 +369,35 @@ const BlogPage: React.FC = () => {
                 )}
               </motion.div>
 
+              {!loading && totalPages > 1 && (
+                <nav
+                  aria-label="Blog pagination"
+                  className="flex items-center justify-between gap-4 mb-8 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3"
+                >
+                  <p className="text-sm text-gray-600">
+                    Page <span className="font-semibold text-gray-900">{currentPage}</span> of {totalPages}
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handlePageChange(currentPage - 1)}
+                      disabled={currentPage <= 1}
+                      className="rounded-full border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      Previous
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handlePageChange(currentPage + 1)}
+                      disabled={currentPage >= totalPages}
+                      className="rounded-full border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      Next
+                    </button>
+                  </div>
+                </nav>
+              )}
+
               <div className="grid lg:grid-cols-[2fr_1fr] gap-12 lg:gap-14">
                 {/* BLOG LIST */}
                 <div className="space-y-8">

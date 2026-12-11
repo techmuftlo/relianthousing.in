@@ -5,7 +5,6 @@ const getTransporter = () => {
   const pass = process.env.SMTP_PASS;
 
   if (!user || !pass) {
-    console.warn("⚠️ SMTP credentials not configured (SMTP_USER or SMTP_PASS missing). Email will not be sent.");
     return null;
   }
 
@@ -15,27 +14,33 @@ const getTransporter = () => {
       port: Number(process.env.SMTP_PORT) || 465,
       secure: process.env.SMTP_SECURE === "true" || Number(process.env.SMTP_PORT) === 465,
       auth: { user, pass },
-      tls: {
-        rejectUnauthorized: false,
-      },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 20000,
     });
   }
 
   return nodemailer.createTransport({
     service: "gmail",
     auth: { user, pass },
-    tls: {
-      rejectUnauthorized: false,
-    },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 20000,
   });
 };
 
+const escapeHtml = (value: unknown) => String(value)
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;")
+  .replace(/'/g, "&#39;");
+
 export const sendFormMail = async (formName: string, data: Record<string, any>) => {
-  try {
-    const transporter = getTransporter();
-    if (!transporter) {
-      return;
-    }
+  const transporter = getTransporter();
+  if (!transporter) {
+    throw new Error("SMTP credentials are not configured");
+  }
 
     const ignoredKeys = new Set([
       "gclid", "glcid", "GCLID", "GLCID", "gad_source", "gadSource",
@@ -58,25 +63,39 @@ export const sendFormMail = async (formName: string, data: Record<string, any>) 
         return `
           <tr>
             <td style="padding: 10px 14px; font-weight: 600; color: #444444; background-color: #f9f9fa; border-bottom: 1px solid #eeeeee; width: 35%;">
-              ${formattedKey}
+              ${escapeHtml(formattedKey)}
             </td>
             <td style="padding: 10px 14px; color: #111111; border-bottom: 1px solid #eeeeee;">
-              ${String(value)}
+              ${escapeHtml(value)}
             </td>
           </tr>
         `;
       })
       .join("");
 
-    const toEmail = process.env.NOTIFICATION_EMAIL || process.env.SMTP_TO || "info@relianthousing.in";
+    const isVendorRegistration = formName.trim().toLowerCase() === "vendor-registration";
+    const vendorNotificationEmail = process.env.VENDOR_NOTIFICATION_EMAIL?.trim();
+    if (isVendorRegistration && !vendorNotificationEmail) {
+      throw new Error("VENDOR_NOTIFICATION_EMAIL is not configured");
+    }
+    const toEmail = isVendorRegistration
+      ? vendorNotificationEmail!
+      : process.env.NOTIFICATION_EMAIL || process.env.SMTP_TO || "info@relianthousing.in";
     const senderUser = process.env.SMTP_USER;
-    const clientEmail = data.email || data.EMAIL || undefined;
+    const rawClientEmail = data.email || data.EMAIL;
+    const clientEmail = typeof rawClientEmail === "string" &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawClientEmail)
+      ? rawClientEmail
+      : undefined;
+    const subjectName = String(data.name || data.firstName || "Inquiry")
+      .replace(/[\r\n]+/g, " ")
+      .slice(0, 120);
 
     const html = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #eaeaea; border-radius: 12px; overflow: hidden; background: #ffffff;">
         <div style="background-color: #DD2A1B; padding: 20px 24px; color: #ffffff;">
           <h2 style="margin: 0; font-size: 20px; font-weight: bold; letter-spacing: 0.5px;">Reliant Housing — New Lead Submission</h2>
-          <p style="margin: 4px 0 0 0; font-size: 13px; opacity: 0.9;">Form: <strong>${formName}</strong></p>
+          <p style="margin: 4px 0 0 0; font-size: 13px; opacity: 0.9;">Form: <strong>${escapeHtml(formName)}</strong></p>
         </div>
 
         <div style="padding: 24px;">
@@ -104,15 +123,15 @@ export const sendFormMail = async (formName: string, data: Record<string, any>) 
     const mailOptions = {
       from: `"Reliant Housing Website" <${senderUser}>`,
       to: toEmail,
-      subject: `[New Lead] ${formName} - ${data.name || data.firstName || "Inquiry"}`,
+      subject: `[New Lead] ${formName} - ${subjectName}`,
       html,
       ...(clientEmail ? { replyTo: clientEmail } : {}),
     };
 
-    const info = await transporter.sendMail(mailOptions);
-    console.log(`✅ Form notification email sent for "${formName}". MessageId: ${info.messageId}`);
-  } catch (error) {
-    console.error("❌ Email sending failed in sendFormMail:", error);
+  const info = await transporter.sendMail(mailOptions);
+  if (!info.accepted?.length) {
+    throw new Error(`SMTP did not accept the notification for "${formName}"`);
   }
+  console.log(`Form notification email sent for "${formName}". MessageId: ${info.messageId}`);
 };
 
