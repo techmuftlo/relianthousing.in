@@ -6,6 +6,7 @@ import {
   Scripts,
   ScrollRestoration,
   useLocation,
+  useRouteLoaderData,
 } from "react-router";
 import { useEffect } from "react";
 import { HelmetProvider } from "react-helmet-async";
@@ -77,12 +78,31 @@ export const meta: Route.MetaFunction = () => [
   { name: "twitter:image", content: "https://relianthousing.in/favicon.png" },
 ];
 
+export async function loader() {
+  return {
+    env: {
+      VITE_RECAPTCHA_SITE_KEY:
+        process.env.VITE_RECAPTCHA_SITE_KEY ||
+        process.env.RECAPTCHA_SITE_KEY ||
+        "",
+    },
+  };
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
+  const rootData = useRouteLoaderData<typeof loader>("root");
+  const envPayload = JSON.stringify(rootData?.env ?? {}).replace(/</g, "\\u003c");
+
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.__ENV__ = ${envPayload};`,
+          }}
+        />
         {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{

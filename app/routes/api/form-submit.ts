@@ -21,31 +21,63 @@ const ALLOWED_RESUME_MIMES = new Set([
   "application/octet-stream",
 ]);
 
-async function verifyRecaptcha(request: Request): Promise<boolean> {
-  const secret = process.env.RECAPTCHA_SECRET_KEY;
-  const token = request.headers.get("x-recaptcha-token");
-  if (!secret || !token) return false;
+async function verifyRecaptcha(
+  secret: string,
+  token: string | null | undefined,
+  remoteIp?: string
+): Promise<boolean> {
+  if (!secret || !token) {
+    console.warn("reCAPTCHA check skipped/failed: missing secret or token", {
+      hasSecret: Boolean(secret),
+      hasToken: Boolean(token),
+    });
+    return false;
+  }
 
   try {
-    const body = new URLSearchParams({ secret, response: token });
+    const params: Record<string, string> = { secret, response: token };
+    if (remoteIp && remoteIp !== "127.0.0.1") {
+      params.remoteip = remoteIp;
+    }
+    const body = new URLSearchParams(params);
     const response = await fetch("https://www.google.com/recaptcha/api/siteverify", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body,
       signal: AbortSignal.timeout(5000),
     });
-    if (!response.ok) return false;
+    if (!response.ok) {
+      console.error("reCAPTCHA siteverify HTTP error:", response.status);
+      return false;
+    }
 
-    const result = await response.json() as {
+    const result = (await response.json()) as {
       success?: boolean;
       score?: number;
       action?: string;
+      hostname?: string;
+      "error-codes"?: string[];
     };
-    return result.success === true &&
-      (typeof result.score !== "number" || result.score >= 0.5) &&
-      (!result.action || /^[a-z][a-z0-9_]{0,49}$/i.test(result.action));
+
+    const validAction =
+      !result.action || /^[a-z][a-z0-9_]{0,49}$/i.test(result.action);
+    const validScore =
+      typeof result.score !== "number" || result.score >= 0.5;
+
+    if (!result.success || !validScore || !validAction) {
+      console.warn("reCAPTCHA verification rejected:", {
+        success: result.success,
+        score: result.score,
+        action: result.action,
+        hostname: result.hostname,
+        errorCodes: result["error-codes"],
+      });
+      return false;
+    }
+
+    return true;
   } catch (error) {
-    console.error("reCAPTCHA verification failed:", error);
+    console.error("reCAPTCHA verification error:", error);
     return false;
   }
 }
@@ -114,23 +146,30 @@ export async function action({ request }: ActionFunctionArgs) {
     );
   }
 
-  if (!process.env.RECAPTCHA_SECRET_KEY) {
+  const secret = process.env.RECAPTCHA_SECRET_KEY;
+  if (!secret) {
     console.error("RECAPTCHA_SECRET_KEY is not configured");
     return corsError("Form protection is temporarily unavailable", 503, request);
   }
 
-  if (!(await verifyRecaptcha(request))) {
-    return corsError("reCAPTCHA verification failed. Please refresh and try again.", 403, request);
-  }
-
   try {
     const contentType = request.headers.get("content-type") || "";
+    const headerToken = request.headers.get("x-recaptcha-token");
+    let recaptchaToken = headerToken;
     let formName = "";
     let data: any = {};
+    let resumeFile: File | null = null;
 
     if (contentType.includes("multipart/form-data")) {
       const formData = await request.formData();
       formName = (formData.get("formName") as string) || "General Enquiry";
+
+      if (!recaptchaToken) {
+        const bodyToken = formData.get("recaptchaToken");
+        if (typeof bodyToken === "string") {
+          recaptchaToken = bodyToken;
+        }
+      }
 
       const dataField = formData.get("data");
       if (typeof dataField === "string") {
@@ -141,53 +180,64 @@ export async function action({ request }: ActionFunctionArgs) {
         }
       }
 
-      // Handle resume file upload safely
-      const resumeFile = formData.get("resume") as File | null;
-      if (resumeFile && typeof resumeFile !== "string" && resumeFile.size > 0) {
-        if (resumeFile.size > MAX_RESUME_SIZE) {
-          return corsError("Resume file size must not exceed 5MB", 400, request);
-        }
-
-        const rawExt = path.extname(resumeFile.name || "").toLowerCase();
-        const mime = (resumeFile.type || "").toLowerCase();
-
-        if (!ALLOWED_RESUME_EXTS.has(rawExt)) {
-          return corsError(
-            `Resume extension '${rawExt}' is not permitted. Allowed: .pdf, .doc, .docx`,
-            400,
-            request
-          );
-        }
-
-        if (mime && !ALLOWED_RESUME_MIMES.has(mime)) {
-          return corsError("Invalid file type for resume", 400, request);
-        }
-
-        const bytes = await resumeFile.arrayBuffer();
-        const buffer = Buffer.from(bytes);
-
-        if (!validateResumeMagicBytes(buffer, rawExt)) {
-          return corsError("Invalid resume file signature", 400, request);
-        }
-
-        const uploadDir = path.join(process.cwd(), "public", "uploads", "forms");
-        await fs.mkdir(uploadDir, { recursive: true });
-
-        const randomHex = crypto.randomBytes(8).toString("hex");
-        const safeFileName = `${Date.now()}-${randomHex}${rawExt}`;
-        const targetPath = path.resolve(uploadDir, safeFileName);
-
-        if (!targetPath.startsWith(path.resolve(uploadDir))) {
-          return corsError("Invalid file path resolution", 400, request);
-        }
-
-        await fs.writeFile(targetPath, buffer);
-        data.resume = `/uploads/forms/${safeFileName}`;
+      const uploadedResume = formData.get("resume") as File | null;
+      if (uploadedResume && typeof uploadedResume !== "string" && uploadedResume.size > 0) {
+        resumeFile = uploadedResume;
       }
     } else {
       const body = await request.json().catch(() => ({}));
       formName = body.formName || "General Enquiry";
       data = body.data || body;
+      if (!recaptchaToken && typeof body.recaptchaToken === "string") {
+        recaptchaToken = body.recaptchaToken;
+      }
+    }
+
+    if (!(await verifyRecaptcha(secret, recaptchaToken, clientIp))) {
+      return corsError("reCAPTCHA verification failed. Please refresh and try again.", 403, request);
+    }
+
+    // Handle resume file upload safely AFTER reCAPTCHA passes
+    if (resumeFile) {
+      if (resumeFile.size > MAX_RESUME_SIZE) {
+        return corsError("Resume file size must not exceed 5MB", 400, request);
+      }
+
+      const rawExt = path.extname(resumeFile.name || "").toLowerCase();
+      const mime = (resumeFile.type || "").toLowerCase();
+
+      if (!ALLOWED_RESUME_EXTS.has(rawExt)) {
+        return corsError(
+          `Resume extension '${rawExt}' is not permitted. Allowed: .pdf, .doc, .docx`,
+          400,
+          request
+        );
+      }
+
+      if (mime && !ALLOWED_RESUME_MIMES.has(mime)) {
+        return corsError("Invalid file type for resume", 400, request);
+      }
+
+      const bytes = await resumeFile.arrayBuffer();
+      const buffer = Buffer.from(bytes);
+
+      if (!validateResumeMagicBytes(buffer, rawExt)) {
+        return corsError("Invalid resume file signature", 400, request);
+      }
+
+      const uploadDir = path.join(process.cwd(), "public", "uploads", "forms");
+      await fs.mkdir(uploadDir, { recursive: true });
+
+      const randomHex = crypto.randomBytes(8).toString("hex");
+      const safeFileName = `${Date.now()}-${randomHex}${rawExt}`;
+      const targetPath = path.resolve(uploadDir, safeFileName);
+
+      if (!targetPath.startsWith(path.resolve(uploadDir))) {
+        return corsError("Invalid file path resolution", 400, request);
+      }
+
+      await fs.writeFile(targetPath, buffer);
+      data.resume = `/uploads/forms/${safeFileName}`;
     }
 
     // Sanitize input payload

@@ -487,6 +487,9 @@ export const submitForm = (payload: FormSubmission, file?: File, recaptchaToken?
     formData.append("formName", finalPayload.formName);
     formData.append("data", JSON.stringify(finalPayload.data));
     formData.append("resume", file);
+    if (recaptchaToken) {
+      formData.append("recaptchaToken", recaptchaToken);
+    }
 
     return API.post<FormSubmissionResponse>("/forms/submit", formData, {
       headers: {
@@ -497,9 +500,11 @@ export const submitForm = (payload: FormSubmission, file?: File, recaptchaToken?
   }
 
   /*If NO file → normal JSON */
-  return API.post<FormSubmissionResponse>("/forms/submit", finalPayload, {
-    headers,
-  });
+  return API.post<FormSubmissionResponse>(
+    "/forms/submit",
+    recaptchaToken ? { ...finalPayload, recaptchaToken } : finalPayload,
+    { headers }
+  );
 };
 
 /* =====================================
