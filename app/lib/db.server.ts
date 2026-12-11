@@ -145,6 +145,7 @@ export async function ensureDatabaseSchema() {
         CREATE INDEX IF NOT EXISTS idx_events_slug ON events(slug);
         CREATE INDEX IF NOT EXISTS idx_careers_slug ON careers(slug);
         CREATE INDEX IF NOT EXISTS idx_form_responses_name ON form_responses(form_name);
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_form_responses_mongo_id_unique ON form_responses(mongo_id) WHERE mongo_id IS NOT NULL;
       `);
     } catch (e: any) {
       console.error('ensureDatabaseSchema error:', e.message);

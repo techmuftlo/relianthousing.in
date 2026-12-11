@@ -7,9 +7,7 @@
     "dev": "react-router dev",
     "start": "react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
-    "db:push": "node scripts/push-all-backup-to-pg.js",
-    "db:seed": "node scripts/seed-pg.js",
-    "backup:fetch": "python3 scripts/fetch_datewise_backup.py"
+    "db:seed": "node scripts/seed-pg.js"
   },
   "dependencies": {
     "@editorjs/code": "^2.9.4",
