@@ -1,3 +1,6 @@
+import type { CrmTarget, CrmDeliveryState } from "./crmDelivery";
+import { setTimeout as sleep } from "node:timers/promises";
+
 /**
  * Service to record leads in CRM:
  * 1. Primary Website CRM Webhook: https://crm.relianthousing.in/enquirytool/api/websiteform/leads/create
@@ -139,91 +142,157 @@ export const isGoogleLead = (formName = "", data: Record<string, any> = {}) => {
   return false;
 };
 
-export const sendWebsiteLeadToCRM = async (formName: string, data: Record<string, any> = {}) => {
-  try {
-    if (/blog/i.test(formName) || /comment/i.test(formName)) {
-      return { sent: false, reason: "Blog form ignored" };
-    }
 
-    const payload = extractLeadFields(formName, data);
+export const isWebsiteLead = (formName: string) => !/blog|comment/i.test(formName);
 
-    console.log(
-      `[Website CRM Webhook] Recording lead for form "${formName}" (${payload.NAME} / ${payload.MOBILE}) to ${WEBSITE_CRM_WEBHOOK_URL}`
-    );
+const safeConnectCodes = new Set([
+  "ENOTFOUND", "EAI_AGAIN", "ECONNREFUSED", "ENETUNREACH", "EHOSTUNREACH",
+  "UND_ERR_CONNECT_TIMEOUT",
+]);
 
-    const response = await fetch(WEBSITE_CRM_WEBHOOK_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const responseText = await response.text();
-    let responseData;
-    try {
-      responseData = JSON.parse(responseText);
-    } catch {
-      responseData = responseText;
-    }
-
-    if (!response.ok) {
-      console.error(
-        `[Website CRM Webhook Error] Status ${response.status}:`,
-        responseData
-      );
-      return { sent: false, status: response.status, response: responseData };
-    }
-
-    console.log(`[Website CRM Webhook Success] Lead recorded successfully:`, responseData);
-    return { sent: true, status: response.status, response: responseData };
-  } catch (err: any) {
-    console.error(`[Website CRM Webhook Error] Failed to send lead:`, err.message);
-    return { sent: false, error: err.message };
-  }
+const explanations: Record<string, string> = {
+  ENOTFOUND: "CRM hostname could not be resolved (DNS).",
+  EAI_AGAIN: "Temporary DNS resolution failure.",
+  ECONNREFUSED: "CRM server refused the connection.",
+  ENETUNREACH: "Network unreachable from the backend.",
+  EHOSTUNREACH: "CRM host unreachable from the backend.",
+  UND_ERR_CONNECT_TIMEOUT: "Timed out while establishing a connection to CRM.",
+  ECONNRESET: "Connection reset; CRM may have received the request.",
+  ETIMEDOUT: "Network timeout; CRM may have received the request.",
+  UND_ERR_SOCKET: "Socket closed; CRM may have received the request.",
+  UND_ERR_HEADERS_TIMEOUT: "CRM did not return headers before the timeout.",
+  UND_ERR_BODY_TIMEOUT: "CRM response body timed out.",
+  TIMEOUT: "CRM request exceeded its configured deadline; delivery is unknown.",
+  CERT_HAS_EXPIRED: "CRM TLS certificate has expired.",
+  UNABLE_TO_VERIFY_LEAF_SIGNATURE: "Unable to verify the CRM TLS certificate chain.",
+  DEPTH_ZERO_SELF_SIGNED_CERT: "CRM presented a self-signed TLS certificate.",
+  ERR_TLS_CERT_ALTNAME_INVALID: "CRM TLS certificate does not match the hostname.",
+  INVALID_ENDPOINT: "CRM webhook URL is invalid or not HTTPS.",
+  UNEXPECTED_RESPONSE: "CRM returned a response that could not confirm delivery.",
+  CRM_REJECTED: "CRM returned an explicit failure response.",
+  FETCH_FAILED: "CRM request failed; inspect the structured cause details.",
 };
 
-export const sendGoogleLeadIfApplicable = async (formName: string, data: Record<string, any> = {}) => {
-  try {
-    if (!isGoogleLead(formName, data)) {
-      return { sent: false, reason: "Not a Google Ads / Google lead" };
+function timeoutMs() {
+  const configured = Number(process.env.CRM_REQUEST_TIMEOUT_MS || 12000);
+  return Number.isFinite(configured) ? Math.min(30000, Math.max(1000, configured)) : 12000;
+}
+
+// Traverse nested causes and AggregateError (e.g. multiple IPv4/IPv6 connection attempts).
+// Only record network metadata, never request payloads, raw response bodies or tokens.
+export function describeCrmError(error: unknown, timedOut = false) {
+  const causes: Array<Record<string, string | number>> = [];
+  const seen = new Set<unknown>();
+  function visit(value: unknown) {
+    if (!value || typeof value !== "object" || seen.has(value) || causes.length >= 12) return;
+    seen.add(value);
+    const err = value as Record<string, unknown>;
+    const item: Record<string, string | number> = {};
+    for (const key of ["name", "code", "errno", "syscall", "hostname", "address", "port"]) {
+      const v = err[key];
+      if (typeof v === "number" || (typeof v === "string" && /^[a-zA-Z0-9_.:% -]{1,120}$/.test(v))) item[key] = v;
     }
-
-    const payload = extractLeadFields(formName, data);
-
-    console.log(
-      `[Google Lead Webhook] Dispatching lead for form "${formName}" to ${GOOGLE_CRM_WEBHOOK_URL}`
-    );
-
-    const response = await fetch(GOOGLE_CRM_WEBHOOK_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const responseText = await response.text();
-    let responseData;
-    try {
-      responseData = JSON.parse(responseText);
-    } catch {
-      responseData = responseText;
-    }
-
-    if (!response.ok) {
-      console.error(
-        `[Google Lead Webhook Error] Status ${response.status}:`,
-        responseData
-      );
-      return { sent: false, status: response.status, response: responseData };
-    }
-
-    console.log(`[Google Lead Webhook Success] Google lead submitted successfully:`, responseData);
-    return { sent: true, status: response.status, response: responseData };
-  } catch (err: any) {
-    console.error(`[Google Lead Webhook Error] Failed to send Google lead:`, err.message);
-    return { sent: false, error: err.message };
+    if (Object.keys(item).length) causes.push(item);
+    visit(err.cause);
+    if (Array.isArray(err.errors)) err.errors.forEach(visit);
   }
-};
+  visit(error);
+  const codes = causes.map(c => c.code).filter((code): code is string => typeof code === "string");
+  const code = timedOut ? "TIMEOUT" : codes.find(c => explanations[c]) || codes[0] || "FETCH_FAILED";
+  // Retry only when every reported error code is a known pre-request connection failure.
+  const safeToRetry = !timedOut && codes.length > 0 && codes.every(c => safeConnectCodes.has(c));
+  return { code, detail: explanations[code] || explanations.FETCH_FAILED, causes, safeToRetry };
+}
 
+type AttemptResult = Omit<CrmDeliveryState, "attempts" | "updatedAt" | "dispatchId"> & { safeToRetry?: boolean };
+
+function log(level: "log" | "warn" | "error", event: string, details: Record<string, unknown>) {
+  console[level](JSON.stringify({ event, timestamp: new Date().toISOString(), ...details }));
+}
+
+async function attemptCrm(target: CrmTarget, formName: string, data: Record<string, any>, leadId: number, dispatchId: string, attempt: number): Promise<AttemptResult> {
+  const started = Date.now();
+  const deadline = timeoutMs();
+  const context = { target, leadId, dispatchId, attempt, timeoutMs: deadline };
+  const url = target === "website" ? WEBSITE_CRM_WEBHOOK_URL : GOOGLE_CRM_WEBHOOK_URL;
+  let endpoint: URL;
+  try {
+    endpoint = new URL(url);
+    if (endpoint.protocol !== "https:" || endpoint.username || endpoint.password) throw new Error("Invalid endpoint");
+  } catch {
+    log("error", "crm.webhook.configuration_error", { ...context, code: "INVALID_ENDPOINT" });
+    return { status: "failed", code: "INVALID_ENDPOINT", detail: explanations.INVALID_ENDPOINT, durationMs: Date.now() - started };
+  }
+  const endpointInfo = { host: endpoint.hostname, path: endpoint.pathname };
+  const signal = AbortSignal.timeout(deadline);
+  let httpStatus: number | undefined;
+  log("log", "crm.webhook.started", { ...context, ...endpointInfo });
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(extractLeadFields(formName, data)),
+      signal,
+      // Never forward the CRM POST (and lead PII) to a redirected host.
+      redirect: "manual",
+    });
+    httpStatus = response.status;
+    const responseText = await response.text();
+    let body: any;
+    try { body = JSON.parse(responseText); } catch { body = undefined; }
+    const durationMs = Date.now() - started;
+    const explicitFailure = body && typeof body === "object" && (
+      body.success === false || body.status === false ||
+      (typeof body.status === "string" && /^(error|failed|failure)$/i.test(body.status)) ||
+      Boolean(body.error) || (typeof body.success === "string" && /^(false|error|failed|failure)$/i.test(body.success))
+    );
+    const affirmative = (value: unknown) => typeof value === "string" &&
+      /^(?:ok|success|true|(?:query|lead|enquiry|inquiry)(?: (?:added|created|recorded|submitted|saved))?(?: successfully)?)\.?$/i.test(value.trim());
+    const explicitSuccess = response.status === 204 || (
+      body && typeof body === "object" && !Array.isArray(body) &&
+      (body.success === true || body.status === true || affirmative(body.success) ||
+       affirmative(body.status) || affirmative(body.message))
+    ) || (body === undefined && affirmative(responseText));
+    const responseMeta = {
+      ...context, ...endpointInfo, httpStatus, durationMs,
+      contentType: response.headers.get("content-type")?.split(";")[0],
+      responseBytes: Buffer.byteLength(responseText),
+      responseKind: body === undefined ? "non-json" : "json",
+      explicitFailure: Boolean(explicitFailure),
+      explicitSuccess: Boolean(explicitSuccess),
+    };
+    if (!response.ok || explicitFailure) {
+      const code = !response.ok ? `HTTP_${httpStatus}` : "CRM_REJECTED";
+      const detail = !response.ok ? `CRM returned HTTP ${httpStatus}.` : explanations.CRM_REJECTED;
+      log("error", "crm.webhook.rejected", { ...responseMeta, code, detail });
+      return { status: httpStatus >= 500 || (httpStatus >= 300 && httpStatus < 400) ? "uncertain" : "failed", code, detail, httpStatus, durationMs };
+    }
+    // A proxy login/error page or generic JSON 2xx is not proof of delivery.
+    if (!explicitSuccess) {
+      log("warn", "crm.webhook.unconfirmed", { ...responseMeta, code: "UNEXPECTED_RESPONSE" });
+      return { status: "uncertain", code: "UNEXPECTED_RESPONSE", detail: explanations.UNEXPECTED_RESPONSE, httpStatus, durationMs };
+    }
+    log("log", "crm.webhook.delivered", responseMeta);
+    return { status: "sent", httpStatus, durationMs };
+  } catch (error) {
+    const diagnostic = describeCrmError(error, signal.aborted);
+    const durationMs = Date.now() - started;
+    const safeToRetry = httpStatus === undefined && diagnostic.safeToRetry;
+    log("error", "crm.webhook.failed", { ...context, ...endpointInfo, ...diagnostic, safeToRetry, httpStatus, durationMs });
+    return { status: safeToRetry ? "failed" : "uncertain", code: diagnostic.code, detail: diagnostic.detail, safeToRetry, httpStatus, durationMs };
+  }
+}
+
+// A single retry is safe only for pre-request failures. Never blindly replay ambiguous POSTs.
+export async function dispatchCrmWebhook(target: CrmTarget, formName: string, data: Record<string, any>, leadId: number, dispatchId: string, previousAttempts: number): Promise<CrmDeliveryState> {
+  let attempts = 1;
+  let result = await attemptCrm(target, formName, data, leadId, dispatchId, previousAttempts + attempts);
+  if (result.safeToRetry) {
+    log("warn", "crm.webhook.retry_scheduled", { target, leadId, dispatchId, code: result.code, delayMs: 750 });
+    await sleep(750);
+    attempts++;
+    result = await attemptCrm(target, formName, data, leadId, dispatchId, previousAttempts + attempts);
+  }
+  const { safeToRetry: _safeToRetry, ...state } = result;
+  return { ...state, attempts: previousAttempts + attempts, updatedAt: new Date().toISOString(), dispatchId };
+}

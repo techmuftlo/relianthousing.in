@@ -145,3 +145,21 @@ relianthousing.in/
 | `/api/admin/login` | POST | Admin login authentication (JWT) |
 | `/api/admin/change-password` | POST | Admin password change |
 | `/api/upload` | POST | File / image upload handler |
+
+### CRM delivery troubleshooting
+
+Form submissions are saved in PostgreSQL before dispatch; each applicable CRM destination is tracked separately in `form_responses.crm_delivery`. Older submissions are marked untracked rather than automatically replayed. The Form Responses admin page exposes delivery status, error code, attempt count, duration, and a per-destination Retry action. Verify a lead is missing in that CRM before retrying (including untracked or uncertain deliveries). Successful destinations cannot be resent through the retry API.
+
+- `CRM_REQUEST_TIMEOUT_MS` controls the per-attempt deadline (default 12000 ms, clamped to 1000–30000 ms).
+- One automatic retry (750 ms delay) is allowed for recognized pre-request connection errors only. HTTP failures, response timeouts and socket failures are not automatically retried because a POST may already have created a lead.
+- Logs in Dokploy are JSON events with `leadId`, `dispatchId`, `target`, attempt, endpoint host/path, HTTP status, elapsed time, network error codes and nested causes. Raw lead payloads and response bodies are not logged.
+- A crash or database update failure after sending can leave a delivery in `sending`; after five minutes an admin may retry only after checking CRM. No background scheduler or CRM-side idempotency guarantee is assumed.
+- `POST /api/forms/:id/crm-retry` requires admin authentication and JSON `{"target":"website","verifiedMissing":true}` (or `"google"`). Non-applicable and already-sent deliveries are blocked.
+
+From the deployed application container, probe CRM without creating any lead:
+
+```sh
+node -e "fetch('https://crm.relianthousing.in/enquirytool/api/websiteform/leads/create',{method:'HEAD',signal:AbortSignal.timeout(12000)}).then(r=>console.log(r.status)).catch(e=>console.error(e,e.cause))"
+```
+
+A 405 response still proves the connection worked; the endpoint may only accept POST.

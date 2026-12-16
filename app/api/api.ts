@@ -1,3 +1,4 @@
+import type { CrmDelivery, CrmDeliveryState, CrmTarget } from "../lib/crmDelivery";
 // @ts-ignore
 import axios, { AxiosError } from "axios";
 import { getTrackingData } from "../lib/utm";
@@ -562,6 +563,8 @@ export const deleteCareer = (id: string) =>
 
 export interface FormResponse {
   _id: string;
+  id: number;
+  crmDelivery?: CrmDelivery;
   formName: string;
   data: Record<string, any>;
   createdAt: string;
@@ -572,6 +575,9 @@ export const getFormResponses = (formName?: string) => {
     params: { formName },
   });
 };
+
+export const retryCrmDelivery = (id: number, target: CrmTarget) =>
+  API.post<{ success: boolean; state: CrmDeliveryState }>(`/forms/${id}/crm-retry`, { target, verifiedMissing: true });
 
 export const exportFormResponsesAPI = (formName?: string) => {
   return API.get("/forms/export", {

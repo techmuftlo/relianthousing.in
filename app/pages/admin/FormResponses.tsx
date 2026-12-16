@@ -1,18 +1,14 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { getFormResponses, exportFormResponsesAPI } from "../../api/api";
+import { getFormResponses, exportFormResponsesAPI, retryCrmDelivery } from "../../api/api";
 import {
   Calendar, Tag, User, Phone, Mail, MessageSquare,
   FileText, Download, Map, Inbox, Layers, Search, FileSpreadsheet,
   Coins, Building2, ClipboardList
 } from "lucide-react";
 
-interface FormResponse {
-  _id: string;
-  formName: string;
-  data: Record<string, any>;
-  createdAt: string;
-}
+import type { FormResponse } from "../../api/api";
+import type { CrmTarget, CrmDeliveryState } from "../../lib/crmDelivery";
 
 /* ─────────────────────────────────────────
    Config
@@ -109,6 +105,25 @@ const SkeletonCard = () => (
    Response Card
 ───────────────────────────────────────── */
 const ResponseCard: React.FC<{ response: FormResponse; index: number }> = ({ response: r, index }) => {
+  const [delivery, setDelivery] = useState(r.crmDelivery || {});
+  const [busy, setBusy] = useState<CrmTarget | null>(null);
+  const [retryError, setRetryError] = useState("");
+  useEffect(() => { setDelivery(r.crmDelivery || {}); }, [r.crmDelivery]);
+  const retry = async (target: CrmTarget) => {
+    if (!window.confirm("Have you verified that this lead is missing from the selected CRM? Resending an existing lead can create a duplicate.")) return;
+    setBusy(target);
+    setRetryError("");
+    try {
+      const res = await retryCrmDelivery(r.id, target);
+      setDelivery(previous => ({ ...previous, [target]: res.data.state }));
+    } catch (err: any) {
+      setRetryError(err.response?.data?.message || "Retry could not be confirmed. Refresh and check CRM before trying again.");
+    } finally { setBusy(null); }
+  };
+  const canRetry = (state?: CrmDeliveryState) => !state || state.status === "failed" ||
+    state.status === "uncertain" || state.status === "pending" ||
+    (state.status === "sending" && Date.now() - Date.parse(state.updatedAt) > 5 * 60 * 1000);
+
   const label = FORM_LABELS[r.formName] ?? r.formName;
   const entries = Object.entries(r.data);
 
@@ -130,6 +145,26 @@ const ResponseCard: React.FC<{ response: FormResponse; index: number }> = ({ res
           <span className="w-1.5 h-1.5 rounded-full bg-[#DD2A1B]" />
           {label}
         </span>
+      </div>
+
+      <div className="px-4 py-3 bg-zinc-50 border-b border-zinc-100 space-y-2">
+        <p className="text-xs font-semibold text-zinc-700">CRM delivery · Lead #{r.id}</p>
+        {(["website", "google"] as const).map(target => {
+          const state = delivery[target];
+          const status = state?.status || "untracked";
+          return (
+            <div key={target} className="flex items-start justify-between gap-3 text-xs">
+              <div className="min-w-0">
+                <p className="font-medium text-zinc-700">{target === "website" ? "Website CRM" : "Google CRM"}: <span className={status === "sent" ? "text-green-700" : status === "failed" || status === "uncertain" ? "text-red-700" : "text-zinc-500"}>{status}</span></p>
+                {state && <p className="text-zinc-500">{state.attempts} attempt(s){state.code ? ` · ${state.code}` : ""}{state.httpStatus ? ` · HTTP ${state.httpStatus}` : ""}{state.durationMs !== undefined ? ` · ${state.durationMs}ms` : ""}</p>}
+                {state?.detail && <p className="text-zinc-600 break-words">{state.detail}</p>}
+                {!state && <p className="text-zinc-500">Delivery predates tracking; verify in CRM first.</p>}
+              </div>
+              {canRetry(state) && <button disabled={busy !== null} onClick={() => retry(target)} className="shrink-0 rounded-lg border border-zinc-300 px-2 py-1 font-semibold text-zinc-700 hover:bg-white disabled:opacity-50">{busy === target ? "Sending…" : "Retry"}</button>}
+            </div>
+          );
+        })}
+        {retryError && <p role="alert" className="text-xs text-red-700">{retryError}</p>}
       </div>
 
       {/* Fields */}

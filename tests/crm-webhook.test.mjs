@@ -1,0 +1,92 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { describeCrmError, dispatchCrmWebhook } from "../app/lib/googleLeads.server.ts";
+
+const originalFetch = globalThis.fetch;
+const input = { name: "Synthetic Test", mobile: "0000000000" };
+const dispatch = () => dispatchCrmWebhook("website", "floorPlanUnlock", input, 42, "test-dispatch", 0);
+const failure = (code) => new TypeError("fetch failed", { cause: Object.assign(new Error("network"), { code }) });
+const ok = () => new Response(JSON.stringify({ success: "Query added successfully" }), { headers: { "Content-Type": "application/json" } });
+
+test("nested DNS and aggregate causes are captured; only connection failures are retryable", () => {
+  const error = new TypeError("fetch failed", { cause: new AggregateError([failure("ENOTFOUND"), failure("UND_ERR_CONNECT_TIMEOUT")]) });
+  const details = describeCrmError(error);
+  assert.equal(details.safeToRetry, true);
+  assert.equal(details.code, "ENOTFOUND");
+  assert.ok(details.causes.some(c => c.code === "UND_ERR_CONNECT_TIMEOUT"));
+  assert.equal(describeCrmError(failure("ECONNRESET")).safeToRetry, false);
+  assert.equal(describeCrmError(failure("UND_ERR_CONNECT_TIMEOUT"), true).safeToRetry, false);
+});
+
+test("CRM success records delivery; safe connect failure retries once", async (t) => {
+  t.after(() => { globalThis.fetch = originalFetch; });
+  let count = 0;
+  globalThis.fetch = async (_, options) => {
+    assert.equal(options.method, "POST");
+    assert.equal(options.redirect, "manual");
+    assert.ok(options.signal instanceof AbortSignal);
+    if (++count === 1) throw failure("UND_ERR_CONNECT_TIMEOUT");
+    return ok();
+  };
+  const result = await dispatch();
+  assert.equal(result.status, "sent");
+  assert.equal(result.attempts, 2);
+  assert.equal(count, 2);
+});
+
+test("repeated DNS failure stops at two attempts", async (t) => {
+  t.after(() => { globalThis.fetch = originalFetch; });
+  let count = 0;
+  globalThis.fetch = async () => { count++; throw failure("ENOTFOUND"); };
+  const result = await dispatch();
+  assert.equal(result.status, "failed");
+  assert.equal(result.code, "ENOTFOUND");
+  assert.equal(count, 2);
+});
+
+test("socket resets, HTTP 500, and HTML responses are uncertain and never auto-replayed", async (t) => {
+  t.after(() => { globalThis.fetch = originalFetch; });
+  for (const fn of [
+    async () => { throw failure("ECONNRESET"); },
+    async () => new Response("server failure", { status: 500 }),
+    async () => new Response("<html>proxy login</html>", { headers: { "Content-Type": "text/html" } }),
+    async () => new Response(null, { status: 302 }),
+    async () => new Response('{"message":"Something unexpected"}', { status: 200 }),
+  ]) {
+    let count = 0;
+    globalThis.fetch = async () => { count++; return fn(); };
+    const result = await dispatch();
+    assert.equal(result.status, "uncertain");
+    assert.equal(count, 1);
+  }
+});
+
+test("explicit false in an HTTP 200 response is not success", async (t) => {
+  t.after(() => { globalThis.fetch = originalFetch; });
+  globalThis.fetch = async () => new Response('{"success":false}', { status: 200 });
+  const result = await dispatch();
+  assert.equal(result.status, "failed");
+  assert.equal(result.code, "CRM_REJECTED");
+});
+
+test("configured request deadline is enforced and isn't blindly retried", async (t) => {
+  const old = process.env.CRM_REQUEST_TIMEOUT_MS;
+  process.env.CRM_REQUEST_TIMEOUT_MS = "1000";
+  t.after(() => {
+    globalThis.fetch = originalFetch;
+    if (old === undefined) delete process.env.CRM_REQUEST_TIMEOUT_MS;
+    else process.env.CRM_REQUEST_TIMEOUT_MS = old;
+  });
+  let count = 0;
+  globalThis.fetch = async (_, { signal }) => {
+    count++;
+    return new Promise((_, reject) => {
+      const keepAlive = setTimeout(() => reject(new Error("Test timeout")), 2000);
+      signal.addEventListener("abort", () => { clearTimeout(keepAlive); reject(signal.reason); }, { once: true });
+    });
+  };
+  const result = await dispatch();
+  assert.equal(result.status, "uncertain");
+  assert.equal(result.code, "TIMEOUT");
+  assert.equal(count, 1);
+});

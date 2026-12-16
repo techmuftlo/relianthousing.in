@@ -1,5 +1,6 @@
 import pg from 'pg';
 import slugify from 'slugify';
+import type { CrmDelivery, CrmTarget, CrmDeliveryState } from './crmDelivery';
 
 const { Pool } = pg;
 
@@ -139,6 +140,8 @@ export async function ensureDatabaseSchema() {
           created_at TIMESTAMPTZ DEFAULT NOW()
         );
 
+        ALTER TABLE form_responses ADD COLUMN IF NOT EXISTS crm_delivery JSONB NOT NULL DEFAULT '{}'::jsonb;
+
         CREATE INDEX IF NOT EXISTS idx_blogs_slug ON blogs(slug);
         CREATE INDEX IF NOT EXISTS idx_blogs_status ON blogs(status);
         CREATE INDEX IF NOT EXISTS idx_projects_slug ON projects(slug);
@@ -148,7 +151,9 @@ export async function ensureDatabaseSchema() {
         CREATE UNIQUE INDEX IF NOT EXISTS idx_form_responses_mongo_id_unique ON form_responses(mongo_id) WHERE mongo_id IS NOT NULL;
       `);
     } catch (e: any) {
+      schemaPromise = null;
       console.error('ensureDatabaseSchema error:', e.message);
+      throw e;
     }
   })();
   return schemaPromise;
@@ -270,6 +275,7 @@ export function formatFormResponse(row: any) {
     id: row.id,
     formName: row.form_name || '',
     data: row.data || {},
+    crmDelivery: (row.crm_delivery || {}) as CrmDelivery,
     createdAt: row.created_at ? new Date(row.created_at).toISOString() : new Date().toISOString(),
   };
 }
@@ -793,13 +799,50 @@ export async function deleteCareer(idOrMongoId: string) {
 }
 
 /* FORM RESPONSES */
-export async function createFormResponse(formName: string, data: any) {
+export async function createFormResponse(formName: string, data: any, crmDelivery: CrmDelivery = {}) {
   const result = await dbQuery(
-    `INSERT INTO form_responses (form_name, data, created_at)
-     VALUES ($1, $2, NOW())
+    `INSERT INTO form_responses (form_name, data, crm_delivery, created_at)
+     VALUES ($1, $2, $3::jsonb, NOW())
      RETURNING *`,
-    [formName, JSON.stringify(data)]
+    [formName, JSON.stringify(data), JSON.stringify(crmDelivery)]
   );
+  return formatFormResponse(result.rows[0]);
+}
+
+// Atomically claim one destination to prevent overlapping admin/initial sends.
+export async function claimCrmDelivery(id: number, target: CrmTarget, dispatchId: string, verifiedMissing: boolean) {
+  const result = await dbQuery(
+    `UPDATE form_responses SET crm_delivery = jsonb_set(
+       crm_delivery, ARRAY[$2::text], jsonb_build_object(
+         'status', 'sending', 'dispatchId', $3::text, 'updatedAt', NOW(),
+         'attempts', COALESCE((crm_delivery->$2::text->>'attempts')::int, 0)
+       ))
+     WHERE id = $1 AND (
+       crm_delivery->$2::text->>'status' = 'pending'
+       OR ($4::boolean AND (
+         crm_delivery->$2::text IS NULL
+         OR crm_delivery->$2::text->>'status' IN ('failed', 'uncertain')
+         OR (crm_delivery->$2::text->>'status' = 'sending'
+             AND (crm_delivery->$2::text->>'updatedAt')::timestamptz < NOW() - INTERVAL '5 minutes')
+       ))
+     ) RETURNING *`,
+    [id, target, dispatchId, verifiedMissing]
+  );
+  return formatFormResponse(result.rows[0]);
+}
+
+export async function finishCrmDelivery(id: number, target: CrmTarget, dispatchId: string, state: CrmDeliveryState) {
+  const result = await dbQuery(
+    `UPDATE form_responses SET crm_delivery = jsonb_set(crm_delivery, ARRAY[$2::text], $4::jsonb)
+     WHERE id = $1 AND crm_delivery->$2::text->>'dispatchId' = $3
+     RETURNING id`,
+    [id, target, dispatchId, JSON.stringify(state)]
+  );
+  if (!result.rowCount) throw new Error("CRM delivery claim no longer exists");
+}
+
+export async function getFormResponseById(id: number) {
+  const result = await dbQuery('SELECT * FROM form_responses WHERE id = $1', [id]);
   return formatFormResponse(result.rows[0]);
 }
 

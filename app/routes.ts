@@ -33,6 +33,7 @@ export default [
   route("api/forms/submit", "routes/api/form-submit.ts"),
   route("api/forms", "routes/api/forms.ts"),
   route("api/forms/export", "routes/api/form-export.ts"),
+  route("api/forms/:id/crm-retry", "routes/api/form-crm-retry.ts"),
   route("api/admin/login", "routes/api/admin-login.ts"),
   route("api/admin/change-password", "routes/api/admin-password.ts"),
   route("api/upload", "routes/api/upload.ts"),

@@ -2,10 +2,10 @@ import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { createFormResponse } from "../../lib/db.server";
 import { sendFormMail } from "../../lib/sendFormMail.server";
 import {
-  sendWebsiteLeadToCRM,
-  sendGoogleLeadIfApplicable,
   isGoogleLead,
+  isWebsiteLead,
 } from "../../lib/googleLeads.server";
+import { initialCrmDelivery, deliverSavedLead } from "../../lib/crmDispatch.server";
 import { corsResponse, corsError, handleCorsPreflight } from "../../lib/cors.server";
 import { checkRateLimit, getClientIp } from "../../lib/rateLimit.server";
 import fs from "fs/promises";
@@ -274,27 +274,28 @@ export async function action({ request }: ActionFunctionArgs) {
     }
 
     // Save into PostgreSQL
-    const response = await createFormResponse(formName, data);
+    const delivery = initialCrmDelivery(formName, data);
+    const response = await createFormResponse(formName, data, delivery);
+    if (!response) throw new Error("Form was not saved");
 
     // Finish dispatching before returning so serverless hosts do not stop the
     // request while CRM or SMTP work is still running.
     const notificationResults = await Promise.allSettled([
-      sendWebsiteLeadToCRM(formName, data),
-      sendGoogleLeadIfApplicable(formName, data),
+      isWebsiteLead(formName) ? deliverSavedLead(response.id, "website") : Promise.resolve(null),
+      isGoogleLead(formName, data) ? deliverSavedLead(response.id, "google") : Promise.resolve(null),
       sendFormMail(formName, data),
     ]);
     const [websiteCrmResult, googleLeadResult, emailResult] = notificationResults;
-    const websiteCrmSent = websiteCrmResult.status === "fulfilled" && websiteCrmResult.value?.sent === true;
+    const websiteCrmSent = websiteCrmResult.status === "fulfilled" && websiteCrmResult.value?.status === "sent";
     const googleLeadApplicable = isGoogleLead(formName, data);
     const googleLeadSent = !googleLeadApplicable ||
-      (googleLeadResult.status === "fulfilled" && googleLeadResult.value?.sent === true);
+      (googleLeadResult.status === "fulfilled" && googleLeadResult.value?.status === "sent");
     const emailSent = emailResult.status === "fulfilled";
 
-    if (!websiteCrmSent) {
-      console.error("Website CRM dispatch failed", websiteCrmResult.status === "rejected" ? websiteCrmResult.reason : websiteCrmResult.value);
-    }
-    if (googleLeadApplicable && !googleLeadSent) {
-      console.error("Google Leads dispatch failed", googleLeadResult.status === "rejected" ? googleLeadResult.reason : googleLeadResult.value);
+    for (const [target, result] of [["website", websiteCrmResult], ["google", googleLeadResult]] as const) {
+      if (result.status === "rejected") {
+        console.error(JSON.stringify({ event: "crm.delivery.internal_error", leadId: response.id, target, code: result.reason?.code }));
+      }
     }
     if (!emailSent) {
       console.error("Email dispatch failed", emailResult.status === "rejected" ? emailResult.reason : "Unknown email dispatch failure");
@@ -304,7 +305,7 @@ export async function action({ request }: ActionFunctionArgs) {
       {
         success: true,
         message: "Form submitted successfully",
-        response,
+        response: { _id: response._id, id: response.id, formName: response.formName, data: response.data, createdAt: response.createdAt },
         notifications: {
           websiteCRM: websiteCrmSent,
           googleCRM: googleLeadSent,
