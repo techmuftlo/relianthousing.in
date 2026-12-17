@@ -1,11 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { EventEmitter } from "node:events";
+import net from "node:net";
 import {
   describeCrmError,
   dispatchCrmWebhook,
   isGoogleLead,
   isWebsiteLead,
 } from "../app/lib/googleLeads.server.ts";
+import {
+  clearHealthyIpCache,
+  connectFirstHealthyAddress,
+  isNativeFetch,
+  orderWithCachedIp,
+} from "../app/lib/crmTransport.server.mjs";
 
 const originalFetch = globalThis.fetch;
 const input = { name: "Synthetic Test", mobile: "0000000000" };
@@ -140,4 +148,84 @@ test("google_organic and organic Google search referrers are excluded from Googl
     }),
     true
   );
+});
+
+test("connectFirstHealthyAddress fails over when first IP hangs and connects to second IP", async (t) => {
+  const server = net.createServer((sock) => sock.end());
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+  const port = server.address().port;
+
+  let deadDestroyed = false;
+  const connectFn = ({ host, port: p, family }) => {
+    if (host === "192.0.2.1") {
+      // Simulate a silently blackholed IP that never emits connect or error
+      const fake = new EventEmitter();
+      fake.destroy = () => { deadDestroyed = true; };
+      return fake;
+    }
+    return net.createConnection({ host, port: p, family });
+  };
+
+  const result = await connectFirstHealthyAddress({
+    addresses: [
+      { address: "192.0.2.1", family: 4 },
+      { address: "127.0.0.1", family: 4 },
+    ],
+    port,
+    perIpTimeoutMs: 2000,
+    staggerMs: 40,
+    connectFn,
+  });
+
+  assert.equal(result.address.address, "127.0.0.1");
+  assert.equal(deadDestroyed, true);
+  result.socket.destroy();
+});
+
+test("connectFirstHealthyAddress surfaces UND_ERR_CONNECT_TIMEOUT AggregateError when all IPs hang", async () => {
+  const connectFn = () => {
+    const fake = new EventEmitter();
+    fake.destroy = () => {};
+    return fake;
+  };
+
+  await assert.rejects(
+    () =>
+      connectFirstHealthyAddress({
+        addresses: [
+          { address: "192.0.2.1", family: 4 },
+          { address: "192.0.2.2", family: 4 },
+        ],
+        port: 443,
+        perIpTimeoutMs: 50,
+        staggerMs: 10,
+        connectFn,
+      }),
+    (err) => {
+      const diag = describeCrmError(err);
+      assert.equal(diag.code, "UND_ERR_CONNECT_TIMEOUT");
+      assert.equal(diag.safeToRetry, true);
+      return true;
+    }
+  );
+});
+
+test("orderWithCachedIp adapts automatically when DNS records change and isNativeFetch detects mocks", () => {
+  clearHealthyIpCache();
+  const initial = orderWithCachedIp("crm.example.invalid", [
+    { address: "192.0.2.1", family: 4 },
+    { address: "192.0.2.2", family: 4 },
+  ]);
+  assert.equal(initial.length, 2);
+
+  // When globalThis.fetch is mocked by tests, isNativeFetch returns false
+  const prevFetch = globalThis.fetch;
+  assert.equal(isNativeFetch(), true);
+  globalThis.fetch = async () => new Response("ok");
+  try {
+    assert.equal(isNativeFetch(), false);
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
 });

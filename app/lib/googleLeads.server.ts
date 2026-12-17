@@ -1,5 +1,6 @@
 import type { CrmTarget, CrmDeliveryState } from "./crmDelivery";
 import { setTimeout as sleep } from "node:timers/promises";
+import { isNativeFetch, postJsonHttpsWithFailover, type HttpPostResult } from "./crmTransport.server.mjs";
 
 /**
  * Service to record leads in CRM:
@@ -216,6 +217,26 @@ function log(level: "log" | "warn" | "error", event: string, details: Record<str
   console[level](JSON.stringify({ event, timestamp: new Date().toISOString(), ...details }));
 }
 
+async function postCrmJson(endpoint: URL, payload: string, signal: AbortSignal): Promise<HttpPostResult> {
+  if (isNativeFetch()) {
+    return postJsonHttpsWithFailover(endpoint, payload, signal);
+  }
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: payload,
+    signal,
+    // Never forward the CRM POST (and lead PII) to a redirected host.
+    redirect: "manual",
+  });
+  return {
+    status: response.status,
+    ok: response.ok,
+    contentType: response.headers.get("content-type")?.split(";")[0],
+    text: await response.text(),
+  };
+}
+
 async function attemptCrm(target: CrmTarget, formName: string, data: Record<string, any>, leadId: number, dispatchId: string, attempt: number): Promise<AttemptResult> {
   const started = Date.now();
   const deadline = timeoutMs();
@@ -234,16 +255,9 @@ async function attemptCrm(target: CrmTarget, formName: string, data: Record<stri
   let httpStatus: number | undefined;
   log("log", "crm.webhook.started", { ...context, ...endpointInfo });
   try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(extractLeadFields(formName, data)),
-      signal,
-      // Never forward the CRM POST (and lead PII) to a redirected host.
-      redirect: "manual",
-    });
+    const response = await postCrmJson(endpoint, JSON.stringify(extractLeadFields(formName, data)), signal);
     httpStatus = response.status;
-    const responseText = await response.text();
+    const responseText = response.text;
     let body: any;
     try { body = JSON.parse(responseText); } catch { body = undefined; }
     const durationMs = Date.now() - started;
@@ -261,7 +275,7 @@ async function attemptCrm(target: CrmTarget, formName: string, data: Record<stri
     ) || (body === undefined && affirmative(responseText));
     const responseMeta = {
       ...context, ...endpointInfo, httpStatus, durationMs,
-      contentType: response.headers.get("content-type")?.split(";")[0],
+      contentType: response.contentType,
       responseBytes: Buffer.byteLength(responseText),
       responseKind: body === undefined ? "non-json" : "json",
       explicitFailure: Boolean(explicitFailure),
