@@ -249,8 +249,8 @@ const BlogPage: React.FC = () => {
 
   const canonicalUrl =
     currentPage === 1
-      ? "https://relianthousing.in/blogs"
-      : `https://relianthousing.in/blogs/${currentPage}`;
+      ? "https://www.relianthousing.in/blogs"
+      : `https://www.relianthousing.in/blogs/${currentPage}`;
 
   return (
     <>

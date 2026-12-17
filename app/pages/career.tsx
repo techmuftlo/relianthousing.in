@@ -57,7 +57,7 @@ export default function Carrer() {
             />
             <meta
                 property="og:url"
-                content="https://relianthousing.in/career"
+                content="https://www.relianthousing.in/career"
             />
         </Helmet>
 

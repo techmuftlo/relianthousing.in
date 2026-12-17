@@ -35,6 +35,7 @@ export const meta: Route.MetaFunction = ({ loaderData, params }) => {
       path,
       image: blog?.coverImage || "/images/blog.png",
       type: "article",
+      keywords: blog?.tags,
     }),
     ...blogPostingSchemaMeta(blog, path),
     ...faqSchemaMeta(blog?.faqs),

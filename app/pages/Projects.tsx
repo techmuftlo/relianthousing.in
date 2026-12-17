@@ -220,7 +220,7 @@ const ProjectsPage: React.FC = () => {
         />
         <meta
           property="og:url"
-          content="https://relianthousing.in/projects"
+          content="https://www.relianthousing.in/projects"
         />
       </Helmet>
 

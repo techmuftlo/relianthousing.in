@@ -52,11 +52,11 @@ test("GET /llms.txt dynamically lists projects and published blogs", async (t) =
   const body = await res.text();
   assert.ok(body.includes("# Reliant Housing"));
   assert.ok(body.includes("## Projects"));
-  assert.ok(body.includes("- [Felecia](https://relianthousing.in/projects/felecia):"));
+  assert.ok(body.includes("- [Felecia](https://www.relianthousing.in/projects/felecia):"));
   assert.ok(body.includes("## Blogs"));
   assert.ok(
     body.includes(
-      "- [Complete Guide to Mansarovar Homes](https://relianthousing.in/blogs/complete-guide-mansarovar-homes):"
+      "- [Complete Guide to Mansarovar Homes](https://www.relianthousing.in/blogs/complete-guide-mansarovar-homes):"
     )
   );
 });

@@ -326,7 +326,7 @@ const ProjectDetailPage: React.FC = () => {
     const metaTitle = projectSeo?.metaTitle || project.metaTitle || project.title;
     const metaDescription = projectSeo?.metaDescription || project.metaDescription || project.description;
     const metaKeywords = projectSeo?.keywords?.join(", ") || (project.keywords ? project.keywords.join(", ") : "");
-    const canonicalUrl = `https://relianthousing.in/projects/${project.slug || slug}`;
+    const canonicalUrl = `https://www.relianthousing.in/projects/${project.slug || slug}`;
     const projectH1 = projectSeo?.h1 || `${project.overviewHeadingLine1} ${project.overviewHeadingHighlight}`;
 
     return (
@@ -339,12 +339,12 @@ const ProjectDetailPage: React.FC = () => {
                 <meta property="og:type" content="website" />
                 <meta property="og:title" content={metaTitle} />
                 <meta property="og:description" content={metaDescription} />
-                <meta property="og:image" content={project.coverImage || "https://relianthousing.in/favicon.png"} />
+                <meta property="og:image" content={project.coverImage || "https://www.relianthousing.in/favicon.png"} />
                 <meta property="og:url" content={canonicalUrl} />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content={metaTitle} />
                 <meta name="twitter:description" content={metaDescription} />
-                <meta name="twitter:image" content={project.coverImage || "https://relianthousing.in/favicon.png"} />
+                <meta name="twitter:image" content={project.coverImage || "https://www.relianthousing.in/favicon.png"} />
                 <meta name="twitter:url" content={canonicalUrl} />
             </Helmet>
             

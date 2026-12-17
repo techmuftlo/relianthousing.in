@@ -40,7 +40,7 @@ export const meta: Route.MetaFunction = ({ loaderData, params }) => {
     override?.coverImage ||
     project?.coverImage ||
     project?.image ||
-    "https://relianthousing.in/favicon.png";
+    "https://www.relianthousing.in/favicon.png";
 
   const path = `/projects/${project?.slug || params.slug || ""}`;
 

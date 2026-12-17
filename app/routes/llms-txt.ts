@@ -12,7 +12,7 @@ function escapeLabel(value: unknown): string {
 }
 
 export async function loader({ request }: LoaderFunctionArgs) {
-  const baseUrl = (process.env.SITE_URL || "https://relianthousing.in").replace(/\/+$/, "");
+  const baseUrl = (process.env.SITE_URL || "https://www.relianthousing.in").replace(/\/+$/, "");
 
   const [projects, blogs] = await Promise.all([
     getAllProjects(),

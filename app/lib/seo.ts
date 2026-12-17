@@ -1,5 +1,15 @@
-export const SITE_URL = "https://relianthousing.in";
+export const SITE_URL = "https://www.relianthousing.in";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/favicon.png`;
+
+export function normalizeKeywords(keywords?: string | string[] | null): string {
+  if (Array.isArray(keywords)) {
+    return keywords
+      .map((item) => String(item ?? "").trim())
+      .filter(Boolean)
+      .join(", ");
+  }
+  return String(keywords ?? "").trim();
+}
 
 export interface FaqItem {
   question?: string;
@@ -33,6 +43,7 @@ export function socialMeta(options: {
   image?: string | null;
   type?: "website" | "article";
   robots?: string;
+  keywords?: string | string[] | null;
 }) {
   const {
     title,
@@ -41,13 +52,16 @@ export function socialMeta(options: {
     image,
     type = "website",
     robots = "index, follow",
+    keywords,
   } = options;
   const url = canonicalUrl(path);
   const ogImage = absoluteImageUrl(image);
+  const metaKeywords = normalizeKeywords(keywords);
 
   return [
     { title },
     { name: "description", content: description },
+    ...(metaKeywords ? [{ name: "keywords", content: metaKeywords }] : []),
     { name: "robots", content: robots },
     { property: "og:site_name", content: "Reliant Housing" },
     { property: "og:type", content: type },
@@ -123,6 +137,7 @@ export function blogPostingSchemaMeta(blog: {
   metaDescription?: string;
   excerpt?: string;
   coverImage?: string;
+  tags?: string[] | null;
   author?: string;
   createdAt?: string;
   updatedAt?: string;
@@ -130,6 +145,7 @@ export function blogPostingSchemaMeta(blog: {
 } | null | undefined, path: string) {
   if (!blog?.title) return [];
   const url = canonicalUrl(path);
+  const keywords = normalizeKeywords(blog.tags);
   return [
     {
       "script:ld+json": {
@@ -138,6 +154,7 @@ export function blogPostingSchemaMeta(blog: {
         headline: blog.metaTitle || blog.title,
         description: blog.metaDescription || blog.excerpt || blog.title,
         image: absoluteImageUrl(blog.coverImage),
+        ...(keywords ? { keywords } : {}),
         datePublished: blog.createdAt || undefined,
         dateModified: blog.updatedAt || blog.createdAt || undefined,
         author: {

@@ -23,7 +23,7 @@ const SAMPLE_FAQ_BLOG = {
   author: "Reliant Housing",
   cover_image: "https://example.invalid/cover.jpg",
   cover_image_alt: "Felecia",
-  tags: [],
+  tags: ["mansarovar", "jaipur flats"],
   category: "Real Estate",
   faqs: [
     { question: "Where is Felecia located?", answer: "Mansarovar, Jaipur." },
@@ -61,7 +61,7 @@ test("SSR renders canonical link on every public route and FAQPage schema only w
     if (sql.includes("UPDATE blogs SET views")) return { rows: [] };
     if (sql.includes("SELECT * FROM blogs WHERE LOWER(slug)")) {
       if (String(params[0]).toLowerCase() === "no-faq-post") {
-        return { rows: [{ ...SAMPLE_FAQ_BLOG, slug: "no-faq-post", faqs: [] }] };
+        return { rows: [{ ...SAMPLE_FAQ_BLOG, slug: "no-faq-post", faqs: [], tags: [] }] };
       }
       return { rows: [SAMPLE_FAQ_BLOG] };
     }
@@ -74,21 +74,21 @@ test("SSR renders canonical link on every public route and FAQPage schema only w
   const handler = createRequestHandler(serverBuild, "production");
 
   const expectedCanonicals = [
-    ["/", "https://relianthousing.in/"],
-    ["/about", "https://relianthousing.in/about"],
-    ["/contact", "https://relianthousing.in/contact"],
-    ["/career", "https://relianthousing.in/career"],
-    ["/career/sales-lead", "https://relianthousing.in/career/sales-lead"],
-    ["/form/customer-inquiry", "https://relianthousing.in/form/customer-inquiry"],
-    ["/events", "https://relianthousing.in/events"],
-    ["/projects", "https://relianthousing.in/projects"],
-    ["/projects/felecia", "https://relianthousing.in/projects/felecia"],
-    ["/blogs", "https://relianthousing.in/blogs"],
-    ["/blogs/1", "https://relianthousing.in/blogs"],
-    ["/blogs/2", "https://relianthousing.in/blogs/2"],
-    ["/blogs/felecia-guide", "https://relianthousing.in/blogs/felecia-guide"],
-    ["/legal/privacy", "https://relianthousing.in/legal/privacy"],
-    ["/legal/rera", "https://relianthousing.in/legal/rera"],
+    ["/", "https://www.relianthousing.in/"],
+    ["/about", "https://www.relianthousing.in/about"],
+    ["/contact", "https://www.relianthousing.in/contact"],
+    ["/career", "https://www.relianthousing.in/career"],
+    ["/career/sales-lead", "https://www.relianthousing.in/career/sales-lead"],
+    ["/form/customer-inquiry", "https://www.relianthousing.in/form/customer-inquiry"],
+    ["/events", "https://www.relianthousing.in/events"],
+    ["/projects", "https://www.relianthousing.in/projects"],
+    ["/projects/felecia", "https://www.relianthousing.in/projects/felecia"],
+    ["/blogs", "https://www.relianthousing.in/blogs"],
+    ["/blogs/1", "https://www.relianthousing.in/blogs"],
+    ["/blogs/2", "https://www.relianthousing.in/blogs/2"],
+    ["/blogs/felecia-guide", "https://www.relianthousing.in/blogs/felecia-guide"],
+    ["/legal/privacy", "https://www.relianthousing.in/legal/privacy"],
+    ["/legal/rera", "https://www.relianthousing.in/legal/rera"],
   ];
 
   for (const [path, canonical] of expectedCanonicals) {
@@ -139,9 +139,11 @@ test("SSR renders canonical link on every public route and FAQPage schema only w
   const projectHtml = await projectRes.text();
   assert.ok(projectHtml.includes('"@type":"ApartmentComplex"'));
 
-  // Blog with FAQs emits BlogPosting + FAQPage JSON-LD and opens content links in new tab
+  // Blog with FAQs emits BlogPosting + FAQPage JSON-LD, tag keywords meta, and opens content links in new tab
   const faqRes = await handler(new Request("http://localhost/blogs/felecia-guide"));
   const faqHtml = await faqRes.text();
+  assert.ok(faqHtml.includes('name="keywords" content="mansarovar, jaipur flats"'));
+  assert.ok(faqHtml.includes('"keywords":"mansarovar, jaipur flats"'));
   assert.ok(faqHtml.includes('"@type":"BlogPosting"'));
   assert.ok(faqHtml.includes('"@type":"FAQPage"'));
   assert.ok(faqHtml.includes("Where is Felecia located?"));
@@ -155,10 +157,11 @@ test("SSR renders canonical link on every public route and FAQPage schema only w
     "Expected in-page hash anchor links to remain in same tab"
   );
 
-  // Blog without FAQs does not emit FAQPage JSON-LD
+  // Blog without FAQs or tags omits FAQPage JSON-LD and empty keywords meta
   const noFaqRes = await handler(new Request("http://localhost/blogs/no-faq-post"));
   const noFaqHtml = await noFaqRes.text();
   assert.ok(!noFaqHtml.includes("FAQPage"));
+  assert.ok(!noFaqHtml.includes('name="keywords"'));
 });
 
 test("Admin and admin login routes emit noindex meta and X-Robots-Tag", async () => {
@@ -181,7 +184,7 @@ test("robots.txt disallows admin pages and allows AI crawlers", async () => {
   for (const bot of ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) {
     assert.ok(robots.includes(`User-agent: ${bot}`), `Missing AI crawler rule for ${bot}`);
   }
-  assert.ok(robots.includes("Sitemap: https://relianthousing.in/sitemap.xml"));
+  assert.ok(robots.includes("Sitemap: https://www.relianthousing.in/sitemap.xml"));
 });
 
 test("BlogsDetails keeps only one h1 (blog title) and uses p for Our blog", async () => {

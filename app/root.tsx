@@ -63,8 +63,8 @@ export const meta: Route.MetaFunction = () => [
       "Explore premium 2, 3 & 4 BHK flats in Jaipur with modern amenities and great investment potential.",
   },
   { property: "og:type", content: "website" },
-  { property: "og:url", content: "https://relianthousing.in" },
-  { property: "og:image", content: "https://relianthousing.in/favicon.png" },
+  { property: "og:url", content: "https://www.relianthousing.in" },
+  { property: "og:image", content: "https://www.relianthousing.in/favicon.png" },
   { name: "twitter:card", content: "summary_large_image" },
   {
     name: "twitter:title",
@@ -75,7 +75,7 @@ export const meta: Route.MetaFunction = () => [
     content:
       "Explore Reliant Housing projects in Jaipur offering luxury living, smart designs & excellent connectivity.",
   },
-  { name: "twitter:image", content: "https://relianthousing.in/favicon.png" },
+  { name: "twitter:image", content: "https://www.relianthousing.in/favicon.png" },
 ];
 
 export async function loader() {

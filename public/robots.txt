@@ -97,4 +97,4 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://relianthousing.in/sitemap.xml
+Sitemap: https://www.relianthousing.in/sitemap.xml

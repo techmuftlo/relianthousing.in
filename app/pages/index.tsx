@@ -39,7 +39,7 @@ export default function IndexPage() {
                 property="og:description"
                 content="Reliant Housing is a trusted real estate builder in Jaipur delivering premium 2, 3 & 4 BHK homes with quality construction and excellent locations."
             />
-            <meta property="og:url" content="https://relianthousing.in/" />
+            <meta property="og:url" content="https://www.relianthousing.in/" />
         </Helmet>
 
         <main className="main-banner">

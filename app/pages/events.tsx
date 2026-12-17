@@ -28,7 +28,7 @@ export default function Gallery() {
             />
             <meta
                 property="og:url"
-                content="https://relianthousing.in/events"
+                content="https://www.relianthousing.in/events"
             />
         </Helmet>
         <section className="gallery-hero-section">

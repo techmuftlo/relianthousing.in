@@ -7,7 +7,7 @@ import CTAButton from "../components/CTAButton";
 import { getBlogBySlug, getBlogs } from "../api/api";
 import type { Blog } from "../api/api";
 import ThankYou from "../components/ThankYou";
-import { absoluteImageUrl } from "../lib/seo";
+import { absoluteImageUrl, canonicalUrl, normalizeKeywords } from "../lib/seo";
 
 
 const TableOfContents: React.FC<{ content: string | Record<string, any> }> = ({ content }) => {
@@ -397,16 +397,19 @@ const BlogDetailPage: React.FC<{ initialBlog?: Blog | null }> = ({ initialBlog =
         );
     }
 
+    const blogMetaKeywords = normalizeKeywords(post.tags);
+
     return (
         <div className="bg-[#f6f3ef] font-inter text-gray-800 overflow-x-hidden">
             <Helmet>
                 <title>{post.metaTitle || post.title}</title>
                 <meta name="description" content={post.metaDescription || post.excerpt || post.title} />
+                {blogMetaKeywords && <meta name="keywords" content={blogMetaKeywords} />}
                 <meta property="og:title" content={post.title} />
                 <meta property="og:description" content={post.metaDescription || post.excerpt || post.title} />
                 <meta property="og:image" content={absoluteImageUrl(post.coverImage)} />
                 <meta property="og:image:alt" content={post.coverImageAlt || post.title} />
-                <meta property="og:url" content={`https://relianthousing.in/blogs/${post.slug}`} />
+                <meta property="og:url" content={canonicalUrl(`/blogs/${post.slug}`)} />
             </Helmet>
 
             {/* ================= HERO ================= */}

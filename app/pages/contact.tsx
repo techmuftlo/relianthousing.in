@@ -205,7 +205,7 @@ export default function ContactPage() {
             />
             <meta
                 property="og:url"
-                content="https://relianthousing.in/contact"
+                content="https://www.relianthousing.in/contact"
             />
         </Helmet>
         {/* <section className="contact-hero-section">
