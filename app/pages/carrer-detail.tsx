@@ -29,6 +29,7 @@ export default function CareerDetails() {
   const [loadingJob, setLoadingJob] = useState(true);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<any>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const submittingRef = useRef(false);
   const nameRegex = /^[A-Za-z\s]{2,50}$/;
@@ -76,10 +77,11 @@ export default function CareerDetails() {
       newErrors.phone = "Enter valid phone number (10-12 digits)";
     }
 
-    if (!file) {
+    if (!file || file.size === 0) {
       newErrors.resume = "Resume is required";
     } else {
-      if (file.type !== "application/pdf") {
+      const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+      if (!isPdf) {
         newErrors.resume = "Only PDF allowed";
       }
 
@@ -120,6 +122,7 @@ export default function CareerDetails() {
       return;
     }
 
+    setSubmitError(null);
     try {
       const recaptchaToken = await executeRecaptcha("career");
       await submitForm(
@@ -134,8 +137,9 @@ export default function CareerDetails() {
       form.reset();
       setErrors({});
       setIsSubmitted(true);
-    } catch (err) {
+    } catch (err: any) {
       console.error("Submission failed", err);
+      setSubmitError(err?.response?.data?.message || "Submission failed. Please try again.");
     } finally {
       submittingRef.current = false;
       setLoading(false);
@@ -341,6 +345,12 @@ export default function CareerDetails() {
                   <input type="checkbox" required className="mt-1" />
                   I’ve read and agree with the Privacy Policy.
                 </label>
+
+                {submitError && (
+                  <p role="alert" className="text-red-500 text-sm">
+                    {submitError}
+                  </p>
+                )}
 
                 {/* BUTTON */}
                 <button

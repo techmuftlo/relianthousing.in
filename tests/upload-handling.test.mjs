@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import jwt from "jsonwebtoken";
+import nodemailer from "nodemailer";
 import pg from "pg";
 import { createRequestHandler } from "react-router";
 import {
@@ -8,6 +9,7 @@ import {
   validateMagicBytes,
   UploadValidationError,
 } from "../app/lib/upload.server.ts";
+import { sendFormMail } from "../app/lib/sendFormMail.server.ts";
 
 // Minimal valid 1x1 PNG bytes
 const PNG_BYTES = Buffer.from(
@@ -122,6 +124,64 @@ test("saveUploadedFile uploads to S3 with SigV4 and retries without ACL if bucke
       globalThis.fetch = prevFetch;
     }
   });
+});
+
+test("saveUploadedFile retries without ACL on 403 AccessDenied and infers extension from MIME", async () => {
+  await withS3Env(async () => {
+    const prevFetch = globalThis.fetch;
+    const calls = [];
+    globalThis.fetch = async (url, init) => {
+      calls.push({ url: String(url), headers: init.headers });
+      if (calls.length === 1) {
+        return new Response("<Error><Code>AccessDenied</Code></Error>", { status: 403 });
+      }
+      return new Response("", { status: 200 });
+    };
+
+    try {
+      const blobLike = new File([PNG_BYTES], "blob", { type: "image/png" });
+      const url = await saveUploadedFile(blobLike, { folder: "blogs/images", kind: "image" });
+      assert.match(
+        url,
+        /^https:\/\/synthetic-bucket\.s3\.synthetic-region\.amazonaws\.com\/blogs\/images\/\d+-[a-f0-9]+\.png$/
+      );
+      assert.equal(calls.length, 2);
+    } finally {
+      globalThis.fetch = prevFetch;
+    }
+  });
+});
+
+test("sendFormMail renders resume S3 URL as a clickable link", async () => {
+  const prevCreateTransport = nodemailer.createTransport;
+  const prevUser = process.env.SMTP_USER;
+  const prevPass = process.env.SMTP_PASS;
+  process.env.SMTP_USER = "synthetic@example.invalid";
+  process.env.SMTP_PASS = "synthetic";
+
+  let sentHtml = "";
+  nodemailer.createTransport = () => ({
+    async sendMail(options) {
+      sentHtml = options.html;
+      return { accepted: ["info@relianthousing.in"], messageId: "synthetic" };
+    },
+  });
+
+  try {
+    const resumeUrl = "https://synthetic-bucket.s3.synthetic-region.amazonaws.com/forms/resumes/cv.pdf";
+    await sendFormMail("jobApplication", {
+      firstName: "Rishi",
+      resume: resumeUrl,
+    });
+    assert.ok(sentHtml.includes(`href="${resumeUrl}"`));
+    assert.ok(sentHtml.includes("View / Download Resume"));
+  } finally {
+    nodemailer.createTransport = prevCreateTransport;
+    if (prevUser !== undefined) process.env.SMTP_USER = prevUser;
+    else delete process.env.SMTP_USER;
+    if (prevPass !== undefined) process.env.SMTP_PASS = prevPass;
+    else delete process.env.SMTP_PASS;
+  }
 });
 
 test("API upload, blog, event, and project routes persist uploaded files to S3", async () => {

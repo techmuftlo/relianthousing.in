@@ -17,6 +17,7 @@ export default function ApplyForm() {
     const { executeRecaptcha } = useRecaptcha();
     const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState<Errors>({});
+    const [submitError, setSubmitError] = useState<string | null>(null);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const submittingRef = useRef(false);
 
@@ -47,10 +48,11 @@ export default function ApplyForm() {
             newErrors.jobRole = "Enter job role";
         }
 
-        if (!file) {
+        if (!file || file.size === 0) {
             newErrors.resume = "Resume is required";
         } else {
-            if (file.type !== "application/pdf") {
+            const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+            if (!isPdf) {
                 newErrors.resume = "Only PDF allowed";
             }
 
@@ -91,6 +93,7 @@ export default function ApplyForm() {
             return;
         }
 
+        setSubmitError(null);
         try {
             const recaptchaToken = await executeRecaptcha("apply");
             await submitForm(
@@ -105,8 +108,9 @@ export default function ApplyForm() {
             form.reset();
             setErrors({});
             setIsSubmitted(true);
-        } catch (err) {
+        } catch (err: any) {
             console.error("Submission failed", err);
+            setSubmitError(err?.response?.data?.message || "Submission failed. Please try again.");
         } finally {
             submittingRef.current = false;
             setLoading(false);
@@ -214,6 +218,12 @@ export default function ApplyForm() {
                                     <a href="/legal/privacy">Privacy Policy</a>.
                                 </span>
                             </div>
+
+                            {submitError && (
+                                <p role="alert" className="text-red-500 text-sm mb-3">
+                                    {submitError}
+                                </p>
+                            )}
 
                             <button className="submit-btn" disabled={loading}>
                                 {loading ? "Submitting..." : "SUBMIT APPLICATION"}

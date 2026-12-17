@@ -105,8 +105,10 @@ const extractLeadFields = (formName = "", data: Record<string, any> = {}) => {
   return payload;
 };
 
+const isNonCrmForm = (formName = "") => /blog|comment|job|career/i.test(formName);
+
 export const isGoogleLead = (formName = "", data: Record<string, any> = {}) => {
-  if (/blog/i.test(formName) || /comment/i.test(formName)) {
+  if (isNonCrmForm(formName)) {
     return false;
   }
 
@@ -119,9 +121,13 @@ export const isGoogleLead = (formName = "", data: Record<string, any> = {}) => {
   const gbraid = data.gbraid || data.wbraid;
   if (gbraid && String(gbraid).trim().length > 0) return true;
 
-  const utmSource = String(data.utm_source || "").toLowerCase();
-  const utmMedium = String(data.utm_medium || "").toLowerCase();
-  const referrer = String(data.referrer || "").toLowerCase();
+  const utmSource = String(data.utm_source || "").toLowerCase().trim();
+  const utmMedium = String(data.utm_medium || "").toLowerCase().trim();
+  const referrer = String(data.referrer || "").toLowerCase().trim();
+
+  if (utmSource === "google_organic" || utmMedium === "organic") {
+    return false;
+  }
 
   if (
     utmSource.includes("google") ||
@@ -135,7 +141,7 @@ export const isGoogleLead = (formName = "", data: Record<string, any> = {}) => {
     return true;
   }
 
-  if (referrer.includes("google.") || referrer.includes("googleads")) {
+  if (referrer.includes("googleads")) {
     return true;
   }
 
@@ -143,7 +149,7 @@ export const isGoogleLead = (formName = "", data: Record<string, any> = {}) => {
 };
 
 
-export const isWebsiteLead = (formName: string) => !/blog|comment/i.test(formName);
+export const isWebsiteLead = (formName: string) => !isNonCrmForm(formName);
 
 const safeConnectCodes = new Set([
   "ENOTFOUND", "EAI_AGAIN", "ECONNREFUSED", "ENETUNREACH", "EHOSTUNREACH",

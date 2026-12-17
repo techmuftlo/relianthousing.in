@@ -5,7 +5,7 @@ export type UploadKind = "image" | "pdf" | "image_or_pdf" | "resume";
 
 export const MAX_IMAGE_SIZE = 10 * 1024 * 1024; // 10MB
 export const MAX_PDF_SIZE = 50 * 1024 * 1024; // 50MB
-export const MAX_RESUME_SIZE = 5 * 1024 * 1024; // 5MB
+export const MAX_RESUME_SIZE = 50 * 1024 * 1024; // 50MB
 
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif"]);
 const IMAGE_MIME_TYPES = new Set([
@@ -147,6 +147,28 @@ function getAllowedConfig(kind: UploadKind) {
     mimeTypes: new Set([...IMAGE_MIME_TYPES, ...PDF_MIME_TYPES]),
     maxSize: MAX_PDF_SIZE,
   };
+}
+
+function inferExtFromMime(mime: string): string {
+  switch (mime) {
+    case "image/jpeg":
+    case "image/jpg":
+      return ".jpg";
+    case "image/png":
+      return ".png";
+    case "image/webp":
+      return ".webp";
+    case "image/gif":
+      return ".gif";
+    case "application/pdf":
+      return ".pdf";
+    case "application/msword":
+      return ".doc";
+    case "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+      return ".docx";
+    default:
+      return "";
+  }
 }
 
 function getContentTypeForExt(ext: string, fallbackMime?: string): string {
@@ -311,8 +333,12 @@ async function uploadBufferToS3(
     withAcl: true,
   });
 
-  // Buckets with "Bucket owner enforced" object ownership reject ACL headers
-  if (!res.ok && res.status === 400 && res.body.includes("AccessControlListNotSupported")) {
+  // Buckets with "Bucket owner enforced" or Block Public ACLs reject x-amz-acl headers
+  if (
+    !res.ok &&
+    ((res.status === 400 && res.body.includes("AccessControlListNotSupported")) ||
+      (res.status === 403 && res.body.includes("AccessDenied")))
+  ) {
     res = await putObjectToS3({
       ...cfg,
       key,
@@ -351,8 +377,8 @@ export async function saveUploadedFile(
     );
   }
 
-  const rawExt = path.extname(file.name || "").toLowerCase();
   const mime = (file.type || "").toLowerCase();
+  const rawExt = path.extname(file.name || "").toLowerCase() || inferExtFromMime(mime);
 
   if (!extensions.has(rawExt)) {
     throw new UploadValidationError(

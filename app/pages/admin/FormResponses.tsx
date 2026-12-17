@@ -181,6 +181,7 @@ const ResponseCard: React.FC<{ response: FormResponse; index: number }> = ({ res
                   <a
                     href={String(v)}
                     target="_blank"
+                    rel="noopener noreferrer"
                     className="text-[13px] text-blue-600 underline break-words"
                   >
                     View Resume

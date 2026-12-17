@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { describeCrmError, dispatchCrmWebhook } from "../app/lib/googleLeads.server.ts";
+import {
+  describeCrmError,
+  dispatchCrmWebhook,
+  isGoogleLead,
+  isWebsiteLead,
+} from "../app/lib/googleLeads.server.ts";
 
 const originalFetch = globalThis.fetch;
 const input = { name: "Synthetic Test", mobile: "0000000000" };
@@ -89,4 +94,50 @@ test("configured request deadline is enforced and isn't blindly retried", async 
   assert.equal(result.status, "uncertain");
   assert.equal(result.code, "TIMEOUT");
   assert.equal(count, 1);
+});
+
+test("career and job application forms are excluded from website and Google CRM", () => {
+  assert.equal(isWebsiteLead("jobApplication"), false);
+  assert.equal(isWebsiteLead("career"), false);
+  assert.equal(isGoogleLead("jobApplication", { gclid: "test-gclid", utm_source: "google" }), false);
+  assert.equal(isGoogleLead("career", { utm_medium: "cpc" }), false);
+  assert.equal(isWebsiteLead("brochureDownload"), true);
+});
+
+test("google_organic and organic Google search referrers are excluded from Google Ads CRM", () => {
+  assert.equal(
+    isGoogleLead("brochureDownload", {
+      utm_source: "google_organic",
+      referrer: "https://www.google.com/",
+    }),
+    false
+  );
+  assert.equal(
+    isGoogleLead("leadGenModal", {
+      utm_source: "google",
+      utm_medium: "organic",
+      referrer: "https://www.google.co.in/",
+    }),
+    false
+  );
+  assert.equal(
+    isGoogleLead("leadGenModal", {
+      referrer: "https://www.google.com/",
+    }),
+    false
+  );
+  assert.equal(
+    isGoogleLead("leadGenModal", {
+      gclid: "test-gclid",
+      referrer: "https://www.google.com/",
+    }),
+    true
+  );
+  assert.equal(
+    isGoogleLead("leadGenModal", {
+      utm_source: "google",
+      utm_medium: "cpc",
+    }),
+    true
+  );
 });

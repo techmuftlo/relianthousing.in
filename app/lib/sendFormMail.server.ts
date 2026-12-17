@@ -60,13 +60,20 @@ export const sendFormMail = async (formName: string, data: Record<string, any>) 
       )
       .map(([key, value]) => {
         const formattedKey = key.replace(/([A-Z])/g, " $1").replace(/^./, (s) => s.toUpperCase());
+        const strVal = String(value).trim();
+        const isHttpUrl = /^https?:\/\/\S+$/i.test(strVal);
+        const renderedValue = isHttpUrl
+          ? `<a href="${escapeHtml(strVal)}" target="_blank" rel="noopener noreferrer" style="color: #DD2A1B; text-decoration: underline; word-break: break-all;">${
+              key.toLowerCase().includes("resume") ? "View / Download Resume" : escapeHtml(strVal)
+            }</a>`
+          : escapeHtml(value);
         return `
           <tr>
             <td style="padding: 10px 14px; font-weight: 600; color: #444444; background-color: #f9f9fa; border-bottom: 1px solid #eeeeee; width: 35%;">
               ${escapeHtml(formattedKey)}
             </td>
             <td style="padding: 10px 14px; color: #111111; border-bottom: 1px solid #eeeeee;">
-              ${escapeHtml(value)}
+              ${renderedValue}
             </td>
           </tr>
         `;
