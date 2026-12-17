@@ -39,7 +39,7 @@ const escapeHtml = (value: unknown) => String(value)
 export const sendFormMail = async (formName: string, data: Record<string, any>) => {
   const transporter = getTransporter();
   if (!transporter) {
-    throw new Error("SMTP credentials are not configured");
+    throw Object.assign(new Error("SMTP credentials are not configured"), { code: "SMTP_NOT_CONFIGURED" });
   }
 
     const ignoredKeys = new Set([
@@ -76,7 +76,7 @@ export const sendFormMail = async (formName: string, data: Record<string, any>) 
     const isVendorRegistration = formName.trim().toLowerCase() === "vendor-registration";
     const vendorNotificationEmail = process.env.VENDOR_NOTIFICATION_EMAIL?.trim();
     if (isVendorRegistration && !vendorNotificationEmail) {
-      throw new Error("VENDOR_NOTIFICATION_EMAIL is not configured");
+      throw Object.assign(new Error("VENDOR_NOTIFICATION_EMAIL is not configured"), { code: "SMTP_VENDOR_NOT_CONFIGURED" });
     }
     const toEmail = isVendorRegistration
       ? vendorNotificationEmail!

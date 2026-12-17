@@ -47,8 +47,6 @@ export default function RegistrationForm({
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const phoneRegex = /^[0-9]{10,12}$/;
 
-    const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
     useEffect(() => {
         setErrors({});
         setBudget(null);
@@ -107,8 +105,6 @@ export default function RegistrationForm({
                 formName: formID || "registrationForm",
                 data,
             }, undefined, recaptchaToken);
-
-            await delay(1400);
 
             gtag('event', 'generate_lead');
 

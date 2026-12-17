@@ -2,6 +2,8 @@ import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { getBlogBySlug, updateBlog, deleteBlog } from "../../lib/db.server";
 import { corsResponse, corsError, handleCorsPreflight } from "../../lib/cors.server";
 import { verifyAdminToken } from "../../lib/auth.server";
+import { parseBlogPayload } from "../../lib/multipart.server";
+import { UploadValidationError } from "../../lib/upload.server";
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
   const preflight = handleCorsPreflight(request);
@@ -32,27 +34,17 @@ export async function action({ request, params }: ActionFunctionArgs) {
     }
 
     try {
-      const contentType = request.headers.get("content-type") || "";
-      let data: any = {};
-
-      if (contentType.includes("multipart/form-data")) {
-        const formData = await request.formData();
-        for (const [key, value] of formData.entries()) {
-          if (typeof value === "string") {
-            try {
-              data[key] = JSON.parse(value);
-            } catch {
-              data[key] = value;
-            }
-          }
-        }
-      } else {
-        data = await request.json();
-      }
-
+      const data = await parseBlogPayload(request);
       const blog = await updateBlog(idOrSlug, data);
+      if (!blog) {
+        return corsError("Blog not found", 404, request);
+      }
       return corsResponse({ success: true, data: blog }, { status: 200 }, request);
     } catch (err: any) {
+      if (err instanceof UploadValidationError) {
+        return corsError(err.message, err.status, request);
+      }
+      console.error("Update blog error:", err);
       return corsError(err.message || "Failed to update blog", 500, request);
     }
   }

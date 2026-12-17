@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { uploadImage } from "../api/api";
 
 interface EditorJSComponentProps {
   value?: string;
@@ -72,13 +73,7 @@ const EditorJSComponent: React.FC<EditorJSComponentProps> = ({
               config: {
                 uploader: {
                   async uploadByFile(file: File) {
-                    const formData = new FormData();
-                    formData.append("image", file);
-                    const res = await fetch(
-                      `${import.meta.env.VITE_API_BASE_URL || "/api"}/upload`,
-                      { method: "POST", body: formData }
-                    );
-                    return await res.json();
+                    return await uploadImage(file);
                   },
                 },
               },

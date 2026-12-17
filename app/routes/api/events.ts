@@ -2,6 +2,8 @@ import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { getAllEvents, createEvent } from "../../lib/db.server";
 import { corsResponse, corsError, handleCorsPreflight } from "../../lib/cors.server";
 import { verifyAdminToken } from "../../lib/auth.server";
+import { parseEventPayload } from "../../lib/multipart.server";
+import { UploadValidationError } from "../../lib/upload.server";
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const preflight = handleCorsPreflight(request);
@@ -29,27 +31,14 @@ export async function action({ request }: ActionFunctionArgs) {
   }
 
   try {
-    const contentType = request.headers.get("content-type") || "";
-    let data: any = {};
-
-    if (contentType.includes("multipart/form-data")) {
-      const formData = await request.formData();
-      for (const [key, value] of formData.entries()) {
-        if (typeof value === "string") {
-          try {
-            data[key] = JSON.parse(value);
-          } catch {
-            data[key] = value;
-          }
-        }
-      }
-    } else {
-      data = await request.json();
-    }
-
+    const data = await parseEventPayload(request, { isUpdate: false });
     const event = await createEvent(data);
     return corsResponse({ success: true, data: event }, { status: 201 }, request);
   } catch (err: any) {
+    if (err instanceof UploadValidationError) {
+      return corsError(err.message, err.status, request);
+    }
+    console.error("Create event error:", err);
     return corsError(err.message || "Failed to create event", 500, request);
   }
 }

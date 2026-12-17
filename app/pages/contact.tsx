@@ -118,7 +118,6 @@ export default function ContactPage() {
     const nameRegex = /^[A-Za-z\s]{2,50}$/;
     const phoneRegex = /^[0-9]{10,12}$/;
 
-    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -163,8 +162,6 @@ export default function ContactPage() {
 
             gtag('event', 'schedule_site_visit');
             gtag('event', 'generate_lead');
-
-            await sleep(1200);
 
             form.reset();
             setBudget(null);

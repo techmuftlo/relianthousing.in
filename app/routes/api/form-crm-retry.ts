@@ -20,19 +20,19 @@ export async function action({ request, params }: ActionFunctionArgs) {
   if (!Number.isSafeInteger(id) || id <= 0 || id > 2147483647) return corsError("Invalid lead ID", 400, request);
   const body = await request.json().catch(() => null);
   const target = body?.target;
-  if (target !== "website" && target !== "google") return corsError("Invalid CRM target", 400, request);
-  if (body?.verifiedMissing !== true) return corsError("Verify that this lead is missing in the selected CRM before retrying", 400, request);
+  if (target !== "website" && target !== "google" && target !== "email") return corsError("Invalid notification target", 400, request);
+  if (body?.verifiedMissing !== true) return corsError("Verify that the selected notification was not received before retrying", 400, request);
 
   try {
     const lead = await getFormResponseById(id);
     if (!lead) return corsError("Lead not found", 404, request);
-    const applicable = target === "website" ? isWebsiteLead(lead.formName) : isGoogleLead(lead.formName, lead.data);
-    if (!applicable) return corsError("This lead is not applicable to the selected CRM", 400, request);
+    const applicable = target === "email" || (target === "website" ? isWebsiteLead(lead.formName) : isGoogleLead(lead.formName, lead.data));
+    if (!applicable) return corsError("This lead is not applicable to the selected notification destination", 400, request);
     const state = await deliverSavedLead(id, target, true);
-    if (!state) return corsError("CRM delivery is already successful, skipped, or in progress", 409, request);
+    if (!state) return corsError("Delivery is already successful, skipped, or in progress", 409, request);
     return corsResponse({ success: state.status === "sent", state }, { status: 200 }, request);
   } catch (error) {
     console.error(JSON.stringify({ event: "crm.retry.internal_error", leadId: id, target, code: (error as { code?: string })?.code }));
-    return corsError("Unable to complete CRM retry. Check CRM before attempting again.", 500, request);
+    return corsError("Unable to complete retry. Check the destination before attempting again.", 500, request);
   }
 }

@@ -1,4 +1,5 @@
 export type CrmTarget = "website" | "google";
+export type NotificationTarget = CrmTarget | "email";
 export type CrmStatus = "pending" | "sending" | "sent" | "failed" | "uncertain" | "skipped";
 
 export interface CrmDeliveryState {
@@ -12,4 +13,4 @@ export interface CrmDeliveryState {
   durationMs?: number;
 }
 
-export type CrmDelivery = Partial<Record<CrmTarget, CrmDeliveryState>>;
+export type CrmDelivery = Partial<Record<NotificationTarget, CrmDeliveryState>>;

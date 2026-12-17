@@ -1,25 +1,10 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
 import { createFormResponse } from "../../lib/db.server";
-import { sendFormMail } from "../../lib/sendFormMail.server";
-import {
-  isGoogleLead,
-  isWebsiteLead,
-} from "../../lib/googleLeads.server";
-import { initialCrmDelivery, deliverSavedLead } from "../../lib/crmDispatch.server";
+import { initialCrmDelivery } from "../../lib/crmDispatch.server";
+import { wakeNotificationWorker } from "../../lib/notificationWorker.server";
 import { corsResponse, corsError, handleCorsPreflight } from "../../lib/cors.server";
 import { checkRateLimit, getClientIp } from "../../lib/rateLimit.server";
-import fs from "fs/promises";
-import path from "path";
-import crypto from "crypto";
-
-const MAX_RESUME_SIZE = 5 * 1024 * 1024; // 5MB
-const ALLOWED_RESUME_EXTS = new Set([".pdf", ".doc", ".docx"]);
-const ALLOWED_RESUME_MIMES = new Set([
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  "application/octet-stream",
-]);
+import { saveUploadedFile, UploadValidationError } from "../../lib/upload.server";
 
 async function verifyRecaptcha(
   secret: string,
@@ -80,23 +65,6 @@ async function verifyRecaptcha(
     console.error("reCAPTCHA verification error:", error);
     return false;
   }
-}
-
-function validateResumeMagicBytes(buffer: Buffer, ext: string): boolean {
-  if (buffer.length < 4) return false;
-  // PDF (%PDF)
-  if (ext === ".pdf") {
-    return buffer[0] === 0x25 && buffer[1] === 0x50 && buffer[2] === 0x44 && buffer[3] === 0x46;
-  }
-  // DOC (Compound File Binary / OLE: D0 CF 11 E0)
-  if (ext === ".doc") {
-    return buffer[0] === 0xd0 && buffer[1] === 0xcf && buffer[2] === 0x11 && buffer[3] === 0xe0;
-  }
-  // DOCX (ZIP archive / PK: 50 4B 03 04)
-  if (ext === ".docx") {
-    return buffer[0] === 0x50 && buffer[1] === 0x4b && buffer[2] === 0x03 && buffer[3] === 0x04;
-  }
-  return true;
 }
 
 function sanitizeValue(val: any): any {
@@ -199,45 +167,10 @@ export async function action({ request }: ActionFunctionArgs) {
 
     // Handle resume file upload safely AFTER reCAPTCHA passes
     if (resumeFile) {
-      if (resumeFile.size > MAX_RESUME_SIZE) {
-        return corsError("Resume file size must not exceed 5MB", 400, request);
-      }
-
-      const rawExt = path.extname(resumeFile.name || "").toLowerCase();
-      const mime = (resumeFile.type || "").toLowerCase();
-
-      if (!ALLOWED_RESUME_EXTS.has(rawExt)) {
-        return corsError(
-          `Resume extension '${rawExt}' is not permitted. Allowed: .pdf, .doc, .docx`,
-          400,
-          request
-        );
-      }
-
-      if (mime && !ALLOWED_RESUME_MIMES.has(mime)) {
-        return corsError("Invalid file type for resume", 400, request);
-      }
-
-      const bytes = await resumeFile.arrayBuffer();
-      const buffer = Buffer.from(bytes);
-
-      if (!validateResumeMagicBytes(buffer, rawExt)) {
-        return corsError("Invalid resume file signature", 400, request);
-      }
-
-      const uploadDir = path.join(process.cwd(), "public", "uploads", "forms");
-      await fs.mkdir(uploadDir, { recursive: true });
-
-      const randomHex = crypto.randomBytes(8).toString("hex");
-      const safeFileName = `${Date.now()}-${randomHex}${rawExt}`;
-      const targetPath = path.resolve(uploadDir, safeFileName);
-
-      if (!targetPath.startsWith(path.resolve(uploadDir))) {
-        return corsError("Invalid file path resolution", 400, request);
-      }
-
-      await fs.writeFile(targetPath, buffer);
-      data.resume = `/uploads/forms/${safeFileName}`;
+      data.resume = await saveUploadedFile(resumeFile, {
+        folder: "forms/resumes",
+        kind: "resume",
+      });
     }
 
     // Sanitize input payload
@@ -278,28 +211,9 @@ export async function action({ request }: ActionFunctionArgs) {
     const response = await createFormResponse(formName, data, delivery);
     if (!response) throw new Error("Form was not saved");
 
-    // Finish dispatching before returning so serverless hosts do not stop the
-    // request while CRM or SMTP work is still running.
-    const notificationResults = await Promise.allSettled([
-      isWebsiteLead(formName) ? deliverSavedLead(response.id, "website") : Promise.resolve(null),
-      isGoogleLead(formName, data) ? deliverSavedLead(response.id, "google") : Promise.resolve(null),
-      sendFormMail(formName, data),
-    ]);
-    const [websiteCrmResult, googleLeadResult, emailResult] = notificationResults;
-    const websiteCrmSent = websiteCrmResult.status === "fulfilled" && websiteCrmResult.value?.status === "sent";
-    const googleLeadApplicable = isGoogleLead(formName, data);
-    const googleLeadSent = !googleLeadApplicable ||
-      (googleLeadResult.status === "fulfilled" && googleLeadResult.value?.status === "sent");
-    const emailSent = emailResult.status === "fulfilled";
-
-    for (const [target, result] of [["website", websiteCrmResult], ["google", googleLeadResult]] as const) {
-      if (result.status === "rejected") {
-        console.error(JSON.stringify({ event: "crm.delivery.internal_error", leadId: response.id, target, code: result.reason?.code }));
-      }
-    }
-    if (!emailSent) {
-      console.error("Email dispatch failed", emailResult.status === "rejected" ? emailResult.reason : "Unknown email dispatch failure");
-    }
+    // The saved row is the durable notification queue. Wake the worker without
+    // awaiting CRM or SMTP; the client can now safely show its thank-you view.
+    wakeNotificationWorker();
 
     return corsResponse(
       {
@@ -307,15 +221,18 @@ export async function action({ request }: ActionFunctionArgs) {
         message: "Form submitted successfully",
         response: { _id: response._id, id: response.id, formName: response.formName, data: response.data, createdAt: response.createdAt },
         notifications: {
-          websiteCRM: websiteCrmSent,
-          googleCRM: googleLeadSent,
-          email: emailSent,
+          websiteCRM: delivery.website?.status,
+          googleCRM: delivery.google?.status,
+          email: delivery.email?.status,
         },
       },
       { status: 201 },
       request
     );
   } catch (err: any) {
+    if (err instanceof UploadValidationError) {
+      return corsError(err.message, err.status, request);
+    }
     console.error("Form submission error:", err);
     return corsError("Failed to submit form. Please try again.", 500, request);
   }

@@ -1,6 +1,6 @@
 import pg from 'pg';
 import slugify from 'slugify';
-import type { CrmDelivery, CrmTarget, CrmDeliveryState } from './crmDelivery';
+import type { CrmDelivery, NotificationTarget, CrmDeliveryState } from './crmDelivery';
 
 const { Pool } = pg;
 
@@ -148,6 +148,7 @@ export async function ensureDatabaseSchema() {
         CREATE INDEX IF NOT EXISTS idx_events_slug ON events(slug);
         CREATE INDEX IF NOT EXISTS idx_careers_slug ON careers(slug);
         CREATE INDEX IF NOT EXISTS idx_form_responses_name ON form_responses(form_name);
+        CREATE INDEX IF NOT EXISTS idx_form_responses_delivery ON form_responses USING GIN (crm_delivery jsonb_path_ops);
         CREATE UNIQUE INDEX IF NOT EXISTS idx_form_responses_mongo_id_unique ON form_responses(mongo_id) WHERE mongo_id IS NOT NULL;
       `);
     } catch (e: any) {
@@ -810,7 +811,7 @@ export async function createFormResponse(formName: string, data: any, crmDeliver
 }
 
 // Atomically claim one destination to prevent overlapping admin/initial sends.
-export async function claimCrmDelivery(id: number, target: CrmTarget, dispatchId: string, verifiedMissing: boolean) {
+export async function claimCrmDelivery(id: number, target: NotificationTarget, dispatchId: string, verifiedMissing: boolean) {
   const result = await dbQuery(
     `UPDATE form_responses SET crm_delivery = jsonb_set(
        crm_delivery, ARRAY[$2::text], jsonb_build_object(
@@ -831,7 +832,7 @@ export async function claimCrmDelivery(id: number, target: CrmTarget, dispatchId
   return formatFormResponse(result.rows[0]);
 }
 
-export async function finishCrmDelivery(id: number, target: CrmTarget, dispatchId: string, state: CrmDeliveryState) {
+export async function finishCrmDelivery(id: number, target: NotificationTarget, dispatchId: string, state: CrmDeliveryState) {
   const result = await dbQuery(
     `UPDATE form_responses SET crm_delivery = jsonb_set(crm_delivery, ARRAY[$2::text], $4::jsonb)
      WHERE id = $1 AND crm_delivery->$2::text->>'dispatchId' = $3
@@ -839,6 +840,17 @@ export async function finishCrmDelivery(id: number, target: CrmTarget, dispatchI
     [id, target, dispatchId, JSON.stringify(state)]
   );
   if (!result.rowCount) throw new Error("CRM delivery claim no longer exists");
+}
+
+// Only new, queued deliveries are eligible; legacy and ambiguous sends are not replayed.
+export async function getPendingNotificationIds(target: NotificationTarget, limit: number): Promise<number[]> {
+  const result = await dbQuery(
+    `SELECT id FROM form_responses
+     WHERE crm_delivery @> $1::jsonb
+     ORDER BY id ASC LIMIT $2`,
+    [JSON.stringify({ [target]: { status: "pending" } }), limit]
+  );
+  return result.rows.map(row => Number(row.id));
 }
 
 export async function getFormResponseById(id: number) {

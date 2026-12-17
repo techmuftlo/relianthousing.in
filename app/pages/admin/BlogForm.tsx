@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { createBlog, updateBlog, getBlogById } from "../../api/api";
+import { createBlog, updateBlog, getBlogById, uploadImage } from "../../api/api";
 import { useNavigate, useParams } from "react-router";
 import type { Blog } from "../../api/api";
 import {
@@ -261,15 +261,7 @@ const EditorJSComponent: React.FC<EditorJSComponentProps> = ({ value, onChange, 
                 },
                 uploader: {
                   async uploadByFile(file: File) {
-                    const formData = new FormData();
-                    formData.append("image", file);
-
-                    const res = await fetch(
-                      `${import.meta.env.VITE_API_BASE_URL || "/api"}/upload`,
-                      { method: "POST", body: formData }
-                    );
-
-                    return await res.json();
+                    return await uploadImage(file);
                   },
                 },
               },
@@ -562,7 +554,7 @@ const BlogForm: React.FC = () => {
           .map((t) => t.trim())
           .filter(Boolean),
         faqs: filteredFaqs,
-        coverImage: coverFile || undefined,
+        coverImage: coverFile ? coverFile : isEditMode && !preview ? "" : undefined,
       };
 
       if (isEditMode && id) {

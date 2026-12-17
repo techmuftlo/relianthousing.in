@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 import type { FormResponse } from "../../api/api";
-import type { CrmTarget, CrmDeliveryState } from "../../lib/crmDelivery";
+import type { NotificationTarget, CrmDeliveryState } from "../../lib/crmDelivery";
 
 /* ─────────────────────────────────────────
    Config
@@ -106,18 +106,18 @@ const SkeletonCard = () => (
 ───────────────────────────────────────── */
 const ResponseCard: React.FC<{ response: FormResponse; index: number }> = ({ response: r, index }) => {
   const [delivery, setDelivery] = useState(r.crmDelivery || {});
-  const [busy, setBusy] = useState<CrmTarget | null>(null);
+  const [busy, setBusy] = useState<NotificationTarget | null>(null);
   const [retryError, setRetryError] = useState("");
   useEffect(() => { setDelivery(r.crmDelivery || {}); }, [r.crmDelivery]);
-  const retry = async (target: CrmTarget) => {
-    if (!window.confirm("Have you verified that this lead is missing from the selected CRM? Resending an existing lead can create a duplicate.")) return;
+  const retry = async (target: NotificationTarget) => {
+    if (!window.confirm(target === "email" ? "Have you checked that the notification email was not received? Resending could create a duplicate email." : "Have you verified that this lead is missing from the selected CRM? Resending an existing lead can create a duplicate.")) return;
     setBusy(target);
     setRetryError("");
     try {
       const res = await retryCrmDelivery(r.id, target);
       setDelivery(previous => ({ ...previous, [target]: res.data.state }));
     } catch (err: any) {
-      setRetryError(err.response?.data?.message || "Retry could not be confirmed. Refresh and check CRM before trying again.");
+      setRetryError(err.response?.data?.message || "Retry could not be confirmed. Refresh and check the destination before trying again.");
     } finally { setBusy(null); }
   };
   const canRetry = (state?: CrmDeliveryState) => !state || state.status === "failed" ||
@@ -148,17 +148,17 @@ const ResponseCard: React.FC<{ response: FormResponse; index: number }> = ({ res
       </div>
 
       <div className="px-4 py-3 bg-zinc-50 border-b border-zinc-100 space-y-2">
-        <p className="text-xs font-semibold text-zinc-700">CRM delivery · Lead #{r.id}</p>
-        {(["website", "google"] as const).map(target => {
+        <p className="text-xs font-semibold text-zinc-700">Notification delivery · Lead #{r.id}</p>
+        {(["website", "google", "email"] as const).map(target => {
           const state = delivery[target];
           const status = state?.status || "untracked";
           return (
             <div key={target} className="flex items-start justify-between gap-3 text-xs">
               <div className="min-w-0">
-                <p className="font-medium text-zinc-700">{target === "website" ? "Website CRM" : "Google CRM"}: <span className={status === "sent" ? "text-green-700" : status === "failed" || status === "uncertain" ? "text-red-700" : "text-zinc-500"}>{status}</span></p>
+                <p className="font-medium text-zinc-700">{target === "website" ? "Website CRM" : target === "google" ? "Google CRM" : "Email"}: <span className={status === "sent" ? "text-green-700" : status === "failed" || status === "uncertain" ? "text-red-700" : "text-zinc-500"}>{status}</span></p>
                 {state && <p className="text-zinc-500">{state.attempts} attempt(s){state.code ? ` · ${state.code}` : ""}{state.httpStatus ? ` · HTTP ${state.httpStatus}` : ""}{state.durationMs !== undefined ? ` · ${state.durationMs}ms` : ""}</p>}
                 {state?.detail && <p className="text-zinc-600 break-words">{state.detail}</p>}
-                {!state && <p className="text-zinc-500">Delivery predates tracking; verify in CRM first.</p>}
+                {!state && <p className="text-zinc-500">Delivery predates tracking; verify the destination first.</p>}
               </div>
               {canRetry(state) && <button disabled={busy !== null} onClick={() => retry(target)} className="shrink-0 rounded-lg border border-zinc-300 px-2 py-1 font-semibold text-zinc-700 hover:bg-white disabled:opacity-50">{busy === target ? "Sending…" : "Retry"}</button>}
             </div>

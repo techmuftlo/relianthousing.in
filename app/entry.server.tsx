@@ -7,6 +7,12 @@ import type { RenderToPipeableStreamOptions } from "react-dom/server";
 import { renderToPipeableStream } from "react-dom/server";
 import { getCorsHeaders } from "./lib/cors.server";
 
+import { wakeNotificationWorker } from "./lib/notificationWorker.server";
+
+// Start draining durable pending notifications on Node server boot, even when
+// nobody submits a new form. The flag is set by npm start, not during builds.
+if (process.env.NOTIFICATION_WORKER_ENABLED === "1") wakeNotificationWorker();
+
 export const streamTimeout = 5_000;
 
 export default function handleRequest(

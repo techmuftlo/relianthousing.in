@@ -1,4 +1,4 @@
-import type { CrmDelivery, CrmDeliveryState, CrmTarget } from "../lib/crmDelivery";
+import type { CrmDelivery, CrmDeliveryState, NotificationTarget } from "../lib/crmDelivery";
 // @ts-ignore
 import axios, { AxiosError } from "axios";
 import { getTrackingData } from "../lib/utm";
@@ -199,9 +199,9 @@ export interface FormSubmissionResponse {
   success: boolean;
   message: string;
   notifications?: {
-    websiteCRM: boolean;
-    googleCRM: boolean;
-    email: boolean;
+    websiteCRM: "pending" | "skipped";
+    googleCRM: "pending" | "skipped";
+    email: "pending";
   };
 }
 
@@ -283,6 +283,21 @@ export const getBlogBySlug = (slug: string) => {
   return API.get<BlogResponse>(`/blogs/${slug}`);
 };
 
+export const uploadImage = async (file: File) => {
+  try {
+    const formData = new FormData();
+    formData.append("image", file);
+    const res = await API.post<{ success: number; file?: { url: string }; message?: string }>(
+      "/upload",
+      formData,
+      { headers: { "Content-Type": "multipart/form-data" } }
+    );
+    return res.data;
+  } catch (err) {
+    return { success: 0 };
+  }
+};
+
 export const createBlog = (data: {
   title: string;
   slug?: string;
@@ -296,7 +311,7 @@ export const createBlog = (data: {
   metaTitle?: string;
   metaDescription?: string;
   featured?: boolean;
-  coverImage?: File;
+  coverImage?: File | string;
   coverImageAlt?: string;
 }) => {
   const formData = new FormData();
@@ -311,7 +326,7 @@ export const createBlog = (data: {
     } else if (key === "content") {
       formData.append("content", JSON.stringify(value));
     } else if (key === "coverImage") {
-      formData.append("coverImage", value as File);
+      formData.append("coverImage", value as File | string);
     } else {
       formData.append(key, String(value));
     }
@@ -341,7 +356,7 @@ export const updateBlog = (
     metaTitle?: string;
     metaDescription?: string;
     featured?: boolean;
-    coverImage?: File;
+    coverImage?: File | string;
     coverImageAlt?: string;
   },
 ) => {
@@ -357,7 +372,7 @@ export const updateBlog = (
     } else if (key === "content") {
       formData.append("content", JSON.stringify(value));
     } else if (key === "coverImage") {
-      formData.append("coverImage", value as File);
+      formData.append("coverImage", value as File | string);
     } else {
       formData.append(key, String(value));
     }
@@ -576,7 +591,7 @@ export const getFormResponses = (formName?: string) => {
   });
 };
 
-export const retryCrmDelivery = (id: number, target: CrmTarget) =>
+export const retryCrmDelivery = (id: number, target: NotificationTarget) =>
   API.post<{ success: boolean; state: CrmDeliveryState }>(`/forms/${id}/crm-retry`, { target, verifiedMissing: true });
 
 export const exportFormResponsesAPI = (formName?: string) => {

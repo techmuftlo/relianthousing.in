@@ -5,9 +5,10 @@
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
-    "start": "react-router-serve ./build/server/index.js",
+    "start": "NOTIFICATION_WORKER_ENABLED=1 react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc",
-    "test:crm": "node --experimental-strip-types --test tests/crm-webhook.test.mjs",
+    "test:crm": "node --experimental-strip-types --test tests/crm-webhook.test.mjs tests/notification-worker.test.mjs",
+    "test:form-submit": "node --test tests/form-submit-async.test.mjs",
     "db:seed": "node scripts/seed-pg.js"
   },
   "dependencies": {
