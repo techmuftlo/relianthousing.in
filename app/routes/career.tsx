@@ -1,16 +1,15 @@
 import type { Route } from "./+types/career";
 import Carrer from "../pages/career";
 import { getAllCareers } from "../lib/db.server";
+import { socialMeta } from "../lib/seo";
 
-export const meta: Route.MetaFunction = () => [
-  { title: "Careers | Join Reliant Housing Team" },
-  {
-    name: "description",
-    content: "Explore career opportunities and job openings at Reliant Housing in Jaipur.",
-  },
-  { property: "og:title", content: "Careers at Reliant Housing" },
-  { property: "og:url", content: "https://relianthousing.in/career" },
-];
+export const meta: Route.MetaFunction = () =>
+  socialMeta({
+    title: "Careers | Join Reliant Housing Team",
+    description: "Explore career opportunities and job openings at Reliant Housing in Jaipur.",
+    path: "/career",
+    image: "/images/career.png",
+  });
 
 export async function loader() {
   const careers = await getAllCareers();

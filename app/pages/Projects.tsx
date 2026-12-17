@@ -208,11 +208,6 @@ const ProjectsPage: React.FC = () => {
           content="Best Project in Mansarovar, Luxury Project in Mansarovar, Flats in Mansarovar Jaipur, RERA Approved Project in Mansarovar, Upcoming Project in Mansarovar"
         />
 
-        <link
-          rel="canonical"
-          href="https://relianthousing.in/projects"
-        />
-
         <meta name="robots" content="index, follow" />
 
         <meta

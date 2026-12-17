@@ -46,10 +46,6 @@ export default function Carrer() {
                 name="keywords"
                 content="Jobs in Real Estate Jaipur,Careers at Reliant Housing,Construction Industry Jobs,Property Sector Careers"
             />
-            <link
-                rel="canonical"
-                href="https://relianthousing.in/careers"
-            />
             <meta name="robots" content="index, follow" />
             <meta
                 property="og:title"
@@ -61,7 +57,7 @@ export default function Carrer() {
             />
             <meta
                 property="og:url"
-                content="https://relianthousing.in/careers"
+                content="https://relianthousing.in/career"
             />
         </Helmet>
 

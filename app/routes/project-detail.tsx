@@ -1,6 +1,7 @@
 import type { Route } from "./+types/project-detail";
 import ProjectDetailPage from "../pages/ProjectDetails";
 import { getProjectBySlug } from "../lib/db.server";
+import { residenceSchemaMeta, socialMeta } from "../lib/seo";
 
 const PROJECT_SEO_OVERRIDES: Record<string, any> = {
   felecia: {
@@ -41,20 +42,16 @@ export const meta: Route.MetaFunction = ({ loaderData, params }) => {
     project?.image ||
     "https://relianthousing.in/favicon.png";
 
-  const url = `https://relianthousing.in/projects/${params.slug}`;
+  const path = `/projects/${project?.slug || params.slug || ""}`;
 
   return [
-    { title },
-    { name: "description", content: description },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:image", content: coverImage },
-    { property: "og:url", content: url },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: title },
-    { name: "twitter:description", content: description },
-    { name: "twitter:image", content: coverImage },
+    ...socialMeta({
+      title,
+      description,
+      path,
+      image: coverImage,
+    }),
+    ...residenceSchemaMeta(project, path, override),
   ];
 };
 

@@ -73,9 +73,9 @@ export default function GallerySection({ projectData }: GallerySectionProps) {
           >
             <PillContainer text="GALLERY" />
           </motion.div>
-          <h1 className="font-playfair text-[32px] sm:text-[40px] text-center md:text-[48px] text-[#DD2A1B] lg:text-[54px] leading-[1.15] font-light -mt-3">
+          <h2 className="font-playfair text-[32px] sm:text-[40px] text-center md:text-[48px] text-[#DD2A1B] lg:text-[54px] leading-[1.15] font-light -mt-3">
             See the life inside
-          </h1>
+          </h2>
           <div className="flex items-center justify-center flex-wrap gap-4 pb-4 mt-3.5">
             <div className="overflow-x-auto">
               <div className="flex items-center gap-5 text-[11px] sm:text-[12px] tracking-[0.12em] uppercase whitespace-nowrap">

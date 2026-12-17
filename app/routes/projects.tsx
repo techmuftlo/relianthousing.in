@@ -1,25 +1,16 @@
 import type { Route } from "./+types/projects";
 import ProjectsPage from "../pages/Projects";
 import { getAllProjects } from "../lib/db.server";
+import { socialMeta } from "../lib/seo";
 
-export const meta: Route.MetaFunction = () => [
-  { title: "Residential Projects in Jaipur | 2, 3 & 4 BHK Flats | Reliant Housing" },
-  {
-    name: "description",
-    content:
+export const meta: Route.MetaFunction = () =>
+  socialMeta({
+    title: "Residential Projects in Jaipur | 2, 3 & 4 BHK Flats | Reliant Housing",
+    description:
       "Explore premium residential projects by Reliant Housing in Mansarovar, Jaipur. Felecia and Floresta offering 2, 3 & 4 BHK luxury apartments.",
-  },
-  {
-    property: "og:title",
-    content: "Residential Projects in Jaipur | Reliant Housing",
-  },
-  {
-    property: "og:description",
-    content:
-      "Explore premium residential projects by Reliant Housing in Mansarovar, Jaipur.",
-  },
-  { property: "og:url", content: "https://relianthousing.in/projects" },
-];
+    path: "/projects",
+    image: "/images/project-bg.jpg",
+  });
 
 export async function loader() {
   const projects = await getAllProjects();

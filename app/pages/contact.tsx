@@ -193,11 +193,6 @@ export default function ContactPage() {
                 content="contact Reliant Housing, book site visit Jaipur, property inquiry Jaipur, real estate contact Jaipur"
             />
 
-            <link
-                rel="canonical"
-                href="https://relianthousing.in/contact"
-            />
-
             <meta name="robots" content="index, follow" />
 
             <meta

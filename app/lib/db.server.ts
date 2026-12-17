@@ -518,6 +518,21 @@ export async function getBlogs({
   };
 }
 
+export async function getPublishedBlogLinks() {
+  const result = await dbQuery(
+    `SELECT title, slug, excerpt, category, created_at
+     FROM blogs
+     WHERE status = 'published'
+     ORDER BY created_at DESC`
+  );
+  return result.rows.map((row) => ({
+    title: row.title || '',
+    slug: row.slug || '',
+    excerpt: row.excerpt || '',
+    category: row.category || '',
+  }));
+}
+
 export async function getBlogBySlug(slug: string, incrementView = false) {
   if (incrementView) {
     await dbQuery(

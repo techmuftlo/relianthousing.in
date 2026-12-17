@@ -335,7 +335,6 @@ const ProjectDetailPage: React.FC = () => {
                 <title>{metaTitle}</title>
                 <meta name="description" content={metaDescription} />
                 {metaKeywords && <meta name="keywords" content={metaKeywords} />}
-                <link rel="canonical" href={canonicalUrl} />
                 <meta name="robots" content="index, follow" />
                 <meta property="og:type" content="website" />
                 <meta property="og:title" content={metaTitle} />

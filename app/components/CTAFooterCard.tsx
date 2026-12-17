@@ -15,10 +15,10 @@ export default function CTAFooterCard() {
         <div className="dream-banner">
             <div className="banner-overlay">
                 <div className="banner-content">
-                    <h1>
+                    <h2>
                         YOUR DREAM HOME <br />
                         IS JUST A CALL AWAY
-                    </h1>
+                    </h2>
                 </div>
 
                 <div className="booking-box">

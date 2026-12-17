@@ -52,7 +52,7 @@ export default function HomeCarousel({
                             />
                         </picture>
                         <div className="hero-card-content">
-                            <h1>{item.title}</h1>
+                            <h2>{item.title}</h2>
                         </div>
                     </div>
                 </SwiperSlide>

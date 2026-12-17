@@ -49,6 +49,11 @@ export default function handleRequest(
   responseHeaders.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   responseHeaders.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
 
+  const requestPath = new URL(request.url).pathname;
+  if (requestPath === "/admin" || requestPath.startsWith("/admin/") || responseStatusCode === 404) {
+    responseHeaders.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
   // If request has Origin header, attach CORS headers
   const origin = request.headers.get("origin");
   if (origin) {

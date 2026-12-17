@@ -17,10 +17,6 @@ export default function Gallery() {
                 name="keywords"
                 content="Project Launches in Jaipur, Real Estate Events Jaipur, New Residential Projects, Community Events,Property Updates Jaipur"
             />
-            <link
-                rel="canonical"
-                href="https://relianthousing.in/events"
-            />
             <meta name="robots" content="index, follow" />
             <meta
                 property="og:title"

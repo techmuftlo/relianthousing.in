@@ -247,7 +247,10 @@ const BlogPage: React.FC = () => {
     totalBlogs === 0 ? 0 : (currentPage - 1) * BLOGS_PER_PAGE + 1;
   const endRecord = Math.min(currentPage * BLOGS_PER_PAGE, totalBlogs);
 
-  const canonicalUrl = `https://relianthousing.in/blogs/${currentPage}`;
+  const canonicalUrl =
+    currentPage === 1
+      ? "https://relianthousing.in/blogs"
+      : `https://relianthousing.in/blogs/${currentPage}`;
 
   return (
     <>
@@ -267,7 +270,6 @@ const BlogPage: React.FC = () => {
           name="keywords"
           content="Flats in Mansarovar Jaipur, Property Investment in Mansarovar, Real Estate Trends Jaipur, Home Buying Guides, Luxury Projects in Mansarovar"
         />
-        <link rel="canonical" href={canonicalUrl} />
 
         <meta name="robots" content="index, follow" />
 

@@ -72,11 +72,6 @@ export default function FormPage() {
             <title>{data.seoTitle}</title>
 
             <meta name="description" content={data.seoDesc} />
-
-            <link
-                rel="canonical"
-                href={`https://relianthousing.in/forms/${formID}`}
-            />
             <meta name="keywords" content={data.keywords} />
             <meta name="robots" content="index, follow" />
         </Helmet>

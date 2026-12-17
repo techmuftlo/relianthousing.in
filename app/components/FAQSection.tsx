@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./styles/FAQSection.css";
 import PillContainer from "./PillContainer";
+import { buildFaqSchemaObject } from "../lib/seo";
 
 const faqData = [
     {
@@ -37,8 +38,18 @@ export default function FAQSection() {
         setActiveIndex(activeIndex === index ? null : index);
     };
 
+    const faqSchema = buildFaqSchemaObject(faqData);
+
     return (
         <section className="faq-section">
+            {faqSchema && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{
+                        __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
+                    }}
+                />
+            )}
             <div className="faq-container">
                 <div className="faq-left">
                     <PillContainer text="FAQ "  />

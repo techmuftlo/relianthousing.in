@@ -19,9 +19,9 @@ export default function TestimonialSection({ data }: TestimonialSectionProps) {
         <section className="testimonial-section">
             <div className="testimonial-left">
                 <PillContainer text="TESTIMONIALS" />
-                <h1 className="testimonial-title">
+                <h2 className="testimonial-title">
                     What our clients say
-                </h1>
+                </h2>
             </div>
 
             <div className="testimonial-right">

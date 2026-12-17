@@ -3,13 +3,21 @@ import { useParams } from "react-router";
 import BlogPage from "../pages/Blogs";
 import BlogDetailPage from "../pages/BlogsDetails";
 import { getBlogBySlug, getBlogs } from "../lib/db.server";
+import { blogPostingSchemaMeta, faqSchemaMeta, socialMeta } from "../lib/seo";
 
 export const meta: Route.MetaFunction = ({ loaderData, params }) => {
   if (params.slug && /^\d+$/.test(params.slug)) {
-    return [
-      { title: `Real Estate Blogs - Page ${params.slug} | Reliant Housing` },
-      { name: "description", content: "Explore the latest real estate news and guides in Jaipur." },
-    ];
+    const pageNum = parseInt(params.slug, 10) || 1;
+    const path = pageNum === 1 ? "/blogs" : `/blogs/${pageNum}`;
+    return socialMeta({
+      title:
+        pageNum === 1
+          ? "Real Estate Blog by Reliant Housing | Property News & Insights"
+          : `Real Estate Blog - Page ${pageNum} | Reliant Housing`,
+      description: "Explore the latest real estate news and guides in Jaipur.",
+      path,
+      image: "/images/blog.png",
+    });
   }
 
   const blog = loaderData?.blog;
@@ -18,21 +26,18 @@ export const meta: Route.MetaFunction = ({ loaderData, params }) => {
     blog?.metaDescription ||
     blog?.excerpt ||
     "Read the latest property buying insights from Reliant Housing.";
-  const coverImage = blog?.coverImage || "https://relianthousing.in/favicon.png";
-  const url = `https://relianthousing.in/blogs/${params.slug}`;
+  const path = `/blogs/${blog?.slug || params.slug || ""}`;
 
   return [
-    { title },
-    { name: "description", content: description },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:image", content: coverImage },
-    { property: "og:url", content: url },
-    { property: "og:type", content: "article" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: title },
-    { name: "twitter:description", content: description },
-    { name: "twitter:image", content: coverImage },
+    ...socialMeta({
+      title,
+      description,
+      path,
+      image: blog?.coverImage || "/images/blog.png",
+      type: "article",
+    }),
+    ...blogPostingSchemaMeta(blog, path),
+    ...faqSchemaMeta(blog?.faqs),
   ];
 };
 
@@ -48,11 +53,11 @@ export async function loader({ params }: Route.LoaderArgs) {
   return { isListPage: false, blog, blogs: null };
 }
 
-export default function BlogRouteDispatcher() {
+export default function BlogRouteDispatcher({ loaderData }: Route.ComponentProps) {
   const { slug } = useParams();
   if (slug && /^\d+$/.test(slug)) {
     return <BlogPage />;
   }
-  return <BlogDetailPage />;
+  return <BlogDetailPage initialBlog={loaderData?.blog as any} />;
 }
 

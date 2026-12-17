@@ -14,6 +14,7 @@ export default [
   route("blogs/:slug", "routes/blog-dispatcher.tsx"),
   route("legal/privacy", "routes/legal-privacy.tsx"),
   route("legal/rera", "routes/legal-rera.tsx"),
+  route("llms.txt", "routes/llms-txt.ts"),
   route("admin/login", "routes/admin-login.tsx"),
   route("admin/*", "routes/admin-catchall.tsx"),
 

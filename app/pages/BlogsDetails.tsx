@@ -7,6 +7,7 @@ import CTAButton from "../components/CTAButton";
 import { getBlogBySlug, getBlogs } from "../api/api";
 import type { Blog } from "../api/api";
 import ThankYou from "../components/ThankYou";
+import { absoluteImageUrl } from "../lib/seo";
 
 
 const TableOfContents: React.FC<{ content: string | Record<string, any> }> = ({ content }) => {
@@ -78,6 +79,19 @@ const TableOfContents: React.FC<{ content: string | Record<string, any> }> = ({ 
     );
 };
 
+const enhanceEditorLinks = (html: string): string => {
+    if (!html || !html.includes("<a")) return html;
+    return html.replace(/<a\b([^>]*?)>/gi, (full, attrs: string) => {
+        const hrefMatch = attrs.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+        const href = hrefMatch ? (hrefMatch[1] ?? hrefMatch[2] ?? hrefMatch[3] ?? "").trim() : "";
+        if (!href || href.startsWith("#")) return full;
+        const cleanedAttrs = attrs
+            .replace(/\s*\btarget\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+            .replace(/\s*\brel\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+        return `<a${cleanedAttrs} target="_blank" rel="noopener noreferrer">`;
+    });
+};
+
 const renderEditorContent = (content: string | Record<string, any>): React.ReactNode => {
     if (!content) return null;
 
@@ -101,22 +115,22 @@ const renderEditorContent = (content: string | Record<string, any>): React.React
                 switch (block.type) {
 
                     case "header": {
-                        const Tag = `h${block.data.level}` as keyof React.JSX.IntrinsicElements;
+                        const safeLevel = Math.min(6, Math.max(2, Number(block.data.level) || 2));
+                        const Tag = `h${safeLevel}` as keyof React.JSX.IntrinsicElements;
                         const sizes: Record<number, string> = {
-                            1: "font-playfair text-3xl font-bold text-gray-900 mt-8 mb-3 [&_a]:underline [&_a]:text-blue-600",
                             2: "font-playfair text-2xl font-bold text-gray-900 mt-7 mb-2 scroll-mt-20 [&_a]:underline [&_a]:text-blue-600",
                             3: "font-playfair text-xl font-semibold text-gray-800 mt-6 mb-2 [&_a]:underline [&_a]:text-blue-600",
                             4: "font-playfair text-lg font-semibold text-gray-800 mt-5 mb-1 [&_a]:underline [&_a]:text-blue-600",
                         };
-                        const isH2 = block.data.level === 2;
+                        const isH2 = safeLevel === 2;
                         const id = isH2 ? `heading-${h2Index++}` : undefined;
                         
                         return (
                             <Tag
                                 key={i}
                                 id={id}
-                                className={sizes[block.data.level] || sizes[2]}
-                                dangerouslySetInnerHTML={{ __html: block.data.text }}
+                                className={sizes[safeLevel] || sizes[2]}
+                                dangerouslySetInnerHTML={{ __html: enhanceEditorLinks(block.data.text) }}
                             />
                         );
                     }
@@ -126,7 +140,7 @@ const renderEditorContent = (content: string | Record<string, any>): React.React
                             <p
                                 key={i}
                                 className="text-base text-gray-600 leading-[1.85] tracking-[0.01em] [&_a]:underline [&_a]:text-blue-600 hover:[&_a]:text-blue-700"
-                                dangerouslySetInnerHTML={{ __html: block.data.text }}
+                                dangerouslySetInnerHTML={{ __html: enhanceEditorLinks(block.data.text) }}
                             />
                         );
 
@@ -141,7 +155,7 @@ const renderEditorContent = (content: string | Record<string, any>): React.React
 
                             return (
                                 <li key={j} className="leading-relaxed">
-                                    <span dangerouslySetInnerHTML={{ __html: text }} />
+                                    <span dangerouslySetInnerHTML={{ __html: enhanceEditorLinks(text) }} />
                                     {nested.length > 0 && (
                                         <ListTag className={`${listClass} mt-1`}>
                                             {nested.map((n: any, k: number) => renderItem(n, k))}
@@ -163,7 +177,7 @@ const renderEditorContent = (content: string | Record<string, any>): React.React
                             <blockquote key={i} className="pl-5 border-l-2 border-[#DD2A1B] my-6 [&_a]:underline [&_a]:text-blue-600">
                                 <p
                                     className="text-lg text-gray-500 italic leading-relaxed"
-                                    dangerouslySetInnerHTML={{ __html: block.data.text }}
+                                    dangerouslySetInnerHTML={{ __html: enhanceEditorLinks(block.data.text) }}
                                 />
                                 {block.data.caption && (
                                     <cite className="block text-sm text-gray-400 mt-2 not-italic font-medium">
@@ -203,7 +217,7 @@ const renderEditorContent = (content: string | Record<string, any>): React.React
                                                     <td
                                                         key={cellIndex}
                                                         className="border border-gray-200 px-4 py-3 text-gray-600"
-                                                        dangerouslySetInnerHTML={{ __html: cell }}
+                                                        dangerouslySetInnerHTML={{ __html: enhanceEditorLinks(cell) }}
                                                     />
                                                 ))}
                                             </tr>
@@ -260,12 +274,13 @@ const renderEditorContent = (content: string | Record<string, any>): React.React
     );
 };
 
-const BlogDetailPage: React.FC = () => {
+const BlogDetailPage: React.FC<{ initialBlog?: Blog | null }> = ({ initialBlog = null }) => {
     const { slug } = useParams<{ slug: string }>();
+    const matchedInitialBlog = initialBlog && initialBlog.slug === slug ? initialBlog : null;
 
-    const [post, setPost] = useState<Blog | null>(null);
+    const [post, setPost] = useState<Blog | null>(matchedInitialBlog);
     const [allPosts, setAllPosts] = useState<Blog[]>([]);
-    const [loadingPost, setLoadingPost] = useState(true);
+    const [loadingPost, setLoadingPost] = useState(!matchedInitialBlog);
 
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
@@ -273,9 +288,15 @@ const BlogDetailPage: React.FC = () => {
 
     /* ================= FETCH SINGLE BLOG ================= */
     useEffect(() => {
+        if (initialBlog && initialBlog.slug === slug) {
+            setPost(initialBlog);
+            setLoadingPost(false);
+        }
         const fetchPost = async () => {
             try {
-                setLoadingPost(true);
+                if (!initialBlog || initialBlog.slug !== slug) {
+                    setLoadingPost(true);
+                }
                 if (!slug) return;
                 
                 window.scrollTo(0, 0); // Scroll to top when slug changes
@@ -290,7 +311,7 @@ const BlogDetailPage: React.FC = () => {
         };
 
         fetchPost();
-    }, [slug]);
+    }, [slug, initialBlog]);
 
     /* ================= FETCH ALL BLOGS (FOR PREV/NEXT) ================= */
     useEffect(() => {
@@ -383,7 +404,7 @@ const BlogDetailPage: React.FC = () => {
                 <meta name="description" content={post.metaDescription || post.excerpt || post.title} />
                 <meta property="og:title" content={post.title} />
                 <meta property="og:description" content={post.metaDescription || post.excerpt || post.title} />
-                <meta property="og:image" content={post.coverImage.startsWith('http') ? post.coverImage : `https://relianthousing.in${post.coverImage}`} />
+                <meta property="og:image" content={absoluteImageUrl(post.coverImage)} />
                 <meta property="og:image:alt" content={post.coverImageAlt || post.title} />
                 <meta property="og:url" content={`https://relianthousing.in/blogs/${post.slug}`} />
             </Helmet>
@@ -413,14 +434,14 @@ const BlogDetailPage: React.FC = () => {
                     </motion.p>
 
                     {/* Heading */}
-                    <motion.h1
+                    <motion.p
                         initial={{ y: 60, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ duration: 1.4, ease: "easeOut" }}
                         className="text-white text-5xl lg:text-7xl font-light leading-tight -mt-2"
                     >
                         Our blog
-                    </motion.h1>
+                    </motion.p>
                 </div>
             </section>
 
@@ -434,7 +455,7 @@ const BlogDetailPage: React.FC = () => {
                         <span className="px-4 py-1 bg-gray-200 rounded-full text-gray-600">
                             By Admin
                         </span>
-                        <span>{new Date(post.createdAt).toLocaleDateString()}</span>
+                        <span>{new Date(post.createdAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</span>
                     </div>
 
                     {/* Title */}

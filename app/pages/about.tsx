@@ -58,11 +58,6 @@ export default function AboutPage() {
                 content="real estate Jaipur, builder Jaipur, housing Jaipur, property Jaipur, trusted builder Jaipur"
             />
 
-            <link
-                rel="canonical"
-                href="https://relianthousing.in/about"
-            />
-
             <meta name="robots" content="index, follow" />
         </Helmet>
         
